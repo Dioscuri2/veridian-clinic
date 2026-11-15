@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 import { scheduleQuizSequence } from "@/lib/quizEmailSequence";
+import { saveLead } from "@/lib/leadStore";
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY || "";
 const BREVO_BASE_URL = "https://api.brevo.com/v3";
@@ -54,6 +55,14 @@ export async function POST(request: NextRequest) {
     const mAge = Number(payload.mAge || 0);
     const band = (payload.band || "drifting") as string;
     const delta = Number(payload.delta || 0);
+    const weakest = typeof payload.weakest === "string" ? payload.weakest : "";
+    const chrono = Number(payload.chrono || 0);
+    // Per-factor year contributions from the quiz. The raw answers are not sent
+    // to this endpoint, but each score maps back to one answer band.
+    const domainScores: Record<string, number> = {};
+    for (const [k, f] of [["waist", "fw"], ["energy", "fe"], ["sleep", "fs"], ["stress", "fst"], ["activity", "fa"], ["diet", "fd"], ["gut", "fg"]] as const) {
+      if (Number.isFinite(Number(payload[f])) && payload[f] !== undefined) domainScores[k] = Number(payload[f]);
+    }
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
@@ -65,7 +74,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Security check failed. Please refresh and try again." }, { status: 400 });
     }
 
-    const listId = await ensureBrevoList(LIST_NAME);
+    // SAVE FIRST, to the clinic's own store, before Brevo.
+    const saved = await saveLead({
+      source: "quiz-result-gate",
+      email,
+      firstName,
+      data: { mAge, chrono, delta, band, weakest, domainScores },
+    });
+
+    // A Brevo network failure must not fail the request: the lead is already saved above.
+    const listId = await ensureBrevoList(LIST_NAME).catch(() => null);
     let stored = false;
     if (listId) {
       const contactRes = await fetchBrevo("/contacts", {
@@ -84,13 +102,17 @@ export async function POST(request: NextRequest) {
             JOINDATE: new Date().toISOString().split("T")[0],
           },
         }),
-      });
+      }).catch(() => null);
       // Brevo returns 201 on create and 204 on update, both count as stored
-      stored = contactRes.ok;
+      stored = !!contactRes?.ok;
     }
     if (!stored) {
       // Don't lose the lead silently, alert so it can be added by hand
-      await pingDiscord(`⚠️ QUIZ LEAD NOT SAVED TO BREVO, add manually: ${email} (${firstName || "no name"}), band ${band}, mAge ${mAge}`);
+      await pingDiscord(
+        saved.ok
+          ? `⚠️ Quiz lead is saved in the clinic's lead list (veridianclinic.com/admin/leads) but Brevo failed. Add it to Brevo if you want it on the mailing list. Band ${band}, mAge ${mAge}`
+          : `⚠️ QUIZ LEAD NOT SAVED TO BREVO OR THE LEAD LIST, add manually: ${email} (${firstName || "no name"}), band ${band}, mAge ${mAge}`,
+      );
     }
 
     scheduleQuizSequence(email, firstName, mAge, band, delta).catch(() =>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyTurnstileToken } from "@/lib/turnstile";
+import { saveLead } from "@/lib/leadStore";
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY || "";
 const BREVO_BASE = "https://api.brevo.com/v3";
@@ -81,6 +82,15 @@ export async function POST(req: NextRequest) {
   }
 
   const tierLabel = TIER_LABELS[tier] || tier || "Unknown";
+
+  // 0. SAVE FIRST, to the clinic's own store, before Brevo. Never throws.
+  await saveLead({
+    source: "book-enquiry",
+    email,
+    firstName: name, // full name as typed
+    phone,
+    data: { tier, tierLabel, message },
+  });
 
   // 1. Save lead to Brevo contacts
   if (BREVO_API_KEY) {

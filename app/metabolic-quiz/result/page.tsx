@@ -101,7 +101,7 @@ function ResultContent() {
       const res = await fetch("/api/quiz-lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: gEmail.trim(), firstName: gName.trim(), mAge, band: bandKey, delta, weakest, fw: Number(fw), fe: Number(fe), fs: Number(fs), fst: Number(fst), fa: Number(fa), fd: Number(fd), fg: Number(fg), turnstileToken: gTurnstileToken }),
+        body: JSON.stringify({ email: gEmail.trim(), firstName: gName.trim(), mAge, chrono, band: bandKey, delta, weakest, fw: Number(fw), fe: Number(fe), fs: Number(fs), fst: Number(fst), fa: Number(fa), fd: Number(fd), fg: Number(fg), turnstileToken: gTurnstileToken }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));

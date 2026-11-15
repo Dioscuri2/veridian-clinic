@@ -3,6 +3,7 @@ import { mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 import { scheduleQuizSequence } from "@/lib/quizEmailSequence";
+import { saveLead } from "@/lib/leadStore";
 
 type LeadPayload = {
   firstName?: string;
@@ -169,6 +170,24 @@ export async function POST(request: NextRequest) {
     if (listKey === "executive_waitlist" && !phone) {
       return NextResponse.json({ error: "Please enter your phone number." }, { status: 400 });
     }
+
+    // SAVE FIRST, to the clinic's own store, before Brevo. Never throws.
+    await saveLead({
+      source,
+      email,
+      firstName: payload.firstName?.trim() || "",
+      phone,
+      data: {
+        list: listConfig.key,
+        consent: Boolean(payload.consent),
+        quizScore: payload.quizScore ?? null,
+        metabolicAge: payload.metabolicAge ?? null,
+        chronoAge: payload.chronoAge ?? null,
+        resultBand: payload.resultBand ?? null,
+        weakest: payload.weakest ?? null,
+        metadata: payload.metadata ?? null,
+      },
+    });
 
     const entry = {
       timestamp: new Date().toISOString(),

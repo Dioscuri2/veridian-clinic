@@ -16,7 +16,7 @@ export interface IntakeRecord {
   source?: string; // set only when the clinic added it by hand, e.g. from WhatsApp
 }
 
-function r(): Redis {
+export function r(): Redis {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) throw new Error("Upstash not configured");
@@ -34,20 +34,20 @@ function key(): Buffer {
   return createHmac("sha256", secret).update("veridian-intake-store-v1").digest();
 }
 
-export function encryptRecord(record: IntakeRecord): string {
+export function encryptRecord<T = IntakeRecord>(record: T): string {
   const iv = randomBytes(12);
   const cipher = createCipheriv("aes-256-gcm", key(), iv);
   const body = Buffer.concat([cipher.update(JSON.stringify(record), "utf8"), cipher.final()]);
   return ["v1", iv.toString("base64"), cipher.getAuthTag().toString("base64"), body.toString("base64")].join(".");
 }
 
-export function decryptRecord(value: string): IntakeRecord {
+export function decryptRecord<T = IntakeRecord>(value: string): T {
   const [version, iv, tag, body] = String(value).split(".");
   if (version !== "v1" || !iv || !tag || !body) throw new Error("Unrecognised intake record format");
   const decipher = createDecipheriv("aes-256-gcm", key(), Buffer.from(iv, "base64"));
   decipher.setAuthTag(Buffer.from(tag, "base64"));
   const plain = Buffer.concat([decipher.update(Buffer.from(body, "base64")), decipher.final()]);
-  return JSON.parse(plain.toString("utf8")) as IntakeRecord;
+  return JSON.parse(plain.toString("utf8")) as T;
 }
 
 export async function saveIntake(data: Pick<IntakeRecord, "name" | "email" | "text" | "source">): Promise<IntakeRecord> {

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { scheduleGuideSequence } from "@/lib/guideEmailSequence";
+import { saveLead } from "@/lib/leadStore";
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY || "";
 const BREVO_BASE_URL = "https://api.brevo.com/v3";
@@ -46,6 +47,9 @@ export async function POST(request: NextRequest) {
     if (!cleanEmail || !isValidEmail(cleanEmail)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
     }
+
+    // SAVE FIRST, to the clinic's own store, before Brevo. Never throws.
+    await saveLead({ source: "metabolic-guide", email: cleanEmail, firstName: cleanName });
 
     const entry = {
       timestamp: new Date().toISOString(),
