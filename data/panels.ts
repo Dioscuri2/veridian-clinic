@@ -538,18 +538,42 @@ const THANKSDOC_BOOKING_HOST = "https://my.thanksdoc.co.uk";
 
 /**
  * Panel slug -> ThanksDoc booking slug. ONLY services verified Active in the
- * ThanksDoc dashboard on 2026-11-09. Adding a slug here sends live patients
+ * ThanksDoc dashboard (GP consultations 2026-11-09, panels 2026-11-15). Adding a slug here sends live patients
  * there, so verify the service is Active first.
  */
 const THANKSDOC_BOOKING_SLUG: Record<string, string> = {
   "gp-consultation-15": "private-gp-consultation-15-minutes",
   "gp-consultation-20": "private-gp-consultation-20-minutes",
+  // Blood-test panels: activated in ThanksDoc 2026-11-15 as "Pay now, no
+  // appointment slot" services. Slugs copied from each service's booking link.
+  "metabolic-baseline": "veridian-baseline",
+  "longevity-panel": "veridian-longevity-panel-biological-age-audit",
+  "fatigue-energy": "fatigue-energy-deep-screen",
+  "metabolic-weight": "metabolic-weight-resistance-panel",
+  "cardiovascular-risk": "cardiovascular-risk-panel",
+  "womens-hormones": "womens-hormone-perimenopause-panel",
+  "mens-testosterone": "mens-testosterone-hormone-panel",
+  "optimiser-baseline": "optimiser-baseline-performance-longevity-panel",
+  "micronutrient-panel": "micronutrient-panel",
+  "micronutrient-panel-selenium": "micronutrient-panel-plus-red-cell-selenium",
+  "perimenopause-panel": "veridian-women-s-advanced-health-panel",
 };
 
 /** Same mapping keyed by the legacy numeric service id, for thanksDocBookingUrl. */
 const THANKSDOC_SLUG_BY_SERVICE_ID: Record<number, string> = {
   334: "private-gp-consultation-15-minutes",
   335: "private-gp-consultation-20-minutes",
+  231: "veridian-baseline",
+  232: "veridian-longevity-panel-biological-age-audit",
+  237: "fatigue-energy-deep-screen",
+  238: "metabolic-weight-resistance-panel",
+  236: "cardiovascular-risk-panel",
+  234: "womens-hormone-perimenopause-panel",
+  235: "mens-testosterone-hormone-panel",
+  239: "optimiser-baseline-performance-longevity-panel",
+  318: "micronutrient-panel",
+  319: "micronutrient-panel-plus-red-cell-selenium",
+  229: "veridian-women-s-advanced-health-panel",
 };
 
 /**
@@ -595,6 +619,13 @@ export const thanksDocBookingUrl = (serviceId?: number | null): string => {
     ? thanksDocServiceUrl(bookingSlug)
     : whatsAppBookingUrl(labelForServiceId(serviceId));
 };
+
+/**
+ * Telephone GP consultations. ThanksDoc services with no panels.ts entry; both
+ * slugs verified Active and offering slots on the public booking page 2026-11-15.
+ */
+export const TELEPHONE_BOOK_15 = thanksDocServiceUrl("private-gp-consultation-by-telephone-15-minutes");
+export const TELEPHONE_BOOK_20 = thanksDocServiceUrl("private-gp-consultation-by-telephone-20-minutes");
 
 /** Legacy /book?tier= values that are not panel slugs. */
 const TIER_ALIASES: Record<string, string> = {

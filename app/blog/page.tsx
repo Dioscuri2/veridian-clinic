@@ -12,6 +12,13 @@ export const metadata: Metadata = {
 
 const articles = [
   {
+    slug: "tyg-index-heart-disease",
+    title: "The TyG index and heart disease: what a new BMC Medicine study shows",
+    excerpt: "The TyG index is calculated from two results most people already have: fasting triglycerides and fasting glucose. A study of 31,828 UK Biobank adults links higher values to ischaemic heart disease. Here is what it does and does not tell you.",
+    tag: "Cardiovascular Risk",
+    readTime: "4 min read",
+  },
+  {
     slug: "nhs-waiting-list-record",
     title: "The NHS waiting list hit a record 7.75 million. Here is what you can actually do while you wait",
     excerpt: "The waiting list for planned NHS treatment in England has reached a record 7.75 million, with just under 397,000 people waiting over a year. A GP's practical answer to the question that actually matters: what is worth doing in the meantime, which checks genuinely change the outcome, and when going private does not help at all.",

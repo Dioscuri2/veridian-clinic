@@ -31,6 +31,13 @@ const nextConfig = {
         destination: "/gp-consultations",
         permanent: false,
       },
+      // Retired quiz routes (2026-11-10). The two live quizzes are
+      // /metabolic-quiz and /perimenopause-quiz. Permanent, so search engines
+      // move any ranking the old URLs held onto the live quiz.
+      { source: "/quiz", destination: "/metabolic-quiz", permanent: true },
+      { source: "/metabolic-age", destination: "/metabolic-quiz", permanent: true },
+      { source: "/metabolic-scorecard", destination: "/metabolic-quiz", permanent: true },
+      { source: "/scorecard", destination: "/metabolic-quiz", permanent: true },
       // North West London / Golders Green page withdrawn 2026-10-16: the
       // face-to-face room there is no longer planned, so every promise on it
       // was unshippable. Temporary, because the site rebuild may reinstate a

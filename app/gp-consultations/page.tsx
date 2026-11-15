@@ -23,7 +23,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl, thanksDocBookingUrl } from "@/data/panels";
+import { bookUrl, thanksDocBookingUrl, TELEPHONE_BOOK_15, TELEPHONE_BOOK_20 } from "@/data/panels";
 
 const PAGE_URL = "https://veridianclinic.com/gp-consultations";
 const THANKSDOC_URL = thanksDocBookingUrl();
@@ -446,7 +446,10 @@ export default function GpConsultationsPage() {
               Bookings and payments are handled securely through ThanksDoc. Services run through ThanksDoc&apos;s CQC-registered framework. UK patients, adults aged 18 and over only.
               {" "}Would you rather not book online? Message us on WhatsApp on{" "}
               <a href="https://wa.me/442036339518?text=Hi%2C%20I%20would%20like%20to%20book%20a%20GP%20appointment." target="_blank" rel="noopener noreferrer" style={{ color: "#111111", fontWeight: 600, textDecoration: "underline" }}>020 3633 9518</a>
-              {" "}and we will book it for you. Telephone appointments cost the same as video, with the same GP.
+              {" "}and we will book it for you. Telephone appointments cost the same as video, with the same GP. Book a telephone appointment online:{" "}
+              <a href={TELEPHONE_BOOK_15} target="_blank" rel="noopener noreferrer" style={{ color: "#111111", fontWeight: 600, textDecoration: "underline" }}>15 minutes, £59</a>
+              {" "}or{" "}
+              <a href={TELEPHONE_BOOK_20} target="_blank" rel="noopener noreferrer" style={{ color: "#111111", fontWeight: 600, textDecoration: "underline" }}>20 minutes, £89</a>.
             </p>
           </div>
         </section>
