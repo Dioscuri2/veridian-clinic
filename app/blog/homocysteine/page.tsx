@@ -60,7 +60,7 @@ const schema = {
   headline: "Homocysteine Test UK What It Is, When to Test, and What High Levels Mean",
   description:
     "Homocysteine is an independent cardiovascular risk marker that NHS panels routinely omit. This GP-authored guide explains what homocysteine is, what a high result means, and how private testing in the UK can reveal hidden risk.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",

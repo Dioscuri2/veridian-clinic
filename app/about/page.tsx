@@ -9,12 +9,17 @@ export const metadata: Metadata = {
   title: { absolute: "About Dr Tosin Taiwo | GP, Veridian Clinic" },
   description: "Dr Tosin Taiwo is a UK-qualified GP and founder of Veridian Clinic. Specialising in preventive medicine, metabolic health, and longevity medicine. Services run through ThanksDoc's CQC-registered framework.",
   alternates: { canonical: "https://veridianclinic.com/about" },
+  openGraph: { type: "website", locale: "en_GB", siteName: "Veridian Clinic", url: "https://veridianclinic.com/about", title: "About Dr Tosin Taiwo | GP, Veridian Clinic", description: "Dr Tosin Taiwo is a UK-qualified GP and founder of Veridian Clinic. Specialising in preventive medicine, metabolic health, and longevity medicine. Services run through ThanksDoc's CQC-registered framework.", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }] },
 };
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Dr Tosin Taiwo",
+  "@id": "https://veridianclinic.com/about#dr-tosin-taiwo",
+  name: "Dr Oluwatosin Taiwo",
+  alternateName: "Dr Tosin Taiwo",
+  honorificSuffix: "MBBS MRCGP MRCS",
+  image: "https://veridianclinic.com/dr-oluwatosin-taiwo.jpg",
   jobTitle: "General Practitioner",
   description: "UK-qualified GP specialising in preventive medicine, metabolic health, and longevity medicine.",
   worksFor: {
@@ -65,30 +70,14 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              {/* Photo placeholder */}
-              <div
+              <img
                 className="a2"
-                style={{
-                  width: 180,
-                  height: 220,
-                  background: "var(--iv2)",
-                  border: "1.5px solid rgba(200,168,75,.25)",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 10,
-                  flexShrink: 0,
-                }}
-              >
-                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                  <circle cx="20" cy="15" r="8" stroke="var(--sl3)" strokeWidth="1.5" fill="none" />
-                  <path d="M4 36c0-8.837 7.163-16 16-16s16 7.163 16 16" stroke="var(--sl3)" strokeWidth="1.5" fill="none" />
-                </svg>
-                <p style={{ fontSize: ".7rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.5, padding: "0 12px" }}>
-                  Photo<br />coming soon
-                </p>
-              </div>
+                src="/dr-oluwatosin-taiwo.jpg"
+                alt="Dr Tosin Taiwo, GP and founder of Veridian Clinic"
+                width={180}
+                height={220}
+                style={{ width: 180, height: 220, objectFit: "cover", objectPosition: "top", border: "1.5px solid rgba(200,168,75,.25)", flexShrink: 0 }}
+              />
             </div>
           </div>
         </section>
@@ -217,7 +206,7 @@ export default function AboutPage() {
                 { slug: "homocysteine", title: "Homocysteine: the cardiovascular risk marker most GPs do not check", tag: "Cardiovascular Risk" },
                 { slug: "vitamin-d", title: "Vitamin D is not really a vitamin, and that changes everything", tag: "Longevity" },
                 { slug: "omega-3", title: "The blood marker that predicts heart risk better than cholesterol", tag: "Cardiovascular Risk" },
-                { slug: "reversing-metabolic-syndrome", title: "Reversing metabolic syndrome: what the evidence actually supports", tag: "Metabolic Health" },
+                { slug: "reversing-metabolic-syndrome", title: "Metabolic syndrome remission: what the evidence actually supports", tag: "Metabolic Health" },
               ].map((article) => (
                 <Link key={article.slug} href={`/blog/${article.slug}`} style={{ textDecoration: "none" }}>
                   <div style={{ padding: "20px", border: "1px solid rgba(0,0,0,.07)", cursor: "pointer" }}>

@@ -97,7 +97,7 @@ const comparisonRows = [
 const bloodPanels = [
   {
     name: "Metabolic Baseline",
-    subtitle: "The Cardiovascular & Metabolic Deep Dive",
+    subtitle: "The Cardiovascular & Metabolic Work-Up",
     price: "£595",
     tag: "Most Popular",
     tagColor: "var(--go)",

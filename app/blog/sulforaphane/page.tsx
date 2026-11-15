@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Sulforaphane activates NRF2, a master switch for the body's own antioxidant and detoxification systems. Human trials show it can reduce oxidative DNA damage by up to 40% and increase clearance of environmental carcinogens. This GP-authored guide explains the evidence, why cooking destroys most of the benefit, and the practical sources that actually work.",
   alternates: { canonical: "https://veridianclinic.com/blog/sulforaphane" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Sulforaphane: the NRF2 Activator in Broccoli Sprouts and What the Evidence Shows | Veridian Clinic",
     description:
       "Sulforaphane activates NRF2, upregulating your own antioxidant defences. Human trials: 40% reduction in DNA damage markers, 61% faster carcinogen excretion. Here's the evidence.",
@@ -41,7 +41,7 @@ const schema = {
   headline: "Sulforaphane UK: Benefits, Evidence, and How to Get It From Food",
   description:
     "Sulforaphane activates NRF2, the body's master antioxidant switch. Human trials show up to 40% reduction in oxidative DNA damage and 61% faster carcinogen excretion. This GP-authored guide explains the evidence and the practical sources that work.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",

@@ -6,11 +6,11 @@ import { bookUrl } from "@/data/panels";
 export const metadata: Metadata = {
   title: { absolute: "ApoB Blood Test UK: Private Apolipoprotein B Testing | Veridian Clinic" },
   description:
-    "A private ApoB blood test in the UK measures the number of atherogenic lipoprotein particles in your blood, a more accurate cardiovascular risk marker than LDL cholesterol, especially in metabolic syndrome and insulin resistance. Included in the Metabolic Baseline (£595) and Longevity Panel (£795).",
+    "A private ApoB blood test in the UK measures the number of atherogenic lipoprotein particles in your blood, a more accurate cardiovascular risk marker than LDL cholesterol, especially in metabolic syndrome and insulin resistance. Included in Veridian panels from £199, including the Cardiovascular panel (£349) and the Metabolic Baseline (£595).",
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/apob",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "ApoB Blood Test UK: Private Apolipoprotein B Testing | Veridian Clinic",
     description:
       "Private ApoB testing in the UK. Apolipoprotein B measures atherogenic particle count, a direct, actionable handle on cardiovascular risk that standard NHS lipid panels miss.",
@@ -43,7 +43,7 @@ const schema = {
   headline: "ApoB Blood Test UK: Private Apolipoprotein B Testing",
   description:
     "A private ApoB blood test in the UK measures atherogenic lipoprotein particle count, a more accurate cardiovascular risk marker than LDL-C, especially in insulin resistance and metabolic syndrome.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -133,7 +133,7 @@ export default function ApoBTestPage() {
 
         <h2 className="cg" style={sectionHeading}>How ApoB fits into Veridian&apos;s assessment panels</h2>
         <p style={paragraph}>
-          At Veridian Clinic, ApoB is included as standard in both the Metabolic Baseline (£595) and the Longevity Panel (£795). It is interpreted alongside fasting insulin, HbA1c, triglycerides, HDL-C, liver function, full blood count, thyroid, and, in the Longevity Panel, lipoprotein(a) and a biological age estimate.
+          At Veridian Clinic, ApoB is included as standard in the Weight &amp; Metabolism panel (£199), the Cardiovascular panel (£349), the Metabolic Baseline (£595) and the Longevity Panel (£795). In the Metabolic Baseline and the Longevity Panel it is interpreted alongside fasting insulin, HbA1c, triglycerides, HDL-C, lipoprotein(a), liver function, full blood count and thyroid, with a biological age estimate added in the Longevity Panel.
         </p>
         <p style={paragraph}>
           The reason ApoB is never offered as a single standalone marker at Veridian is clinical: an isolated ApoB number without fasting insulin, triglycerides, and HOMA-IR context is meaningfully harder to act on. ApoB is most useful when the metabolic drivers behind it are also understood, because the treatment pathway depends on whether the elevation is primarily genetic, driven by insulin resistance, dietary, or a combination.
@@ -143,7 +143,7 @@ export default function ApoBTestPage() {
         </p>
 
         <ul className="chk">
-          <li>ApoB included in Metabolic Baseline (£595) and Longevity Panel (£795).</li>
+          <li>ApoB included in Weight &amp; Metabolism (£199), Cardiovascular (£349), Metabolic Baseline (£595) and Longevity Panel (£795).</li>
           <li>Nationally accredited UK laboratory processing.</li>
           <li>Three sample collection options: home kit, walk-in draw, nurse home visit.</li>
           <li>GP-written results report with personalised action plan.</li>
@@ -169,8 +169,8 @@ export default function ApoBTestPage() {
           <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
           <div style={{ display: "grid", gap: 10 }}>
             {[
-              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £249 (Energy & Fatigue)" },
-              { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Test", note: "From £795 (Longevity Panel)" },
+              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
+              { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Test", note: "From £199 (Weight & Metabolism)" },
               { href: "/blood-tests/biological-age", label: "Biological Age Test", note: "£795 (Longevity Panel)" },
               { href: "/blood-tests/fatigue-energy", label: "Energy & Fatigue Panel", note: "£249" },
               { href: "/blood-tests/cardiovascular-risk", label: "Cardiovascular Risk Panel", note: "£349" },

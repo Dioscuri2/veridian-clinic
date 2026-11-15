@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Clinical Insights",
   description: "GP-authored articles on metabolic health, longevity medicine, cardiovascular risk markers, and the science behind early intervention.",
   alternates: { canonical: "https://veridianclinic.com/blog" },
+  openGraph: { type: "website", locale: "en_GB", siteName: "Veridian Clinic", url: "https://veridianclinic.com/blog", title: "Clinical Insights | Veridian Clinic", description: "GP-authored articles on metabolic health, longevity medicine, cardiovascular risk markers, and the science behind early intervention.", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }] },
 };
 
 const articles = [
@@ -118,8 +119,8 @@ const articles = [
   },
   {
     slug: "reversing-metabolic-syndrome",
-    title: "Reversing metabolic syndrome what the evidence actually supports",
-    excerpt: "Metabolic syndrome affects 1 in 4 UK adults and is among the most reversible of all cardiometabolic conditions. The clinical evidence on reversal is more optimistic than most patients are told. Here is what the data shows and where to start.",
+    title: "Metabolic syndrome remission: what the evidence actually supports",
+    excerpt: "Metabolic syndrome affects 1 in 4 UK adults and is among the most modifiable of all cardiometabolic conditions. The clinical evidence on remission is more optimistic than most patients are told. Here is what the data shows and where to start.",
     tag: "Metabolic Syndrome",
     readTime: "11 min read",
   },

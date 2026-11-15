@@ -78,6 +78,16 @@ const offers = [
   },
 ];
 
+// Prices mirror data/panels.ts, the single source of truth.
+const panelLinks = [
+  { name: "Longevity Panel", price: "£795", href: "/blood-tests/biological-age" },
+  { name: "Cardiovascular", price: "£349", href: "/blood-tests/cardiovascular-risk" },
+  { name: "Women's Health", price: "£375", href: "/blood-tests/womens-hormones" },
+  { name: "Men's Health", price: "£375", href: "/blood-tests/mens-testosterone" },
+  { name: "Energy & Fatigue", price: "£249", href: "/blood-tests/fatigue-energy" },
+  { name: "Weight & Metabolism", price: "£199", href: "/blood-tests/metabolic-weight" },
+];
+
 const testimonials = [
   { src:"/testimonials/story-1.mp4", poster:"/testimonials/story-1-poster.jpg", name:"Chris O.", age:"65", role:"Retired business owner" },
   { src:"/testimonials/story-2.mp4", poster:"/testimonials/story-2-poster.jpg", name:"K.O.", age:"54", role:"Business owner" },
@@ -480,6 +490,9 @@ export default function HomePage() {
               <Link href="/metabolic-quiz" className="btn btn-fo" style={{ textAlign: "center", padding: "14px 24px" }}>
                 Check your metabolic age free
               </Link>
+              <Link href="/gp-consultations" style={{ fontSize: ".86rem", fontWeight: 600, color: "var(--fo)", textAlign: "center", textDecoration: "underline", textDecorationColor: "rgba(200,168,75,.8)", textUnderlineOffset: 4 }}>
+                Private GP appointment by secure video, from £59 →
+              </Link>
               <p style={{ fontSize: ".74rem", color: "var(--sl3)", lineHeight: 1.6, textAlign: "center", margin: 0 }}>
                 Led by Dr Tosin Taiwo, NHS GP · Delivered with a CQC-regulated partner · Video testimonials below
               </p>
@@ -495,11 +508,10 @@ export default function HomePage() {
         ══════════════════════════════════════════════════ */}
         <section id="testimonials" className="sec bg-fo">
           <style>{`
-            .vt-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start; }
+            .vt-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; align-items:start; max-width:760px; margin:0 auto; }
             .vt-card { background:rgba(255,255,255,.04); border:1px solid rgba(200,168,75,.18); overflow:hidden; }
             .vt-card video { width:100%; height:auto; max-height:620px; display:block; background:#000; }
-            .vt-soon { display:flex; align-items:center; justify-content:center; text-align:center; padding:40px 24px; min-height:300px; }
-            @media (max-width:820px){ .vt-grid{ grid-template-columns:1fr 1fr; } .vt-soon{ grid-column:1/-1; min-height:auto; padding:28px; } }
+            @media (max-width:820px){ .vt-grid{ grid-template-columns:1fr 1fr; } }
             @media (max-width:520px){ .vt-grid{ grid-template-columns:1fr; } }
           `}</style>
           <div className="wrap" style={{ maxWidth: 1000 }}>
@@ -524,14 +536,6 @@ export default function HomePage() {
                   </div>
                 </div>
               ))}
-              <div className="vt-card vt-soon">
-                <div>
-                  <p className="cg" style={{ fontSize:"1.6rem", lineHeight:1.2, color:"var(--go)", marginBottom:10 }}>More stories<br/>coming soon</p>
-                  <p style={{ fontSize:".78rem", color:"rgba(246,241,232,.55)", lineHeight:1.7 }}>
-                    New stories are added as the people we work with choose to share them.
-                  </p>
-                </div>
-              </div>
             </div>
             <p style={{ fontSize:".72rem", color:"rgba(246,241,232,.4)", textAlign:"center", marginTop:24, lineHeight:1.7 }}>
               Shared with written patient consent. Individual outcomes vary.
@@ -633,9 +637,32 @@ export default function HomePage() {
                 </p>
               </div>
             </ScrollReveal>
+            <div style={{ background:"var(--wh)", border:"1px solid rgba(200,168,75,.4)", borderLeft:"3px solid var(--go)", padding:"clamp(20px,4vw,28px)", display:"flex", flexWrap:"wrap", alignItems:"center", justifyContent:"space-between", gap:20, marginBottom:24 }}>
+              <div style={{ flex:"1 1 300px" }}>
+                <p className="lbl" style={{ marginBottom:6 }}>Private GP appointments · Book and pay online</p>
+                <h3 className="cg" style={{ fontSize:"clamp(1.35rem,2.8vw,1.8rem)", fontWeight:500, color:"var(--sl)", lineHeight:1.25, margin:"0 0 6px" }}>
+                  See Dr Tosin by secure video, from £59.
+                </h3>
+                <p style={{ fontSize:".88rem", color:"var(--sl2)", lineHeight:1.8, margin:0 }}>
+                  Choose 15 minutes for one concern or 20 minutes when you need longer.{" "}
+                  <Link href="/gp-consultations" style={{ color:"var(--fo)", fontWeight:600, textDecoration:"underline" }}>What a GP appointment covers</Link>
+                </p>
+              </div>
+              <div style={{ display:"flex", flexWrap:"wrap", gap:10 }}>
+                <Link href={bookUrl("gp-consultation-15")} className="btn btn-go">15 minutes · £59 →</Link>
+                <Link href={bookUrl("gp-consultation-20")} className="btn btn-fo">20 minutes · £89 →</Link>
+              </div>
+            </div>
             <div className="offer-grid">
               {offers.map((o, i) => (
                 <OfferCard key={o.name} o={o} delay={i * 80} />
+              ))}
+            </div>
+            <div style={{ display:"flex", flexWrap:"wrap", justifyContent:"center", gap:"8px 22px", marginTop:28 }}>
+              {panelLinks.map(p => (
+                <Link key={p.href} href={p.href} style={{ fontSize:".86rem", color:"var(--sl2)", textDecoration:"underline", textDecorationColor:"rgba(0,0,0,.2)", textUnderlineOffset:4 }}>
+                  {p.name} <strong style={{ color:"var(--fo)" }}>{p.price}</strong>
+                </Link>
               ))}
             </div>
             <div style={{ textAlign:"center", marginTop:24 }}>
@@ -659,14 +686,19 @@ export default function HomePage() {
               gap: 20,
             }}>
               <div>
-                <p className="lbl" style={{ color: "var(--go2)", marginBottom: 6 }}>Free · No account needed</p>
+                <p className="lbl" style={{ color: "var(--go2)", marginBottom: 6 }}>Two free quizzes · No account needed</p>
                 <h2 className="cg" style={{ fontSize: "clamp(1.5rem,3.5vw,2.4rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.15, margin: 0 }}>
-                  Check your metabolic age for free
+                  Check your metabolic age, or see if your symptoms fit perimenopause
                 </h2>
               </div>
-              <Link href="/metabolic-quiz" className="btn btn-go" style={{ flexShrink: 0, whiteSpace: "nowrap" }}>
-                Take the quiz →
-              </Link>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, maxWidth: "100%" }}>
+                <Link href="/metabolic-quiz" className="btn btn-go" style={{ whiteSpace: "nowrap" }}>
+                  Metabolic age quiz →
+                </Link>
+                <Link href="/perimenopause-quiz" className="btn btn-ol-lt" style={{ whiteSpace: "nowrap" }}>
+                  Perimenopause quiz →
+                </Link>
+              </div>
             </div>
           </div>
         </section>

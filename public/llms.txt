@@ -1,0 +1,58 @@
+# Veridian Clinic
+
+> Veridian Clinic is a UK private clinic for metabolic health, cardiovascular risk and longevity, led by Dr Oluwatosin (Tosin) Taiwo, MBBS MRCGP MRCS, a practising NHS GP. It offers private GP appointments by secure video and doctor-interpreted blood test panels for adults aged 18 and over. Clinical services run through ThanksDoc's CQC-registered framework. Veridian does not replace NHS registration and is not an emergency service: in an emergency call 999, and for urgent advice call NHS 111.
+
+Contact: 020 3633 9518 (phone and WhatsApp), https://veridianclinic.com/contact
+
+All articles are written and clinically reviewed by Dr Taiwo. Prices below are in GBP and are the same as those shown on the site. Every blood test panel includes a results consultation with the doctor.
+
+## Services and prices
+
+- [Private GP appointments](https://veridianclinic.com/gp-consultations): Secure video appointment with a named GP, including evenings. 15 minutes £59, 20 minutes £89. Booked and paid online.
+- [Discovery Core](https://veridianclinic.com/discovery-call): 30 minute GP consultation reviewing metabolic health and deciding which tests are worth doing. £127.
+- [All assessments compared](https://veridianclinic.com/assessments): Every panel, what it measures and what it costs.
+- [Metabolic Baseline](https://veridianclinic.com/assessments): Broad metabolic and cardiovascular panel including ApoB, lipoprotein(a), fasting insulin and homocysteine. £595.
+- [Longevity Panel](https://veridianclinic.com/blood-tests/biological-age): The widest panel, including ApoB, lipoprotein(a), fasting insulin, homocysteine and an omega-3 index. £795.
+- [Performance](https://veridianclinic.com/blood-tests/optimiser-baseline): Panel for people training hard, including ApoB, lipoprotein(a), fasting insulin and IGF-1. £549.
+- [Cardiovascular](https://veridianclinic.com/blood-tests/cardiovascular-risk): ApoB, lipoprotein(a), hs-CRP, homocysteine, fasting insulin and HbA1c. £349.
+- [Weight & Metabolism](https://veridianclinic.com/blood-tests/metabolic-weight): ApoB, lipoprotein(a), fasting insulin and uric acid. £199.
+- [Energy & Fatigue](https://veridianclinic.com/blood-tests/fatigue-energy): Panel for persistent tiredness, including fasting insulin. £249.
+- [Women's Health](https://veridianclinic.com/blood-tests/womens-hormones): Hormone panel with fasting insulin and lipoprotein(a). £375.
+- [Men's Health](https://veridianclinic.com/blood-tests/mens-testosterone): Testosterone and hormone panel with fasting insulin, lipoprotein(a), morning cortisol and DHEA-S. £375.
+- [Micronutrient test](https://veridianclinic.com/micronutrient-test): Vitamin and mineral status. £295.
+- [Weight management](https://veridianclinic.com/weight-loss): Doctor-led weight management consultation. Treatment options are decided in consultation on clinical criteria.
+- [Private GP in Cambridge](https://veridianclinic.com/private-gp-cambridge): Information for patients in and around Cambridge.
+
+## Free tools
+
+- [Metabolic age quiz](https://veridianclinic.com/metabolic-quiz): 10 questions, gives an estimated metabolic age. It is a screening estimate, not a diagnosis.
+- [Perimenopause quiz](https://veridianclinic.com/perimenopause-quiz): Short symptom quiz for women who think their symptoms may fit perimenopause. Not a diagnosis.
+
+## Single marker explainers
+
+- [ApoB](https://veridianclinic.com/blood-tests/apob): What apolipoprotein B measures and how it sits alongside a standard cholesterol test.
+- [Lipoprotein(a)](https://veridianclinic.com/blood-tests/lipoprotein-a): What lipoprotein(a) is and who is usually tested for it.
+- [Fasting insulin](https://veridianclinic.com/blood-tests/fasting-insulin): What a fasting insulin test measures and how it is read alongside glucose and HbA1c.
+- [Markers guide](https://veridianclinic.com/markers-guide): Plain English guide to the markers Veridian measures.
+
+## Articles
+
+- [ApoB vs LDL cholesterol](https://veridianclinic.com/blog/apob-vs-ldl)
+- [Lipoprotein(a), ApoB and triglycerides](https://veridianclinic.com/blog/lipoprotein-a-apob-triglycerides)
+- [Fasting insulin: the missing early signal in metabolic disease](https://veridianclinic.com/blog/fast-insulin)
+- [Metabolic syndrome remission: what the evidence supports](https://veridianclinic.com/blog/reversing-metabolic-syndrome)
+- [Leptin resistance](https://veridianclinic.com/blog/leptin-resistance)
+- [Homocysteine](https://veridianclinic.com/blog/homocysteine)
+- [Vitamin D](https://veridianclinic.com/blog/vitamin-d)
+- [Omega-3](https://veridianclinic.com/blog/omega-3)
+- [Multivitamins](https://veridianclinic.com/blog/multivitamins)
+- [Sulforaphane](https://veridianclinic.com/blog/sulforaphane)
+- [Vigorous exercise](https://veridianclinic.com/blog/vigorous-exercise)
+- [Should I take a statin?](https://veridianclinic.com/blog/should-i-take-a-statin)
+- [What a private GP checks that your NHS panel does not](https://veridianclinic.com/blog/what-private-gp-checks-nhs-doesnt)
+- [All articles](https://veridianclinic.com/blog)
+
+## About
+
+- [About Dr Tosin Taiwo](https://veridianclinic.com/about): Background, qualifications and clinical interests.
+- [Terms](https://veridianclinic.com/terms) and [Privacy](https://veridianclinic.com/privacy)

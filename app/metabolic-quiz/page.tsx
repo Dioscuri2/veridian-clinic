@@ -93,7 +93,7 @@ const QUESTIONS = [
     id: "activity",
     type: "choice" as const,
     label: "How active are you each week?",
-    helper: "Skeletal muscle is the primary site of glucose disposal. Regular resistance training is one of the most direct levers for reversing insulin resistance.",
+    helper: "Skeletal muscle is the primary site of glucose disposal. Regular resistance training is one of the most direct levers for improving insulin sensitivity.",
     options: [
       { label: "Strength and cardio, 4 or more sessions per week", value: "high" },
       { label: "2-3 sessions per week, mixed types", value: "mid" },

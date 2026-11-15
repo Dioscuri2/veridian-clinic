@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "GP Discovery Core Consultation",
   description: "A focused 30-minute GP-led consultation to review your key metabolic risk factors and recommend the right diagnostic next step.",
   alternates: { canonical: "https://veridianclinic.com/discovery-call" },
+  openGraph: { type: "website", locale: "en_GB", siteName: "Veridian Clinic", url: "https://veridianclinic.com/discovery-call", title: "GP Discovery Core Consultation | Veridian Clinic", description: "A focused 30-minute GP-led consultation to review your key metabolic risk factors and recommend the right diagnostic next step.", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }] },
 };
 
 const agenda = [

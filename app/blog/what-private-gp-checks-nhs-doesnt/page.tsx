@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "A GP-authored breakdown of exactly which markers a standard NHS blood panel includes, which it omits, and why. Covers ApoB, fasting insulin, Lp(a), homocysteine and the difference between 'no disease' and 'optimal'.",
   alternates: { canonical: "https://veridianclinic.com/blog/what-private-gp-checks-nhs-doesnt" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "What a Private GP Checks That Your NHS Panel Does Not",
     description:
       "Standard NHS panels are built to detect disease that has already arrived, not to detect trajectory. Here is exactly what gets left out, and why it matters.",
@@ -34,7 +34,7 @@ const schema = {
   headline: "What a private GP checks that your NHS panel does not",
   description:
     "A GP-authored breakdown of which markers a standard NHS blood panel includes, which it omits, and why that gap matters for early metabolic and cardiovascular risk.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -71,7 +71,7 @@ export default function WhatPrivateGpChecksPage() {
 
         <h2 className="cg" style={sectionHeading}>The main omissions</h2>
         <p style={paragraph}>
-          <strong>Fasting insulin.</strong> Insulin rises to compensate for insulin resistance for years, sometimes a decade, before glucose or HbA1c drift out of range. By the time HbA1c is abnormal, the process is well established. Fasting insulin catches it while it is still readily reversible, and it is not on standard panels at all. See our{" "}
+          <strong>Fasting insulin.</strong> Insulin rises to compensate for insulin resistance for years, sometimes a decade, before glucose or HbA1c drift out of range. By the time HbA1c is abnormal, the process is well established. Fasting insulin catches it while it still responds readily to change, and it is not on standard panels at all. See our{" "}
           <Link href="/blog/fast-insulin" style={{ color: "var(--fo)", fontWeight: 600 }}>full guide to fasting insulin</Link>.
         </p>
         <p style={paragraph}>

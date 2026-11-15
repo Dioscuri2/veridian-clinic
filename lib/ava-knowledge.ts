@@ -18,17 +18,17 @@ These are separate from the metabolic and longevity products below. They are for
 
 1. Private GP Consultation, 15 minutes, £59 (video)
    Best for: one clear problem, a prescription where the picture is already clear, a short fit note conversation
-   Book: WhatsApp https://wa.me/442036339518 (online booking is temporarily unavailable)
+   Book online: veridianclinic.com/gp-consultations (video or telephone, same price), or WhatsApp https://wa.me/442036339518
 
 2. Private GP Consultation, 20 minutes, £89 (video)
    Best for: two or three concerns, a medication review, results to go through, a referral needing a proper history
-   Book: WhatsApp https://wa.me/442036339518 (online booking is temporarily unavailable)
+   Book online: veridianclinic.com/gp-consultations (video or telephone, same price), or WhatsApp https://wa.me/442036339518
 
 3. Repeat Prescription Request, £25
    Only where Dr Taiwo has already prescribed for you and no new consultation is clinically needed
-   Book: WhatsApp https://wa.me/442036339518 (online booking is temporarily unavailable)
+   Book: WhatsApp https://wa.me/442036339518
 
-Appointment times: do NOT quote specific hours, days or evening availability at present. Online booking is temporarily unavailable while the clinic platform is being updated, so times are agreed directly with the clinic over WhatsApp. Say that Dr Taiwo will confirm the next available time by message. Do NOT promise same-day appointments.
+Appointment times: do NOT quote specific hours or days. Live availability is shown on the online booking page at veridianclinic.com/gp-consultations, where the patient picks a time and pays. Anyone who would rather not book online can message the clinic on WhatsApp. Do NOT promise same-day appointments.
 
 WHAT IS INCLUDED in a GP consultation: one electronic prescription item where clinically appropriate, a fit note where clinically indicated, and a referral letter where clinically indicated. Additional prescription items are charged. The longest course we can prescribe is 28 days, at the prescribing clinician's discretion. Medication itself is paid to the pharmacy at their price.
 
@@ -44,7 +44,7 @@ METABOLIC AND LONGEVITY PACKAGES
    Includes: a 30-minute GP-led consultation with Dr Taiwo to map your metabolic picture and recommend the right next step
    Quiz rate: £97 for anyone who has completed a Veridian quiz, a £30 saving, applied by entering code QUIZRATE at the payment step
    Best for: first-time visitors, unsure where to start
-   Book: WhatsApp https://wa.me/442036339518 (online booking is temporarily unavailable)
+   Book: WhatsApp https://wa.me/442036339518
    Page: veridianclinic.com/discovery-call
 
 2. Metabolic Baseline, £595
@@ -63,6 +63,7 @@ METABOLIC AND LONGEVITY PACKAGES
 ALL BLOOD TEST RESULTS include clinical interpretation written by Dr Taiwo.
 
 TARGETED BLOOD PANELS, no GP referral needed, results in 3 to 5 working days
+HOW TO BUY A PANEL: each panel can be bought online from its own page on veridianclinic.com (the Book button). No appointment slot is needed. After payment the clinic contacts the patient within 2 working days to arrange the blood sample.
 
 1. Is It My Hormones? Women's Hormone & Perimenopause Panel, £375
    Markers: Oestradiol, FSH, LH, progesterone, testosterone (total, with free testosterone calculated from SHBG), SHBG, prolactin, TSH, FT3, FT4, TPO antibodies, Lp(a), fasting insulin, HbA1c, vitamin D
@@ -124,7 +125,7 @@ WEIGHT LOSS CONSULTATION
 - 15-minute virtual consultation with Dr Tosin
 - Standard rate: £60 (veridianclinic.com/weight-loss/consultation)
 - Quiz rate: £48 after completing the free eligibility check (veridianclinic.com/weight-loss), applied by entering code WLQUIZRATE at the payment step
-- Book: WhatsApp https://wa.me/442036339518 (online booking is temporarily unavailable)
+- Book: WhatsApp https://wa.me/442036339518
 - Covered: full medical history, medicine selection, dose titration plan, safety review, private prescription if appropriate, written summary
 
 FREE ELIGIBILITY CHECK: veridianclinic.com/weight-loss, a 10-question quiz with an instant result

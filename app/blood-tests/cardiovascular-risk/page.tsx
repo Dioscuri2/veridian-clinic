@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Your cholesterol result misses the most important cardiovascular risk markers. ApoB, Lp(a), homocysteine, small dense LDL and fasting insulin: a private, GP-interpreted cardiovascular panel. £349.",
   alternates: { canonical: "https://veridianclinic.com/blood-tests/cardiovascular-risk" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Cardiovascular Risk Blood Test UK: Beyond Cholesterol | Veridian Clinic",
     description: "ApoB, Lp(a), homocysteine, small dense LDL: the cardiovascular markers your NHS test didn't include. GP-reviewed written report. £349.",
     url: "https://veridianclinic.com/blood-tests/cardiovascular-risk",
@@ -41,7 +41,7 @@ const schema = {
   "@type": "Article",
   headline: "Private Cardiovascular Risk Blood Test UK: Beyond Cholesterol",
   description: "A private cardiovascular risk panel including ApoB, Lp(a), homocysteine, small dense LDL, hs-CRP and fasting insulin: the markers your standard cholesterol test does not include.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: { "@type": "Organization", name: "Veridian Clinic", url: "https://veridianclinic.com" },
   url: "https://veridianclinic.com/blood-tests/cardiovascular-risk",
 };
@@ -154,7 +154,7 @@ export default function CardiovascularRiskPage() {
         <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
         <div style={{ display: "grid", gap: 10 }}>
           {[
-            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £249 (Energy & Fatigue)" },
+            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
             { href: "/blood-tests/optimiser-baseline", label: "Optimiser's Baseline", note: "£549" },
             { href: "/blood-tests/metabolic-weight", label: "Metabolic Weight Resistance Panel", note: "£199" },
             { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },

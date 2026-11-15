@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "The omega-3 index measures EPA and DHA in red blood cell membranes and is one of the strongest predictors of cardiovascular risk available. A high index is linked to roughly 90% lower sudden cardiac death risk. It is not on any standard NHS panel. This GP-authored guide explains what it measures, what the research shows, and how to test privately in the UK.",
   alternates: { canonical: "https://veridianclinic.com/blog/omega-3" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Omega-3 Index UK The Heart Risk Marker You've Never Had Tested | Veridian Clinic",
     description:
       "A high omega-3 index is linked to roughly 90% lower sudden cardiac death risk vs a low index. It is not on any NHS panel. Here is what the research shows and how to test.",
@@ -41,7 +41,7 @@ const schema = {
   headline: "Omega-3 Index Test UK: The Cardiovascular Marker Your Blood Panel Doesn't Include",
   description:
     "The omega-3 index measures EPA and DHA in red blood cell membranes. A high index is linked to roughly 90% lower sudden cardiac death risk. This GP-authored guide explains what it measures, what the research shows, and how to test in the UK.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",

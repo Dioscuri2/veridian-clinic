@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Three large randomised controlled trials in adults 65+ found that a standard multivitamin slowed global cognitive ageing by roughly two years and episodic memory ageing by roughly five years compared to placebo. This GP-authored guide explains what the COSMOS trials found, why widespread nutrient shortfalls are more common than assumed, and when testing beats guessing.",
   alternates: { canonical: "https://veridianclinic.com/blog/multivitamins" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Do Multivitamins Work? The COSMOS Trials Changed the Answer | Veridian Clinic",
     description:
       "Three large RCTs found multivitamins slowed cognitive ageing by ~2 years and episodic memory ageing by ~5 years vs placebo. Here is what that means.",
@@ -41,7 +41,7 @@ const schema = {
   headline: "Do Multivitamins Work UK: What the COSMOS Trials Actually Found",
   description:
     "Three large randomised controlled trials found that a standard multivitamin slowed cognitive ageing by roughly two years and episodic memory ageing by five years vs placebo. This GP-authored guide explains what the evidence means and when targeted testing is better.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",

@@ -50,7 +50,7 @@ const schema = {
   headline: "The Cardiovascular Triple Threat: Lipoprotein(a), ApoB, and Triglycerides",
   description:
     "Lipoprotein(a), ApoB, and triglyceride-rich remnant particles are three independent atherogenic pathways that your standard NHS cholesterol test does not measure.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -87,8 +87,8 @@ export default function LpaApoBTriglyceridesPage() {
         heroImage="/blog/lipoprotein-a-apob-triglycerides.jpg"
         heroAlt="Arterial cross-section showing Lp(a), ApoB, and triglyceride cardiovascular risk"
         ctas={[
-          { href: bookUrl("baseline"), label: "Book the Core Metabolic Assessment includes ApoB and Lp(a) →" },
-          { href: bookUrl("longevity-panel"), label: "Book the Advanced Longevity Assessment £795", variant: "secondary" },
+          { href: bookUrl("baseline"), label: "Book the Metabolic Baseline, which includes ApoB and Lp(a) →" },
+          { href: bookUrl("longevity-panel"), label: "Book the Longevity Panel £795", variant: "secondary" },
           { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
         ]}
       >
@@ -304,7 +304,7 @@ export default function LpaApoBTriglyceridesPage() {
 
         <div style={callout}>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-            <strong style={{ color: "var(--fo)" }}>Validated by the 2026 ACC/AHA guidelines:</strong> the updated March 2026 ACC/AHA lipid guidelines specifically endorse Lp(a), ApoB, hsCRP, and triglycerides as a risk-refinement toolkit beyond standard LDL-C. This is precisely the panel that Veridian's Core Metabolic Assessment and Advanced Longevity Assessment, a comprehensive workup that reflects where the evidence has now arrived, even though routine NHS care has not yet caught up.
+            <strong style={{ color: "var(--fo)" }}>Validated by the 2026 ACC/AHA guidelines:</strong> the updated March 2026 ACC/AHA lipid guidelines specifically endorse Lp(a), ApoB, hsCRP, and triglycerides as a risk-refinement toolkit beyond standard LDL-C. This is precisely the panel that Veridian's Metabolic Baseline and Longevity Panel, a comprehensive workup that reflects where the evidence has now arrived, even though routine NHS care has not yet caught up.
           </p>
         </div>
 
@@ -322,17 +322,17 @@ export default function LpaApoBTriglyceridesPage() {
             Measure all three: Lp(a), ApoB, and triglycerides
           </p>
           <p style={{ color: "rgba(246,241,232,.92)", fontSize: "1.15rem", fontWeight: 500, lineHeight: 1.45, margin: "0 0 12px", fontFamily: "Georgia, serif" }}>
-            Veridian's Core Metabolic Assessment includes the complete triple-threat panel alongside fasting insulin, HbA1c, full thyroid, sex hormones, and inflammatory markers, reviewed in detail with Dr Taiwo.
+            Veridian's Metabolic Baseline includes the complete triple-threat panel alongside fasting insulin, HbA1c, full thyroid, sex hormones, and inflammatory markers, reviewed in detail with Dr Taiwo.
           </p>
           <p style={{ color: "rgba(246,241,232,.65)", fontSize: ".88rem", lineHeight: 1.75, margin: "0 0 20px" }}>
             You will leave with your Lp(a) level (reported in nmol/L, not the ambiguous mg/L scale used by most NHS labs), your ApoB with an evidence-based target, your triglyceride burden in fasting and clinical context, and a personalised plan that sequences interventions in the right order for your specific pattern.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <Link href={bookUrl("baseline")} className="btn btn-go" style={{ fontSize: ".88rem" }}>
-              Book the Core Metabolic Assessment £595 →
+              Book the Metabolic Baseline £595 →
             </Link>
             <Link href={bookUrl("longevity-panel")} className="btn" style={{ fontSize: ".88rem", background: "transparent", border: "1px solid rgba(246,241,232,.25)", color: "rgba(246,241,232,.8)" }}>
-              Advanced Longevity Assessment £795
+              Longevity Panel £795
             </Link>
           </div>
         </div>

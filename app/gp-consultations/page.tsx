@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   description:
     "Fast access to a named, NHS-experienced private GP by secure video, including evening appointments. 15 minutes £59 or 20 minutes £89. Adults 18 and over, UK-wide, no registration needed.",
   alternates: { canonical: PAGE_URL },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private GP Video Consultation UK | Evening Appointments | Veridian Clinic",
     description:
       "Speak to the same named GP by secure video, with daytime and evening appointments. 15 minutes £59, 20 minutes £89. Adults 18 and over.",

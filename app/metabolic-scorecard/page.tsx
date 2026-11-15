@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://veridianclinic.com/metabolic-scorecard",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Metabolic Health Scorecard | Veridian Clinic",
     description:
       "A free 7-question metabolic risk scorecard with waist-to-height ratio, sleep, activity, and diet scoring.",

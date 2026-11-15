@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "A comprehensive performance and longevity blood panel for health optimisers. IGF-1, ApoB, Lp(a), sdLDL, Adiponectin, testosterone, morning cortisol, fasting insulin, full organ safety. GP-reviewed written report and a GP-led 30-minute consultation included. £549.",
   alternates: { canonical: "https://veridianclinic.com/blood-tests/optimiser-baseline" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Optimiser Baseline Blood Test UK: Performance & Longevity Panel | Veridian Clinic",
     description: "The health optimiser's baseline panel. IGF-1, ApoB, Lp(a), testosterone, morning cortisol, Adiponectin and full organ safety. GP-reviewed written report and a GP-led 30-minute consultation included. £549.",
     url: "https://veridianclinic.com/blood-tests/optimiser-baseline",
@@ -41,7 +41,7 @@ const schema = {
   "@type": "Article",
   headline: "Private Optimiser Baseline Blood Test UK: Performance and Longevity Panel",
   description: "A private health optimiser baseline panel including IGF-1, ApoB, Lp(a), sdLDL, Adiponectin, testosterone, morning cortisol, fasting insulin, Cystatin C and full organ safety markers. Includes a GP-reviewed written report with a prioritised optimisation plan and a GP-led 30-minute consultation to go through the results.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: { "@type": "Organization", name: "Veridian Clinic", url: "https://veridianclinic.com" },
   url: "https://veridianclinic.com/blood-tests/optimiser-baseline",
 };

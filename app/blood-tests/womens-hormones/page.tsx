@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/womens-hormones",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Perimenopause Blood Test UK: Private Women's Hormone Panel | Veridian Clinic",
     description:
       "Private perimenopause and female hormone testing in the UK. Oestradiol, FSH, progesterone, testosterone, thyroid, Lp(a) and fasting insulin, interpreted by a GP. £375.",
@@ -46,7 +46,7 @@ const schema = {
   headline: "Perimenopause Blood Test UK: Private Women's Hormone Panel",
   description:
     "A private perimenopause and female hormone blood test revealing oestradiol, FSH, LH, progesterone, testosterone, thyroid function, Lp(a) and fasting insulin, interpreted by a GP with a written clinical report.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -163,7 +163,7 @@ export default function WomensHormonesPage() {
             {[
               { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: "£375" },
               { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: "£249" },
-              { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Blood Test", note: "From £795" },
+              { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Blood Test", note: "Included in this panel" },
               { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £249" },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
             ].map((t) => (

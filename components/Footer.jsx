@@ -5,35 +5,6 @@ import { bookUrl } from "@/data/panels";
 
 const LegalModal = lazy(() => import("./LegalModal"));
 
-function PatientPortalLink() {
-  const [showMsg, setShowMsg] = useState(false);
-  return (
-    <span style={{ position: "relative", display: "inline-block" }}>
-      <button
-        onClick={() => setShowMsg(v => !v)}
-        style={{
-          background: "none", border: "none", cursor: "pointer", padding: 0,
-          fontSize: ".92rem", color: "rgba(246,241,232,.75)", textDecoration: "underline",
-          textDecorationColor: "rgba(246,241,232,.25)", fontFamily: "inherit",
-        }}
-      >
-        Patient Portal
-      </button>
-      {showMsg && (
-        <span style={{
-          position: "absolute", bottom: "calc(100% + 8px)", left: "50%",
-          transform: "translateX(-50%)",
-          background: "var(--fo)", color: "var(--sl)", fontSize: ".78rem",
-          fontWeight: 600, letterSpacing: ".06em", padding: "6px 12px",
-          whiteSpace: "nowrap", pointerEvents: "none",
-        }}>
-          Coming soon
-        </span>
-      )}
-    </span>
-  );
-}
-
 const footerLinkStyle = {
   fontSize: ".88rem",
   color: "rgba(246,241,232,.65)",
@@ -99,7 +70,7 @@ export default function Footer() {
               Assessments
             </Link>
             <Link href="/weight-loss" style={{ fontSize: ".92rem", color: "rgba(246,241,232,.75)", textDecoration: "underline", textDecorationColor: "rgba(246,241,232,.25)" }}>
-              Weight Loss Injections
+              Weight Management
             </Link>
             <Link href={bookUrl("discovery")} style={{ fontSize: ".92rem", color: "rgba(246,241,232,.75)", textDecoration: "underline", textDecorationColor: "rgba(246,241,232,.25)" }}>
               Book Now
@@ -107,13 +78,15 @@ export default function Footer() {
             <Link href="/metabolic-quiz" style={{ fontSize: ".92rem", color: "rgba(246,241,232,.75)", textDecoration: "underline", textDecorationColor: "rgba(246,241,232,.25)" }}>
               Metabolic Quiz
             </Link>
+            <Link href="/perimenopause-quiz" style={{ fontSize: ".92rem", color: "rgba(246,241,232,.75)", textDecoration: "underline", textDecorationColor: "rgba(246,241,232,.25)" }}>
+              Perimenopause Quiz
+            </Link>
             <Link href="/gp-consultations" style={{ fontSize: ".92rem", color: "rgba(246,241,232,.75)", textDecoration: "underline", textDecorationColor: "rgba(246,241,232,.25)" }}>
               GP Consultations
             </Link>
             <Link href="/private-gp-cambridge" style={{ fontSize: ".92rem", color: "rgba(246,241,232,.75)", textDecoration: "underline", textDecorationColor: "rgba(246,241,232,.25)" }}>
               Private GP Cambridge
             </Link>
-            <PatientPortalLink />
           </div>
 
           {/* Body text */}

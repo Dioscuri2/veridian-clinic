@@ -6,11 +6,11 @@ import { bookUrl } from "@/data/panels";
 export const metadata: Metadata = {
   title: { absolute: "Lipoprotein(a) Blood Test UK: Private Lp(a) Testing | Veridian Clinic" },
   description:
-    "A private Lp(a) blood test in the UK measures your lipoprotein(a) level, a genetically determined cardiovascular risk marker that the NHS doesn't routinely test. Affects 1 in 5 people. Included in the Longevity Panel (£795), interpreted by a GP with a personalised action plan.",
+    "A private Lp(a) blood test in the UK measures your lipoprotein(a) level, a genetically determined cardiovascular risk marker that the NHS doesn't routinely test. Affects 1 in 5 people. Included in Veridian panels from £199, including the Cardiovascular panel (£349) and the Longevity Panel (£795), interpreted by a GP with a personalised action plan.",
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/lipoprotein-a",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Lipoprotein(a) Blood Test UK: Private Lp(a) Testing | Veridian Clinic",
     description:
       "Private Lp(a) testing in the UK. Lipoprotein(a) is a genetically inherited cardiovascular risk factor affecting 1 in 5 people, invisible on standard NHS panels and independent of lifestyle.",
@@ -43,7 +43,7 @@ const schema = {
   headline: "Lipoprotein(a) Blood Test UK: Private Lp(a) Testing",
   description:
     "Lipoprotein(a) is a genetically determined cardiovascular risk marker that the NHS does not routinely test. Elevated Lp(a) affects 1 in 5 people and is largely independent of lifestyle, making it essential to know your level as early as possible.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -148,16 +148,16 @@ export default function LipoproteinATestPage() {
           <li><strong>Lifestyle optimisation for all other modifiable factors:</strong> blood pressure, insulin resistance, smoking cessation, ApoB, and inflammatory markers all need to be at their best to offset the fixed risk Lp(a) adds.</li>
         </ul>
 
-        <h2 className="cg" style={sectionHeading}>How Lp(a) is included in Veridian&apos;s Longevity Panel</h2>
+        <h2 className="cg" style={sectionHeading}>Which Veridian panels include Lp(a)?</h2>
         <p style={paragraph}>
-          Lp(a) is a standard component of Veridian&apos;s Longevity Panel (£795), which includes 150+ markers covering cardiovascular risk, metabolic function, organ health, hormones, inflammation, and a biological age estimate. Lp(a) is interpreted alongside ApoB, fasting insulin, triglycerides, HbA1c and inflammatory markers, the full cardiovascular context that makes a single Lp(a) number clinically meaningful.
+          Lp(a) is included in the Weight &amp; Metabolism panel (£199), the Cardiovascular panel (£349), the Women&apos;s Health and Men&apos;s Health panels (£375 each), the Metabolic Baseline (£595) and the Longevity Panel (£795). The Longevity Panel is the widest of these and includes 150+ markers covering cardiovascular risk, metabolic function, organ health, hormones, inflammation, and a biological age estimate. Lp(a) is interpreted alongside ApoB, fasting insulin, triglycerides, HbA1c and inflammatory markers, the full cardiovascular context that makes a single Lp(a) number clinically meaningful.
         </p>
         <p style={paragraph}>
           Every Longevity Panel result is accompanied by a GP-written report that explains what your Lp(a) level means for your lifetime cardiovascular risk, how it should influence your approach to ApoB management, and whether any specialist review or further investigation is indicated.
         </p>
 
         <ul className="chk">
-          <li>Lp(a) included in Longevity Panel (£795).</li>
+          <li>Lp(a) included in Weight &amp; Metabolism (£199), Cardiovascular (£349) and the Longevity Panel (£795).</li>
           <li>Interpreted alongside ApoB, fasting insulin and the full cardiovascular risk picture.</li>
           <li>Nationally accredited UK laboratory processing.</li>
           <li>GP-written results report with personalised action plan.</li>
@@ -183,9 +183,9 @@ export default function LipoproteinATestPage() {
           <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
           <div style={{ display: "grid", gap: 10 }}>
             {[
-              { href: "/blood-tests/apob", label: "ApoB Blood Test", note: "From £595 (Metabolic Baseline)" },
+              { href: "/blood-tests/apob", label: "ApoB Blood Test", note: "From £199 (Weight & Metabolism)" },
               { href: "/blood-tests/biological-age", label: "Biological Age Test", note: "£795 (Longevity Panel)" },
-              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £249 (Energy & Fatigue)" },
+              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
               { href: "/blood-tests/fatigue-energy", label: "Energy & Fatigue Panel", note: "£249" },
               { href: "/blood-tests/cardiovascular-risk", label: "Cardiovascular Risk Panel", note: "£349" },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },

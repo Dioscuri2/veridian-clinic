@@ -64,7 +64,7 @@ const schema = {
   headline: "Should I Take a Statin? What to Check Before You Decide",
   description:
     "Been told your cholesterol is borderline or that you need a statin? Here is what the NHS test does not measure, which lifestyle changes actually move the needle, and when a statin is genuinely the right call.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",

@@ -39,6 +39,7 @@ const staticRoutes: [route: string, lastModified: string][] = [
   ["/blood-tests/metabolic-weight", "2026-11-10"],
   ["/blood-tests/optimiser-baseline", "2026-11-10"],
   ["/blood-tests/womens-hormones", "2026-11-10"],
+  ["/tired-all-the-time-blood-tests-normal", "2026-11-15"],
   ["/book", "2026-09-11"],
   ["/contact", "2026-06-15"],
   ["/cookies", "2026-05-07"],

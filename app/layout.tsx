@@ -33,8 +33,8 @@ const schema = {
  availableService: [
   { "@type": "MedicalProcedure", name: "Discovery Core Consultation", offers: { "@type": "Offer", price: "127", priceCurrency: "GBP" } },
  { "@type": "MedicalProcedure", name: "Energy & Fatigue", offers: { "@type": "Offer", price: "249", priceCurrency: "GBP" } },
- { "@type": "MedicalProcedure", name: "Core Metabolic Assessment", offers: { "@type": "Offer", price: "595", priceCurrency: "GBP" } },
- { "@type": "MedicalProcedure", name: "Advanced Longevity Assessment", offers: { "@type": "Offer", price: "795", priceCurrency: "GBP" } },
+ { "@type": "MedicalProcedure", name: "Metabolic Baseline", offers: { "@type": "Offer", price: "595", priceCurrency: "GBP" } },
+ { "@type": "MedicalProcedure", name: "Longevity Panel", offers: { "@type": "Offer", price: "795", priceCurrency: "GBP" } },
  { "@type": "MedicalProcedure", name: "12-Week Metabolic Reset", offers: { "@type": "Offer", price: "1895", priceCurrency: "GBP" } },
  ],
 };

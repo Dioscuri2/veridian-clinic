@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: "The 7 Metabolic Markers That Actually Matter | Veridian Clinic" },
   description: "A plain-language guide to fasting insulin, ApoB, homocysteine, hs-CRP, ALT, ferritin and vitamin D/B12, the blood markers most GPs don't check but that define your real metabolic risk.",
   alternates: { canonical: "https://veridianclinic.com/markers-guide" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "The 7 Metabolic Markers That Actually Matter | Veridian Clinic",
     description: "Fasting insulin, ApoB, homocysteine and 4 more. What they measure, why they matter, and why your NHS test probably missed them.",
     url: "https://veridianclinic.com/markers-guide",
@@ -277,7 +277,7 @@ export default function MarkersGuidePage() {
                     <Link href="/assessments" className="btn btn-fo">
                       View Assessments →
                     </Link>
-                    <Link href="/metabolic-age" className="btn btn-ol">
+                    <Link href="/metabolic-quiz" className="btn btn-ol">
                       Take the Quiz
                     </Link>
                   </div>

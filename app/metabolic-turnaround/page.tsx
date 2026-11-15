@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: "The Metabolic Turnaround | 90-Day GP-Led Programme | Veridian Clinic" },
   description: "In 90 days, go from guessing to knowing exactly what is happening inside your body. A doctor-built, data-led plan with a GP guiding you every fortnight. From £1,895.",
   alternates: { canonical: "https://veridianclinic.com/metabolic-turnaround" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "The Metabolic Turnaround | Veridian Clinic",
     description: "Comprehensive blood panel, GP interpretation, personalised plan, and 90 days of fortnightly check-ins. Services run through ThanksDoc's CQC-registered framework.",
     url: "https://veridianclinic.com/metabolic-turnaround",

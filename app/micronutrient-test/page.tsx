@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "GP-led micronutrient blood panel measuring red cell magnesium, red cell folate, active B12, zinc, copper and full iron studies, all interpreted against inflammation. 17 markers, GP-reviewed report, from £295.",
   alternates: { canonical: PAGE_URL },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Micronutrient & Vitamin Deficiency Test | Veridian Clinic",
     description:
       "Red cell magnesium, active B12, zinc and copper, interpreted by a GMC-registered GP against hs-CRP. The markers standard UK panels measure badly or not at all.",

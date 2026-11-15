@@ -86,7 +86,7 @@ export default function ClinicalArticleLayout({
                 />
                 <div style={{ lineHeight: 1.6 }}>
                   <p style={{ fontSize: ".88rem", fontWeight: 600, color: "var(--sl)", margin: 0 }}>
-                    Dr Tosin Taiwo <span style={{ fontWeight: 400, color: "var(--sl2)" }}>MBBS MRCGP MRCS</span>
+                    <Link href="/about" rel="author" style={{ color: "var(--sl)", textDecoration: "underline", textDecorationColor: "rgba(200,168,75,.7)", textUnderlineOffset: 3 }}>Dr Tosin Taiwo</Link> <span style={{ fontWeight: 400, color: "var(--sl2)" }}>MBBS MRCGP MRCS</span>
                   </p>
                   <p style={{ fontSize: ".76rem", color: "var(--sl3)", margin: 0 }}>
                     NHS GP Partner · Founder, Veridian Clinic

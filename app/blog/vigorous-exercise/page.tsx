@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Around four cumulative minutes of vigorous exercise per day is linked to roughly 36% lower all-cause and cancer mortality in large population studies. One vigorous minute carries the cancer-risk benefit of approximately 2.5 hours of gentle walking. This GP-authored guide explains what the evidence shows, what vigorous actually means, and why it doesn't require a gym.",
   alternates: { canonical: "https://veridianclinic.com/blog/vigorous-exercise" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Vigorous Exercise and Longevity: 4 Minutes a Day, the Evidence | Veridian Clinic",
     description:
       "Four cumulative minutes of vigorous exercise per day is linked to ~36% lower all-cause and cancer mortality. One vigorous minute equals ~2.5 hours of gentle walking for cancer risk. Here is the evidence.",
@@ -41,7 +41,7 @@ const schema = {
   headline: "Vigorous Exercise and Longevity UK: Four Minutes a Day and the Evidence Behind It",
   description:
     "Four cumulative minutes of vigorous exercise per day is linked to roughly 36% lower all-cause and cancer mortality. This GP-authored guide explains what the research shows, what vigorous means, why it doesn't need a gym, and the structural cardiac and cognitive benefits.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -242,7 +242,7 @@ export default function VigorousExercisePage() {
           {" · "}
           <Link href="/blog/fast-insulin" style={{ color: "var(--go)", textDecoration: "underline" }}>Fasting insulin and early metabolic dysfunction</Link>
           {" · "}
-          <Link href="/blog/reversing-metabolic-syndrome" style={{ color: "var(--go)", textDecoration: "underline" }}>Reversing metabolic syndrome</Link>
+          <Link href="/blog/reversing-metabolic-syndrome" style={{ color: "var(--go)", textDecoration: "underline" }}>Metabolic syndrome remission</Link>
           {" · "}
           <Link href="/blood-tests/fatigue-energy" style={{ color: "var(--go)", textDecoration: "underline" }}>Energy &amp; Fatigue blood test £249</Link>
         </p>

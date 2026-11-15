@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/mens-testosterone",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Testosterone Blood Test UK: Private Men's Hormone Panel | Veridian Clinic",
     description:
       "Private testosterone and male hormone testing in the UK. Free testosterone (calculated), SHBG, LH, FSH, prolactin, DHEA-S, morning cortisol, Lp(a) and fasting insulin. GP-reviewed written report. £375.",
@@ -46,7 +46,7 @@ const schema = {
   headline: "Testosterone Blood Test UK: Private Men's Hormone Panel",
   description:
     "A private men's hormone blood test covering total testosterone, free testosterone (calculated), SHBG, LH, FSH, prolactin, DHEA-S, morning cortisol and Lp(a). GP-reviewed written interpretation with personalised clinical recommendations.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -175,7 +175,7 @@ export default function MensTestosteronePage() {
             {[
               { href: "/blood-tests/womens-hormones", label: "Women's Hormone & Perimenopause Panel", note: "£375" },
               { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: "£249" },
-              { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Blood Test", note: "From £795" },
+              { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Blood Test", note: "Included in this panel" },
               { href: "/blood-tests/optimiser-baseline", label: "Optimiser's Baseline", note: "£549" },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
             ].map((t) => (

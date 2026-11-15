@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://veridianclinic.com/blog/leptin-resistance",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Leptin Resistance: Real Mechanism, Unhelpful Test | Veridian Clinic",
     description:
       "Why persistent hunger despite adequate fat stores is a genuine physiological problem, and why measuring leptin is not the way to act on it.",
@@ -37,7 +37,7 @@ const schema = {
   headline: "Leptin Resistance: A Real Mechanism and an Unhelpful Blood Test",
   description:
     "Leptin resistance genuinely explains persistent hunger and stalled weight loss, but measuring leptin rarely changes clinical management. This article explains the mechanism and the markers that do inform treatment.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -132,7 +132,7 @@ export default function LeptinResistancePage() {
           <li><strong>Sleep.</strong> Short sleep raises ghrelin and lowers leptin sensitivity. This is one of the most reliably reversible drivers of hunger.</li>
           <li><strong>Reducing ultra-processed food.</strong> Controlled feeding work shows meaningfully higher spontaneous calorie intake on ultra-processed diets at matched nutrients.</li>
           <li><strong>Resistance training.</strong> Improves insulin sensitivity independently of weight change.</li>
-          <li><strong>GLP-1 receptor agonists, where clinically appropriate.</strong> These act on appetite regulation directly and are prescribed on clinical criteria, not on a leptin result.</li>
+          <li><strong>Prescription treatment, where clinically appropriate.</strong> This is decided in consultation on clinical criteria, not on a leptin result.</li>
         </ul>
 
         <div style={callout}>

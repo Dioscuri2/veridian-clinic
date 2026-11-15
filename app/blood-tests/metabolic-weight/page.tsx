@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Eating well and exercising but weight won't shift? Fasting insulin, HOMA-IR, adiponectin, uric acid and thyroid: the metabolic panel that explains weight resistance. £199.",
   alternates: { canonical: "https://veridianclinic.com/blood-tests/metabolic-weight" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Metabolic Weight Resistance Blood Test UK | Veridian Clinic",
     description: "Why won't the weight budge? Insulin resistance, adiponectin, thyroid and metabolic markers tested privately. GP-reviewed written report. £199.",
     url: "https://veridianclinic.com/blood-tests/metabolic-weight",
@@ -39,7 +39,7 @@ const schema = {
   "@type": "Article",
   headline: "Private Metabolic Weight Resistance Blood Test UK",
   description: "A private metabolic weight panel including fasting insulin, HOMA-IR, adiponectin, uric acid, Lp(a) and thyroid: the markers that explain why weight won't shift despite diet and exercise.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: { "@type": "Organization", name: "Veridian Clinic", url: "https://veridianclinic.com" },
   url: "https://veridianclinic.com/blood-tests/metabolic-weight",
 };
@@ -121,7 +121,7 @@ export default function MetabolicWeightPage() {
         <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
         <div style={{ display: "grid", gap: 10 }}>
           {[
-            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £249 (Energy & Fatigue)" },
+            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "Included in this panel" },
             { href: "/blood-tests/cardiovascular-risk", label: "Cardiovascular Risk Panel", note: "£349" },
             { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: "£249" },
             { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },

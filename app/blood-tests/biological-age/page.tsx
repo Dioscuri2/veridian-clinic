@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/biological-age",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Biological Age Blood Test UK: Longevity Panel | Veridian Clinic",
     description:
       "Private biological age testing in the UK. 150+ markers across metabolic health, organ function, inflammation, and cardiovascular risk with a GP-written report and biological age estimate.",
@@ -43,7 +43,7 @@ const schema = {
   headline: "Biological Age Blood Test UK: Longevity Panel",
   description:
     "A comprehensive 150+ marker longevity blood test that estimates biological age alongside organ function, metabolic health, inflammation, and cardiovascular risk with a GP-written results report and personalised action plan.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -167,7 +167,7 @@ export default function BiologicalAgeTestPage() {
           </Link>
           {" · "}
           <Link href="/blog/reversing-metabolic-syndrome" style={{ color: "var(--go)", textDecoration: "underline" }}>
-            Reversing metabolic syndrome: what the evidence supports
+            Metabolic syndrome remission: what the evidence supports
           </Link>
           {" · "}
           <Link href="/blog/apob-vs-ldl" style={{ color: "var(--go)", textDecoration: "underline" }}>
@@ -180,9 +180,9 @@ export default function BiologicalAgeTestPage() {
           <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
           <div style={{ display: "grid", gap: 10 }}>
             {[
-              { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Test", note: "From £795 (Longevity Panel)" },
-              { href: "/blood-tests/apob", label: "ApoB Blood Test", note: "From £595 (Metabolic Baseline)" },
-              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £249 (Energy & Fatigue)" },
+              { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Test", note: "From £199 (Weight & Metabolism)" },
+              { href: "/blood-tests/apob", label: "ApoB Blood Test", note: "From £199 (Weight & Metabolism)" },
+              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
               { href: "/blood-tests/fatigue-energy", label: "Energy & Fatigue Panel", note: "£249" },
               { href: "/blood-tests/optimiser-baseline", label: "Optimiser's Baseline", note: "£549" },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },

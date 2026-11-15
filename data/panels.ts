@@ -71,7 +71,7 @@ export const PANELS: Panel[] = [
   {
     slug: "metabolic-baseline",
     productName: "Metabolic Baseline",
-    positioningLine: "The Cardiovascular & Metabolic Deep Dive",
+    positioningLine: "The Cardiovascular & Metabolic Work-Up",
     pricePence: GBP(595),
     landingPage: "/assessments",
     checkoutTier: "baseline",

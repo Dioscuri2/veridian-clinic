@@ -7,14 +7,14 @@ import { bookUrl } from "@/data/panels";
 export const metadata: Metadata = {
   title: { absolute: "Metabolic Syndrome Remission: What the Evidence Actually Supports | Veridian Clinic" },
   description:
-    "Metabolic syndrome is not a fixed diagnosis. Clinical evidence shows meaningful reversal is achievable in 12 weeks through targeted changes to diet, activity, sleep, and body composition, with objective biomarker tracking to confirm what is actually improving.",
+    "Metabolic syndrome is not a fixed diagnosis. Clinical evidence shows remission is achievable for many people through targeted changes to diet, activity, sleep, and body composition, with objective biomarker tracking to confirm what is actually improving.",
   alternates: {
     canonical: "https://veridianclinic.com/blog/reversing-metabolic-syndrome",
   },
   openGraph: {
     title: "Metabolic Syndrome Remission: What the Evidence Supports | Veridian Clinic",
     description:
-      "What the clinical evidence says about reversing metabolic syndrome: the specific levers that move insulin, waist metrics, blood pressure, and lipids in the right direction.",
+      "What the clinical evidence says about metabolic syndrome remission, and the specific levers that move insulin, waist metrics, blood pressure, and lipids in the right direction.",
     url: "https://veridianclinic.com/blog/reversing-metabolic-syndrome",
     type: "article",
     images: [
@@ -27,11 +27,11 @@ export const metadata: Metadata = {
     ],
   },
   keywords: [
-    "reversing metabolic syndrome UK",
-    "how to reverse metabolic syndrome",
+    "metabolic syndrome remission UK",
+    "can metabolic syndrome go into remission",
     "metabolic syndrome treatment UK",
     "metabolic syndrome diet",
-    "insulin resistance reversal",
+    "improving insulin resistance",
     "metabolic reset 12 weeks",
     "metabolic syndrome symptoms",
     "metabolic syndrome blood tests UK",
@@ -45,8 +45,8 @@ const schema = {
   "@type": "Article",
   headline: "Metabolic syndrome remission: what the evidence actually supports",
   description:
-    "Metabolic syndrome is reversible. Clinical evidence shows targeted changes to diet, activity, sleep, and body composition can substantially improve the underlying metabolic pattern within 12 weeks.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+    "Metabolic syndrome can go into remission. Clinical evidence shows targeted changes to diet, activity, sleep, and body composition can substantially improve the underlying metabolic pattern.",
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -73,13 +73,13 @@ export default function ReversingMetabolicSyndromePage() {
       <ClinicalArticleLayout
         datePublished="2026-05-10"
         dateModified="2026-05-10"
-        title="Reversing metabolic syndrome: what the evidence actually supports"
+        title="Metabolic syndrome remission: what the evidence actually supports"
         intro="The goal is not perfection. It is reducing the drivers that keep insulin elevated, waist circumference expanding, and cardiovascular risk quietly climbing. Then measuring whether the system is genuinely improving. Metabolic syndrome is a cluster of abnormalities, not a fixed diagnosis with a fixed trajectory."
         heroImage="/blog/reversing-metabolic-syndrome.jpg"
         heroAlt="Mitochondrial cellular regeneration visualization metabolic health transformation"
         ctas={[
           { href: "/metabolic-turnaround", label: "Explore the 90-Day Metabolic Turnaround programme →" },
-          { href: bookUrl("baseline"), label: "Start with the Core Metabolic Assessment £595", variant: "secondary" },
+          { href: bookUrl("baseline"), label: "Start with the Metabolic Baseline £595", variant: "secondary" },
           { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
         ]}
       >
@@ -87,7 +87,7 @@ export default function ReversingMetabolicSyndromePage() {
           Metabolic syndrome is diagnosed when three or more of the following are present: a waist circumference above 94 cm in men or 80 cm in women, fasting triglycerides above 1.7 mmol/L, HDL below 1.0 mmol/L in men or 1.2 mmol/L in women, blood pressure at or above 130/85 mmHg, or fasting glucose at or above 5.6 mmol/L. By these criteria, metabolic syndrome affects roughly one in four adults in the UK, a statistic that has risen sharply alongside rates of obesity, physical inactivity, and ultra-processed food consumption.
         </p>
         <p style={paragraph}>
-          What most patients are not told is that metabolic syndrome is among the most reversible of all cardiometabolic conditions. It is not a diagnosis that means permanent drug dependence or inexorable decline. The underlying mechanisms, primarily insulin resistance, visceral fat accumulation, and hepatic metabolic dysfunction, all respond to targeted behavioural change, often dramatically. The challenge is identifying which interventions move the most and measuring the right markers to confirm that the metabolic pattern, not just the visible body, is actually improving.
+          What most patients are not told is that metabolic syndrome is among the most modifiable of all cardiometabolic conditions. It is not a diagnosis that means permanent drug dependence or inexorable decline. The underlying mechanisms, primarily insulin resistance, visceral fat accumulation, and hepatic metabolic dysfunction, all respond to targeted behavioural change, often dramatically. The challenge is identifying which interventions move the most and measuring the right markers to confirm that the metabolic pattern, not just the visible body, is actually improving.
         </p>
 
         <div style={callout}>
@@ -107,9 +107,9 @@ export default function ReversingMetabolicSyndromePage() {
           Crucially, fasting glucose is the last marker to deteriorate in this cascade. By the time glucose is abnormal, the compensatory insulin elevation may have been running for years, with visceral fat, triglycerides, ApoB, blood pressure, and inflammatory markers already significantly affected. This is why fasting glucose and HbA1c are poor early-detection tools for the metabolic pattern, and why waist circumference, fasting insulin, triglycerides, and ApoB are often more clinically useful in identifying risk before it becomes obvious.
         </p>
 
-        <h2 className="cg" style={sectionHeading}>What moves the needle: the evidence on reversal</h2>
+        <h2 className="cg" style={sectionHeading}>What does the evidence say about metabolic syndrome remission?</h2>
         <p style={paragraph}>
-          The clinical evidence on metabolic syndrome reversal is more optimistic than most patients are told. Multiple randomised controlled trials and systematic reviews confirm that meaningful reversal of individual diagnostic criteria, and often the syndrome as a whole, is achievable within eight to sixteen weeks of focused intervention. The key is understanding which levers work and in what order.
+          The clinical evidence on metabolic syndrome remission is more optimistic than most patients are told. Multiple randomised controlled trials and systematic reviews confirm that individual diagnostic criteria, and often the syndrome as a whole, can return to the normal range with focused intervention. The key is understanding which levers work and in what order.
         </p>
 
         <h2 className="cg" style={{ ...sectionHeading, fontSize: "1.3rem" }}>Waist reduction through body composition change</h2>

@@ -753,7 +753,7 @@ function WlQuiz() {
           </p>
         )}
         <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 16 }}>
-          This is a triage check, not an eligibility decision, and it cannot be one. Final eligibility is confirmed at the consultation, where your height and weight are verified independently of the figures you typed here and Dr Tosin takes your full medical history. That verification is a GPhC 2025 requirement, not a formality, and it means a prescription is never guaranteed.
+          This is a triage check, not an eligibility decision, and it cannot be one. Final eligibility is confirmed at the consultation, where your height and weight are verified independently of the figures you typed here and Dr Tosin takes your full medical history. That verification is a GPhC requirement, not a formality, and it means a prescription is never guaranteed.
         </p>
         <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 28 }}>
           The next step is a 15-minute private consultation with Dr Tosin. As you have completed the triage check, your consultation is at the reduced rate.
@@ -876,7 +876,7 @@ export default function WeightLossPage() {
                 {
                   name: "Verified measurements",
                   badge: "Step two",
-                  body: "Your height and weight are confirmed independently of the figures you typed into any online form. This is a General Pharmaceutical Council requirement for 2025, and it is the step that separates a real clinical service from a questionnaire that sells to anyone.",
+                  body: "Your height and weight are confirmed independently of the figures you typed into any online form. This is a General Pharmaceutical Council requirement, and it is the step that separates a real clinical service from a questionnaire that sells to anyone.",
                   points: ["Height and weight verified, not self-reported", "BMI calculated with you", "Threshold adjusted where clinically indicated", "Your GP record consulted with your consent"],
                 },
                 {

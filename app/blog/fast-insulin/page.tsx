@@ -46,7 +46,7 @@ const schema = {
   headline: "Fasting Insulin The Missing Early Signal in Metabolic Disease",
   description:
     "Fasting insulin reveals early insulin resistance years before HbA1c or fasting glucose become abnormal. It is one of the most under-requested and clinically useful markers in preventive metabolic medicine.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -87,7 +87,7 @@ export default function FastInsulinPage() {
           Fasting insulin is one of the most underused markers in preventive metabolic medicine. Many patients are told they are fine because their fasting glucose or HbA1c sits inside the laboratory reference range. But glucose is often the last thing to move. The body works hard to keep blood sugar stable, and it does that by producing more insulin. By the time glucose becomes obviously abnormal, the compensatory process may have been running for years, quietly driving visceral fat accumulation, cardiovascular risk, fatigue, and metabolic decline.
         </p>
         <p style={paragraph}>
-          Fasting insulin is not offered on the NHS as part of routine metabolic screening. It is available through private blood testing, and it is a standard component of Veridian's Energy & Fatigue panel and Core Metabolic Assessment. If glucose looks normal but insulin is already elevated, the system is under strain, and the best time to act is now, while the pattern is still highly reversible.
+          Fasting insulin is not offered on the NHS as part of routine metabolic screening. It is available through private blood testing, and it is a standard component of Veridian's Energy & Fatigue panel and Metabolic Baseline. If glucose looks normal but insulin is already elevated, the system is under strain, and the best time to act is now, while the pattern still responds well to change.
         </p>
 
         <div style={callout}>
@@ -192,13 +192,13 @@ export default function FastInsulinPage() {
           <li><strong>Objective measurement</strong> so progress is driven by data rather than guesswork; retesting fasting insulin and HOMA-IR at 8-12 weeks confirms whether the intervention is working at a metabolic level.</li>
         </ul>
         <p style={paragraph}>
-          The strongest interventions are usually unglamorous but robustly effective: better training stimulus, improved sleep, better food quality, and reduced waist circumference. When indicated, in cases of more advanced insulin resistance or concurrent conditions, medication or more intensive clinical support can also play a role. But the key is spotting the problem early enough that the system is still highly reversible, rather than waiting for glucose to cross a diagnostic threshold.
+          The strongest interventions are usually unglamorous but robustly effective: better training stimulus, improved sleep, better food quality, and reduced waist circumference. When indicated, in cases of more advanced insulin resistance or concurrent conditions, medication or more intensive clinical support can also play a role. But the key is spotting the problem early enough that the system is still highly responsive to change, rather than waiting for glucose to cross a diagnostic threshold.
         </p>
 
         <p style={{ fontSize: ".9rem", color: "var(--sl3)", lineHeight: 1.8, borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 16 }}>
           Related reading:{" "}
           <Link href="/blog/reversing-metabolic-syndrome" style={{ color: "var(--go)", textDecoration: "underline" }}>
-            Reversing metabolic syndrome: what the evidence supports
+            Metabolic syndrome remission: what the evidence supports
           </Link>
           {" · "}
           <Link href="/blog/apob-vs-ldl" style={{ color: "var(--go)", textDecoration: "underline" }}>

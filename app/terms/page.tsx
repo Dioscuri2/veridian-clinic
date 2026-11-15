@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "Terms of Service | Veridian Clinic" },
   robots: { index: true, follow: true },
   alternates: { canonical: "https://veridianclinic.com/terms" },
+  openGraph: { type: "website", locale: "en_GB", siteName: "Veridian Clinic", url: "https://veridianclinic.com/terms", title: "Terms of Service | Veridian Clinic", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }] },
 };
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -97,7 +98,7 @@ export default function TermsPage() {
               </Section>
 
               <Section title="5. Clinical Services and Cancellations">
-                <p>Consultations cancelled with less than 24 hours notice may be subject to a cancellation fee of up to 50% of the session cost. We reserve the right to reschedule appointments where necessary and will provide at least 24 hours notice where possible.</p>
+                <p>Bookings are handled by ThanksDoc and their terms apply. If you cancel less than 48 hours before your consultation starts, you are not entitled to a refund or exchange and you would need to rebook. Cancel or reschedule with more than 48 hours&apos; notice and you can change the appointment. If we ever have to cancel on you, you are refunded in full.</p>
                 <p style={{ marginTop: 10 }}>The 14-day Consumer Contracts right to cancel (Section 4 above) applies to clinical service bookings. Cancellation requests received after 14 days from booking, or after the service has been performed, are not eligible for a full refund under the Regulations, though we will review requests sympathetically on a case-by-case basis.</p>
               </Section>
 

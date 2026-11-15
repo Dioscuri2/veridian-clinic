@@ -30,6 +30,7 @@ export const metadata = {
   description:
     "Apply for priority access to Veridian Clinic’s Executive Healthspan pathway an exclusive, high-touch clinical experience.",
   alternates: { canonical: "https://veridianclinic.com/executive-waitlist" },
+  openGraph: { type: "website", locale: "en_GB", siteName: "Veridian Clinic", url: "https://veridianclinic.com/executive-waitlist", title: "Executive Healthspan Waitlist | Veridian Clinic", description: "Apply for priority access to Veridian Clinic’s Executive Healthspan pathway an exclusive, high-touch clinical experience.", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }] },
 };
 
 export default function ExecutiveWaitlistPage() {

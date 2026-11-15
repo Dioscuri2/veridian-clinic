@@ -69,7 +69,7 @@ const schema = {
   headline: "ApoB vs LDL: What They Actually Measure and Why It Matters",
   description:
     "ApoB counts the number of harmful particles in your blood. LDL measures the cholesterol they carry. A plain-English explanation of both markers and what Lp(a) is.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -264,7 +264,7 @@ export default function ApoBVsLDLPage() {
           </Link>
           {" · "}
           <Link href="/blog/reversing-metabolic-syndrome" style={{ color: "var(--go)", textDecoration: "underline" }}>
-            Reversing metabolic syndrome
+            Metabolic syndrome remission
           </Link>
         </p>
       </ClinicalArticleLayout>

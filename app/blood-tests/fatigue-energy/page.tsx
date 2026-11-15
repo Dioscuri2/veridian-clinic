@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/fatigue-energy",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Fatigue Blood Test UK: Thyroid, Insulin & Iron Panel | Veridian Clinic",
     description:
       "Private fatigue and energy blood testing in the UK. Thyroid including TPO antibodies, fasting insulin, ferritin, uric acid, B12 and vitamin D interpreted by a GP. £249.",
@@ -45,7 +45,7 @@ const schema = {
   headline: "Private Fatigue Blood Test UK: Thyroid, Insulin & Iron Panel",
   description:
     "A private fatigue blood test covering thyroid including TPO antibodies, fasting insulin, ferritin with full iron studies, uric acid, B12, folate, vitamin D and CRP. GP-reviewed, with written clinical interpretation and next-step recommendations.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",

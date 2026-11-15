@@ -437,7 +437,7 @@ function ResultContent() {
                     <div style={{ display: "flex", alignItems: "baseline", gap: 10, marginBottom: 8 }}>
                       <span style={{ fontSize: "1.8rem", fontWeight: 600, color: "var(--go)" }}>£97</span>
                       <span style={{ fontSize: ".88rem", color: "rgba(246,241,232,.5)", textDecoration: "line-through" }}>£127</span>
-                      <span style={{ fontSize: ".78rem", color: "var(--go2)", fontWeight: 500 }}>Save £20</span>
+                      <span style={{ fontSize: ".78rem", color: "var(--go2)", fontWeight: 500 }}>Save £30</span>
                     </div>
                     <p style={{ fontSize: ".78rem", color: "rgba(246,241,232,.55)", lineHeight: 1.6, marginBottom: 16 }}>
                       Enter your email for your free scorecard your £97 rate is unlocked immediately after.

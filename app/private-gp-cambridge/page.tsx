@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Private GP in Cambridge for advanced blood tests, medical weight management, and metabolic & longevity medicine. GMC-registered doctor. Secure video consultations available now, with a Cherry Hinton consulting room opening soon. No NHS referral needed.",
   alternates: { canonical: PAGE_URL },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private GP in Cambridge | Veridian Clinic",
     description:
       "Advanced blood tests, medical weight management, and metabolic & longevity care from a GMC-registered private GP serving Cambridge. Secure video consultations, with a Cherry Hinton consulting room opening soon.",

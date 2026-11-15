@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "The NHS weight management rollout reaches GP surgeries in 2026, but covers 250,000 patients over three years out of 3.4 million who could qualify. A GP explains what the numbers mean, who realistically gets treated, and what matters more than the medicine itself.",
   alternates: { canonical: "https://veridianclinic.com/blog/nhs-weight-loss-drug-rollout" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "250,000 Patients, 3.4 Million Eligible: The Real Maths of the NHS Weight Loss Drug Rollout",
     description:
       "NHS England has acknowledged full rollout of weight management medication could take up to 12 years. A GP explains what that means in practice.",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   keywords: [
     "NHS weight loss drug rollout 2026",
     "NHS weight management medication eligibility",
-    "GLP-1 NHS criteria UK",
+    "NHS weight management criteria UK",
     "weight loss medication UK access",
     "obesity treatment NHS waiting",
     "metabolic health weight loss",
@@ -35,7 +35,7 @@ const schema = {
   headline: "250,000 patients, 3.4 million eligible: the real maths of the NHS weight loss drug rollout",
   description:
     "The NHS weight management rollout covers 250,000 patients over three years out of 3.4 million eligible. A GP explains what the numbers mean in practice.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -78,7 +78,7 @@ export default function NhsWeightLossRolloutPage() {
           If diet and exercise are genuinely not working, the explanation is usually visible in the blood. Fasting insulin and HOMA-IR reveal insulin resistance that standard glucose and HbA1c testing miss for years. Thyroid function, adiponectin, uric acid and morning cortisol each produce a recognisable and different metabolic block. These are testable, and the answers change what treatment is appropriate.
         </p>
         <p style={paragraph}>
-          That matters because GLP-1 receptor agonists are not equally suited to everyone who technically qualifies for them, and a person whose weight is driven by an untreated thyroid problem or raised cortisol needs that identified rather than overwritten. Starting any weight medication without knowing the underlying metabolic picture means you learn less, and you have no baseline to measure against.
+          That matters because these medicines are not equally suited to everyone who technically qualifies for them, and a person whose weight is driven by an untreated thyroid problem or raised cortisol needs that identified rather than overwritten. Starting any weight medication without knowing the underlying metabolic picture means you learn less, and you have no baseline to measure against.
         </p>
 
         <h2 className="cg" style={sectionHeading}>What we would do first</h2>
@@ -95,7 +95,7 @@ export default function NhsWeightLossRolloutPage() {
 
         <h2 className="cg" style={sectionHeading}>A note on the private market</h2>
         <p style={paragraph}>
-          Wholesale prices in the UK rose substantially from September 2025, and the private market now runs roughly £130 to £340 per pen depending on dose and supplier. Be cautious of any service where a form is the only thing between you and a prescription. The medical review is not an administrative obstacle to getting treatment, it <em>is</em> the treatment decision, and a service that treats it as a formality is not doing the part that keeps you safe.
+          Wholesale prices in the UK rose substantially from September 2025, and private costs now vary widely between suppliers. Be cautious of any service where a form is the only thing between you and a prescription. The medical review is not an administrative obstacle to getting treatment, it <em>is</em> the treatment decision, and a service that treats it as a formality is not doing the part that keeps you safe.
         </p>
         <p style={paragraph}>
           Veridian Clinic is GP-led. Consultations are with Dr Tosin personally, with a full history and contraindication review before any prescribing decision. We see patients across the UK by secure video, with a face-to-face consulting location opening soon in{" "}

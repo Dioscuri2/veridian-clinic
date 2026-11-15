@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Cookie Policy for Veridian Clinic, including cookie categories, analytics, and cookie settings information.",
   alternates: { canonical: "https://veridianclinic.com/cookies" },
+  openGraph: { type: "website", locale: "en_GB", siteName: "Veridian Clinic", url: "https://veridianclinic.com/cookies", title: "Cookie Policy | Veridian Clinic", description: "Cookie Policy for Veridian Clinic, including cookie categories, analytics, and cookie settings information.", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }] },
   robots: { index: true, follow: true },
 };
 

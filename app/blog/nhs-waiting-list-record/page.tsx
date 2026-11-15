@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "The NHS waiting list in England has reached a record 7.75 million, with almost 397,000 people waiting over a year. A GP explains what is realistic to do while you wait, which checks are worth doing early, and when private testing genuinely changes the outcome.",
   alternates: { canonical: "https://veridianclinic.com/blog/nhs-waiting-list-record" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "The NHS Waiting List Hit a Record 7.75 Million. What Can You Actually Do While You Wait?",
     description:
       "A GP's practical guide to the record NHS backlog: what waiting actually costs you clinically, and which early checks are worth doing rather than waiting to become unwell enough to qualify.",
@@ -36,7 +36,7 @@ const schema = {
   headline: "The NHS waiting list hit a record 7.75 million. Here is what you can actually do while you wait",
   description:
     "The NHS waiting list in England has reached a record 7.75 million. A GP explains what waiting costs you clinically and which early checks genuinely change the outcome.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
@@ -76,7 +76,7 @@ export default function NhsWaitingListRecordPage() {
           The public conversation treats a waiting list as a queue where nothing happens until your turn. Clinically, that is not what a wait is. For a hip replacement, waiting mostly costs you pain and mobility, and the operation works just as well later. For metabolic disease, waiting costs you something you cannot get back.
         </p>
         <p style={paragraph}>
-          Insulin resistance, rising ApoB, and progressive vascular change do not pause while you are in a queue. They are silent, they are cumulative, and by the time they generate a symptom that qualifies you for a referral, you have usually lost several years of the window in which the problem was most reversible. That is the real cost of the backlog, and it does not show up in any of the published figures.
+          Insulin resistance, rising ApoB, and progressive vascular change do not pause while you are in a queue. They are silent, they are cumulative, and by the time they generate a symptom that qualifies you for a referral, you have usually lost several years of the window in which the problem was most treatable. That is the real cost of the backlog, and it does not show up in any of the published figures.
         </p>
 
         <h2 className="cg" style={sectionHeading}>What is worth doing while you wait</h2>

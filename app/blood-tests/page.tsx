@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests",
   },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Blood Tests UK | Veridian Clinic",
     description:
       "Advanced metabolic and longevity blood tests ordered by a UK GP. Includes ApoB, fasting insulin, Lp(a), and biological age estimation.",
@@ -58,8 +58,8 @@ const tests: {
     excerpt:
       "Apolipoprotein B measures the number of atherogenic lipoprotein particles in your bloodstream, a more direct indicator of cardiovascular risk than LDL cholesterol, especially in insulin resistance and metabolic syndrome.",
     tag: "Cardiovascular Risk",
-    price: "From £595",
-    includedIn: "Metabolic Baseline & Longevity Panel",
+    price: "From £199",
+    includedIn: "Weight & Metabolism, Cardiovascular, Metabolic Baseline & Longevity Panel",
   },
   {
     slug: "fasting-insulin",
@@ -67,8 +67,8 @@ const tests: {
     excerpt:
       "Fasting insulin reveals early insulin resistance years before HbA1c or fasting glucose become abnormal. The NHS does not routinely test it, yet it is one of the most clinically actionable markers in preventive metabolic medicine.",
     tag: "Metabolic Health",
-    price: "From £249",
-    includedIn: "Energy & Fatigue and Metabolic Baseline",
+    price: "From £199",
+    includedIn: "Weight & Metabolism, Energy & Fatigue and Metabolic Baseline",
   },
   {
     slug: "lipoprotein-a",
@@ -76,8 +76,8 @@ const tests: {
     excerpt:
       "Lp(a) is a genetically determined cardiovascular risk marker that is largely independent of lifestyle. NHS screening does not include it, yet it affects 1 in 5 people and carries significant implications for lifetime heart disease risk.",
     tag: "Cardiovascular Risk",
-    price: "From £795",
-    includedIn: "Longevity Panel",
+    price: "From £199",
+    includedIn: "Weight & Metabolism, Cardiovascular, Women's & Men's Health and Longevity Panel",
   },
   {
     slug: "biological-age",

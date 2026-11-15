@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Privacy Policy for Veridian Clinic, including how we collect, use, store, and protect personal and health information.",
   alternates: { canonical: "https://veridianclinic.com/privacy" },
+  openGraph: { type: "website", locale: "en_GB", siteName: "Veridian Clinic", url: "https://veridianclinic.com/privacy", title: "Privacy Policy | Veridian Clinic", description: "Privacy Policy for Veridian Clinic, including how we collect, use, store, and protect personal and health information.", images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }] },
   robots: { index: true, follow: true },
 };
 

@@ -22,6 +22,7 @@ export default function Navigation() {
   const navLinks = [
     { label: "About", href: "/about" },
     { label: "Metabolic Quiz", href: "/metabolic-quiz" },
+    { label: "GP Appointments", href: "/gp-consultations" },
     { label: "Assessments", href: "/assessments" },
     { label: "Weight Loss", href: "/weight-loss" },
     { label: "Discovery Core", href: "/discovery-call" },
@@ -81,6 +82,17 @@ export default function Navigation() {
         <style>{`
           @media(min-width:900px){
             #nav-cta { display: inline-flex !important; }
+          }
+          /* Seven links do not fit beside the logo and the booking button below
+             about 1240px: they wrapped onto two lines and ran under the logo.
+             Narrower desktops get the menu button instead. */
+          header .nav-link { white-space: nowrap; font-size: .78rem; }
+          @media(min-width:900px) and (max-width:1239px){
+            header .nav-links { display: none; }
+            header .mob-btn { display: inline-flex; }
+          }
+          @media(min-width:1240px){
+            header .nav-links { gap: 18px; }
           }
         `}</style>
       </header>

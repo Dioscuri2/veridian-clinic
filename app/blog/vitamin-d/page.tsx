@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "Vitamin D is a steroid hormone that regulates around 1,000 genes, yet roughly 70% of UK adults are below optimal. This GP-authored guide explains the difference between lab normal and optimal, who is most at risk, and how private vitamin D testing in the UK can reveal what a standard NHS panel misses.",
   alternates: { canonical: "https://veridianclinic.com/blog/vitamin-d" },
-  openGraph: {
+  openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Vitamin D: Why Normal Isn't Optimal and Most UK Adults Are Short | Veridian Clinic",
     description:
       "Vitamin D3 converts to a steroid hormone that regulates around 5% of your genome. 70% of UK adults are below optimal. Here's what that means for long-term health.",
@@ -41,7 +41,7 @@ const schema = {
   headline: "Vitamin D Test UK: What Optimal Really Means and Why Most Adults Are Short",
   description:
     "Vitamin D is a steroid hormone that regulates around 1,000 genes. This GP-authored guide explains the difference between lab normal and optimal, who is most at risk, and what private vitamin D testing reveals that standard panels miss.",
-  author: { "@type": "Person", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com" },
+  author: { "@type": "Person", "@id": "https://veridianclinic.com/about#dr-tosin-taiwo", name: "Dr Oluwatosin Taiwo", url: "https://veridianclinic.com/about" },
   publisher: {
     "@type": "Organization",
     name: "Veridian Clinic",
