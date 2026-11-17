@@ -202,7 +202,7 @@ export default function FatigueEnergyPage() {
           <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
           <div style={{ display: "grid", gap: 10 }}>
             {[
-              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Blood Test", note: "From £249" },
+              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Blood Test", note: "From £199 (Weight & Metabolism)" },
               { href: "/blood-tests/womens-hormones", label: "Women's Hormone & Perimenopause Panel", note: "£375" },
               { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: "£375" },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },

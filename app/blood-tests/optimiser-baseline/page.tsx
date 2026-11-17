@@ -163,7 +163,7 @@ export default function OptimiserBaselinePage() {
             { href: "/blood-tests/cardiovascular-risk", label: "Advanced Cardiovascular Risk Panel", note: "£349" },
             { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: "£375" },
             { href: "/blood-tests/biological-age", label: "Biological Age Blood Test", note: "From £795" },
-            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £249" },
+            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
             { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
           ].map((t) => (
             <Link key={t.href} href={t.href} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>
