@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sendDueQuizEmails } from "@/lib/quizEmailSequence";
 
 const BREVO_KEY = process.env.BREVO_API_KEY || "";
 const BREVO_BASE = "https://api.brevo.com/v3";
@@ -77,6 +78,18 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "BREVO_API_KEY not configured" }, { status: 500 });
   }
 
+  // Quiz emails 3-5 wait in a queue because Brevo will not schedule beyond 3 days.
+  let quizQueue: Awaited<ReturnType<typeof sendDueQuizEmails>> | { error: string };
+  try {
+    quizQueue = await sendDueQuizEmails();
+    if (quizQueue.failed > 0 || quizQueue.dropped > 0) {
+      await alertDiscord(`Quiz queue: ${quizQueue.sent} sent, ${quizQueue.failed} failed (retry tomorrow), ${quizQueue.dropped} dropped`, true);
+    }
+  } catch (err) {
+    quizQueue = { error: err instanceof Error ? err.message : String(err) };
+    await alertDiscord(`FAILED: quiz email queue: ${quizQueue.error}`, true);
+  }
+
   let contacts: Array<{ email: string }> = [];
   try {
     contacts = await getContactsFromList(LIST_ID);
@@ -118,6 +131,7 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({
     ok: true,
+    quizQueue,
     processed: contacts.length,
     sent,
     results,

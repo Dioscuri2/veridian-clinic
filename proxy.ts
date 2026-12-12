@@ -14,12 +14,14 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
   "Content-Security-Policy": [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://js.stripe.com https://challenges.cloudflare.com",
+    // GA4 and the Meta Pixel load only after cookie consent (components/Analytics.tsx).
+    // Without their hosts here the browser refused both, so no visit was recorded May-Dec 2026.
+    "script-src 'self' 'unsafe-inline' https://js.stripe.com https://challenges.cloudflare.com https://*.googletagmanager.com https://connect.facebook.net",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "img-src 'self' data: blob: https://challenges.cloudflare.com",
+    "img-src 'self' data: blob: https://challenges.cloudflare.com https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com",
     "font-src 'self' https://fonts.gstatic.com",
     "frame-src https://js.stripe.com https://hooks.stripe.com https://challenges.cloudflare.com",
-    "connect-src 'self' https://api.stripe.com https://checkout.stripe.com https://challenges.cloudflare.com",
+    "connect-src 'self' https://api.stripe.com https://checkout.stripe.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net",
     "form-action 'self' https://checkout.stripe.com",
     "object-src 'none'",
     "base-uri 'self'",

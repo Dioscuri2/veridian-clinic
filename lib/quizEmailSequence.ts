@@ -1,7 +1,11 @@
 import { bookUrl } from "@/data/panels";
+import { decryptRecord, encryptRecord, r } from "@/lib/intakeStore";
 /**
  * Email sequence for metabolic quiz leads (both quiz-gate and scorecard paths).
- * 5 emails scheduled via Brevo's scheduledAt, no dashboard automation required.
+ * Emails 1 and 2 go to Brevo at sign-up. Brevo refuses a scheduledAt more than
+ * 3 days ahead (400 invalid_parameter), which silently killed emails 3-5 until
+ * Dec 2026, so those wait in an encrypted Upstash queue and the daily
+ * nurture-drip cron hands each one to Brevo once it is inside that window.
  *
  * Sequence:
  *   Email 1, immediate  (scorecard + free guide link + band CTA)
@@ -300,7 +304,7 @@ async function sendEmail(
   subject: string,
   html: string,
   scheduledAt?: string
-): Promise<void> {
+): Promise<boolean> {
   const payload: Record<string, unknown> = {
     to: [to],
     sender: FROM,
@@ -318,6 +322,7 @@ async function sendEmail(
     const err = await res.text().catch(() => "");
     console.error(`[quizEmailSequence] Brevo send failed (${res.status}):`, err);
   }
+  return res.ok;
 }
 
 function daysFromNow(days: number): string {
@@ -326,9 +331,41 @@ function daysFromNow(days: number): string {
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
+// ─── Queue for emails 3-5 ────────────────────────────────────────────────────
+
+const QUEUE_KEY = "veridian:quiz-queue";
+const DAY_MS = 86_400_000;
+// The cron runs once a day, so hand over everything due before the run after
+// next. Must stay under Brevo's 3-day scheduledAt limit.
+const HANDOFF_WINDOW_MS = 2.5 * DAY_MS;
+// An email this late is no longer worth sending (the day-12 one says the quiz
+// rate is about to expire), so it is dropped rather than sent out of order.
+const STALE_MS = 3 * DAY_MS;
+
+type QueuedStep = 3 | 4 | 5;
+
+interface QueuedQuizEmail {
+  email: string;
+  firstName: string;
+  band: string;
+  step: QueuedStep;
+  dueAt: string; // ISO
+}
+
+const QUEUED_DELAYS: Record<QueuedStep, number> = { 3: 4, 4: 7, 5: 12 };
+
+function buildQueued(q: QueuedQuizEmail): { subject: string; html: string } {
+  if (q.step === 3) return buildEmail3(q.firstName, q.band);
+  if (q.step === 4) return buildEmail4(q.firstName, q.band);
+  return buildEmail5(q.firstName, q.band);
+}
+
+// ─── Public API ───────────────────────────────────────────────────────────────
+
 /**
- * Schedule the full 5-email quiz nurture sequence via Brevo scheduledAt.
- * Fire-and-forget, errors are logged, never thrown.
+ * Send email 1, schedule email 2 in Brevo, and queue emails 3-5.
+ * Brevo errors are logged, never thrown. Throws only if the queue write fails,
+ * so the caller's Discord alert fires for a lead who would miss emails 3-5.
  */
 export async function scheduleQuizSequence(
   email: string,
@@ -341,17 +378,66 @@ export async function scheduleQuizSequence(
   if (!apiKey) return;
 
   const to = { email, name: firstName || email };
-  const emails = [
-    { ...buildEmail1(firstName, mAge, band, delta), delay: undefined },
-    { ...buildEmail2(firstName), delay: 2 },
-    { ...buildEmail3(firstName, band), delay: 4 },
-    { ...buildEmail4(firstName, band), delay: 7 },
-    { ...buildEmail5(firstName, band), delay: 12 },
-  ];
+  const e1 = buildEmail1(firstName, mAge, band, delta);
+  const e2 = buildEmail2(firstName);
+  await Promise.all([
+    sendEmail(apiKey, to, e1.subject, e1.html),
+    sendEmail(apiKey, to, e2.subject, e2.html, daysFromNow(2)),
+  ]);
 
-  await Promise.all(
-    emails.map((e) =>
-      sendEmail(apiKey, to, e.subject, e.html, e.delay !== undefined ? daysFromNow(e.delay) : undefined)
-    )
-  );
+  const now = Date.now();
+  const entries = ([3, 4, 5] as QueuedStep[]).map((step) => {
+    const due = now + QUEUED_DELAYS[step] * DAY_MS;
+    const item: QueuedQuizEmail = { email, firstName, band, step, dueAt: new Date(due).toISOString() };
+    return { score: due, member: encryptRecord(item) };
+  });
+  const [first, ...rest] = entries;
+  await r().zadd(QUEUE_KEY, first, ...rest);
+}
+
+/**
+ * Called by the daily nurture-drip cron. Hands every queued email due inside
+ * the handoff window to Brevo with its original send time, and removes it from
+ * the queue only once Brevo accepts it, so a failed send retries next day.
+ */
+export async function sendDueQuizEmails(): Promise<{ sent: number; failed: number; dropped: number }> {
+  const apiKey = process.env.BREVO_API_KEY || "";
+  if (!apiKey) throw new Error("BREVO_API_KEY not configured");
+
+  const redis = r();
+  const now = Date.now();
+  const members = await redis.zrange<string[]>(QUEUE_KEY, 0, now + HANDOFF_WINDOW_MS, { byScore: true });
+  let sent = 0;
+  let failed = 0;
+  let dropped = 0;
+
+  for (const member of members) {
+    let item: QueuedQuizEmail;
+    try {
+      item = decryptRecord<QueuedQuizEmail>(member);
+    } catch {
+      console.error("[quizEmailSequence] unreadable queue entry removed");
+      await redis.zrem(QUEUE_KEY, member);
+      dropped++;
+      continue;
+    }
+    const due = Date.parse(item.dueAt);
+    if (due < now - STALE_MS) {
+      console.error(`[quizEmailSequence] dropped stale email ${item.step} due ${item.dueAt}`);
+      await redis.zrem(QUEUE_KEY, member);
+      dropped++;
+      continue;
+    }
+    const { subject, html } = buildQueued(item);
+    // Brevo wants scheduledAt in the future; anything due now goes immediately.
+    const scheduledAt = due > now + 5 * 60_000 ? item.dueAt : undefined;
+    const ok = await sendEmail(apiKey, { email: item.email, name: item.firstName || item.email }, subject, html, scheduledAt);
+    if (ok) {
+      await redis.zrem(QUEUE_KEY, member);
+      sent++;
+    } else {
+      failed++;
+    }
+  }
+  return { sent, failed, dropped };
 }
