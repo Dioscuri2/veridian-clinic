@@ -32,16 +32,10 @@ function buildInterpretationEmail(patientName: string, panelName: string, report
           </div>
 
           <div style="margin-top:32px;padding:20px 24px;background:#f6f1e8;border-left:3px solid #c8a84b;">
-            <p style="margin:0 0 10px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a5500;">Want to go through this together?</p>
-            <p style="margin:0 0 14px;font-size:.86rem;color:#5a534a;line-height:1.75;">
-              Book a 30-minute results consultation with Dr Tosin to go through your results live and agree a clear next-step plan.
+            <p style="margin:0 0 10px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a5500;">Your results consultation is included</p>
+            <p style="margin:0 0 4px;font-size:.86rem;color:#5a534a;line-height:1.75;">
+              Your panel includes a results consultation with Dr Tosin by video. Reply to this email or message us on WhatsApp on 020 3633 9518 to arrange a time. There is nothing more to pay.
             </p>
-            <p style="margin:0 0 14px;font-size:.86rem;color:#5a534a;">
-              <strong style="color:#2c2a26;">Blood test patient rate: £149</strong> <span style="color:#8a8278;">(standard £195)</span>
-            </p>
-            <a href="${bookUrl("discovery")}" style="display:inline-block;background:#2c2a26;color:#f6f1e8;padding:11px 24px;text-decoration:none;font-size:.88rem;font-weight:600;letter-spacing:.04em;">
-              Book results consultation £149
-            </a>
           </div>
 
           <p style="margin:28px 0 6px;font-size:.86rem;color:#5a534a;line-height:1.75;">

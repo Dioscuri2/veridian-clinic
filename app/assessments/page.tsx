@@ -590,7 +590,7 @@ export default function AssessmentsPage() {
      </div>
      <TargetedPanelAccordion />
      <p style={{ fontSize: ".76rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.7, marginTop: 20 }}>
-       Blood test only. GP-reviewed written report included. Add a Discovery Core consultation (£127) if you&apos;d like clinical interpretation by video.
+       Every panel includes a GP-reviewed written report and a results consultation with a Veridian GP by video. A £30 phlebotomy fee is paid to Randox on the day of your blood draw.
      </p>
    </div>
  </section>
