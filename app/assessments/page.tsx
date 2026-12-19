@@ -592,6 +592,9 @@ export default function AssessmentsPage() {
      <p style={{ fontSize: ".76rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.7, marginTop: 20 }}>
        Every panel includes a GP-reviewed written report and a results consultation with a Veridian GP by video. A £30 phlebotomy fee is paid to Randox on the day of your blood draw.
      </p>
+     <p style={{ fontSize: ".76rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.7, marginTop: 10, maxWidth: 680, marginLeft: "auto", marginRight: "auto" }}>
+       Veridian complements, rather than replaces, your NHS or regular GP care. If you live with an existing condition, including heart conditions, you&apos;re very welcome. We&apos;ll review your history and medication and offer guidance, and any changes to your established treatment stay with your GP and specialists, with whom we&apos;re happy to share a summary.
+     </p>
    </div>
  </section>
 

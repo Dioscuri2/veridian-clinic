@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useState, Suspense } from "react";
+import { FormEvent, useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -51,6 +51,23 @@ const FACTOR_META: Record<string, { label: string; subtitle: string; greenNote: 
   },
 };
 
+/** Quiz result from sessionStorage (or a legacy query string, which is then stripped from the URL). */
+function useQuizResultParams(): URLSearchParams | null {
+  const [qs, setQs] = useState<string | null>(null);
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search);
+    const redirect = fromUrl.get("redirect");
+    fromUrl.delete("redirect");
+    const legacy = fromUrl.toString();
+    if (legacy) {
+      sessionStorage.setItem("vc_quiz_result", legacy);
+      window.history.replaceState(null, "", window.location.pathname + (redirect ? `?redirect=${redirect}` : ""));
+    }
+    setQs(legacy || sessionStorage.getItem("vc_quiz_result") || "");
+  }, []);
+  return qs === null ? null : new URLSearchParams(qs);
+}
+
 function ragColor(score: number): string {
   if (score <= 0) return "var(--grn)";
   if (score <= 3) return "var(--amr)";
@@ -76,7 +93,9 @@ function ragBorder(score: number): string {
 }
 
 function ScorecardContent() {
-  const params = useSearchParams();
+  const urlParams = useSearchParams();
+  const stored = useQuizResultParams();
+  const params = stored ?? new URLSearchParams();
   const router = useRouter();
 
   const mAge = params.get("mAge") || "";
@@ -84,7 +103,7 @@ function ScorecardContent() {
   const delta = params.get("delta") || "";
   const band = params.get("band") || "drifting";
   const weakest = params.get("weakest") || "";
-  const redirect = params.get("redirect") || "";
+  const redirect = urlParams.get("redirect") || "";
 
   const factorScores: Record<string, number> = {
     waist:    Number(params.get("fw")  ?? 0),
@@ -100,7 +119,7 @@ function ScorecardContent() {
 
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");

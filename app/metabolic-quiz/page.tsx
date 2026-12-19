@@ -220,7 +220,9 @@ export default function MetabolicQuizPage() {
     if (!isLast) { setStep((s) => s + 1); return; }
     const { mAge, chrono, delta, band, weakest, scores } = computeResult(answers);
     const s = scores;
-    router.push(`/metabolic-quiz/result?mAge=${mAge}&chrono=${chrono}&delta=${delta}&band=${band}&weakest=${weakest}&fw=${s.waist}&fe=${s.energy}&fs=${s.sleep}&fst=${s.stress}&fa=${s.activity}&fd=${s.diet}&fg=${s.gut}`);
+    // Results are health inferences: keep them out of the URL, which analytics records.
+    sessionStorage.setItem("vc_quiz_result", `mAge=${mAge}&chrono=${chrono}&delta=${delta}&band=${band}&weakest=${weakest}&fw=${s.waist}&fe=${s.energy}&fs=${s.sleep}&fst=${s.stress}&fa=${s.activity}&fd=${s.diet}&fg=${s.gut}`);
+    router.push("/metabolic-quiz/result");
   }
 
   function handleBack() {

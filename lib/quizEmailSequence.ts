@@ -363,7 +363,7 @@ function buildQueued(q: QueuedQuizEmail): { subject: string; html: string } {
 // ─── Public API ───────────────────────────────────────────────────────────────
 
 /**
- * Send email 1, schedule email 2 in Brevo, and queue emails 3-5.
+ * Send email 1 (the result), then, if withFollowUps, schedule email 2 in Brevo and queue emails 3-5.
  * Brevo errors are logged, never thrown. Throws only if the queue write fails,
  * so the caller's Discord alert fires for a lead who would miss emails 3-5.
  */
@@ -372,13 +372,19 @@ export async function scheduleQuizSequence(
   firstName: string,
   mAge: number,
   band: string,
-  delta: number
+  delta: number,
+  withFollowUps = true
 ): Promise<void> {
   const apiKey = process.env.BREVO_API_KEY || "";
   if (!apiKey) return;
 
   const to = { email, name: firstName || email };
   const e1 = buildEmail1(firstName, mAge, band, delta);
+  // Email 1 is the result itself; emails 2-5 are marketing and need their own consent.
+  if (!withFollowUps) {
+    await sendEmail(apiKey, to, e1.subject, e1.html);
+    return;
+  }
   const e2 = buildEmail2(firstName);
   await Promise.all([
     sendEmail(apiKey, to, e1.subject, e1.html),

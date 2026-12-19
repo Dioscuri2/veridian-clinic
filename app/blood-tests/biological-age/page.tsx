@@ -148,6 +148,11 @@ export default function BiologicalAgeTestPage() {
           <li>Anyone approaching a major health decision (career change, relocation, family planning) who wants a complete biological picture first.</li>
         </ul>
 
+        <h2 className="cg" style={sectionHeading}>Working alongside your GP and specialists</h2>
+        <p style={paragraph}>
+          Veridian complements, rather than replaces, your NHS or regular GP care. If you live with an existing condition, including heart conditions, you&apos;re very welcome. We&apos;ll review your history and medication and offer guidance, and any changes to your established treatment stay with your GP and specialists, with whom we&apos;re happy to share a summary.
+        </p>
+
         <h2 className="cg" style={sectionHeading}>What you receive from a Veridian Longevity Panel</h2>
         <p style={paragraph}>
           The Longevity Panel is Veridian&apos;s most comprehensive assessment. At £795, it includes 150+ markers processed by a nationally accredited UK laboratory, a biological age estimate derived from the panel results, and a full GP-written report. The report covers:

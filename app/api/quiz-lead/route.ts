@@ -57,6 +57,8 @@ export async function POST(request: NextRequest) {
     const delta = Number(payload.delta || 0);
     const weakest = typeof payload.weakest === "string" ? payload.weakest : "";
     const chrono = Number(payload.chrono || 0);
+    const consent = payload.consent === true;
+    const marketing = payload.marketing === true;
     // Per-factor year contributions from the quiz. The raw answers are not sent
     // to this endpoint, but each score maps back to one answer band.
     const domainScores: Record<string, number> = {};
@@ -66,6 +68,10 @@ export async function POST(request: NextRequest) {
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+    }
+    // Quiz answers are special-category health data: explicit consent is required to store them.
+    if (!consent) {
+      return NextResponse.json({ error: "Please tick the consent box so we can store your answers and email your result." }, { status: 400 });
     }
 
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
@@ -79,13 +85,13 @@ export async function POST(request: NextRequest) {
       source: "quiz-result-gate",
       email,
       firstName,
-      data: { mAge, chrono, delta, band, weakest, domainScores },
+      data: { mAge, chrono, delta, band, weakest, domainScores, consent, marketing, consentAt: new Date().toISOString() },
     });
 
     // A Brevo network failure must not fail the request: the lead is already saved above.
     const listId = await ensureBrevoList(LIST_NAME).catch(() => null);
     let stored = false;
-    if (listId) {
+    if (listId && marketing) {
       const contactRes = await fetchBrevo("/contacts", {
         method: "POST",
         body: JSON.stringify({
@@ -106,17 +112,18 @@ export async function POST(request: NextRequest) {
       // Brevo returns 201 on create and 204 on update, both count as stored
       stored = !!contactRes?.ok;
     }
-    if (!stored) {
-      // Don't lose the lead silently, alert so it can be added by hand
+    // Discord alerts carry no email, name or result: patient data never goes to Discord.
+    if (marketing && !stored) {
       await pingDiscord(
         saved.ok
-          ? `⚠️ Quiz lead is saved in the clinic's lead list (veridianclinic.com/admin/leads) but Brevo failed. Add it to Brevo if you want it on the mailing list. Band ${band}, mAge ${mAge}`
-          : `⚠️ QUIZ LEAD NOT SAVED TO BREVO OR THE LEAD LIST, add manually: ${email} (${firstName || "no name"}), band ${band}, mAge ${mAge}`,
+          ? "⚠️ A quiz lead is saved in the clinic's lead list (veridianclinic.com/admin/leads) but Brevo failed. Add it to Brevo by hand."
+          : "⚠️ A quiz lead was NOT saved to Brevo or the lead list. Check the Railway logs for /api/quiz-lead.",
       );
     }
+    if (!saved.ok) console.error("quiz-lead: lead store save failed");
 
-    scheduleQuizSequence(email, firstName, mAge, band, delta).catch(() =>
-      pingDiscord(`⚠️ Quiz drip failed to schedule for ${email} (band ${band})`),
+    scheduleQuizSequence(email, firstName, mAge, band, delta, marketing).catch(() =>
+      pingDiscord("⚠️ A quiz email sequence failed to schedule. Check the Railway logs for /api/quiz-lead."),
     );
 
     return NextResponse.json({ ok: true });

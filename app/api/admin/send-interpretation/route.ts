@@ -48,8 +48,8 @@ function buildInterpretationEmail(patientName: string, panelName: string, report
 
         <tr><td style="padding:20px 36px;border-top:1px solid rgba(0,0,0,.07);">
           <p style="margin:0;font-size:.72rem;color:#aaa49c;line-height:1.7;">
-            Veridian Clinic · Olympus Premium Health Ltd<br>
-            82A James Carter Road, Mildenhall, Suffolk IP28 7DE<br>
+Veridian Clinic · Dr Oluwatosin Taiwo, MBBS MRCGP MRCS<br>
+            Clinical care is delivered through ThanksDoc&#39;s CQC-registered framework. ThanksDoc is a trading name of Endura Health Limited (company number 15418491), CQC registration number 1-18826835219.<br>
             This report is for the named recipient only. It does not replace NHS care. If you have urgent clinical concerns, contact NHS 111 or your GP.
           </p>
         </td></tr>

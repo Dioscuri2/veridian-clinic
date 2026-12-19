@@ -42,7 +42,7 @@ export default function LeadCaptureForm({
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<SubmitState>("idle");
   const [message, setMessage] = useState("");
 

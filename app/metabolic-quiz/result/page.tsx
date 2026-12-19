@@ -1,6 +1,5 @@
 "use client";
 import { Suspense, useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -46,8 +45,26 @@ function fbq(event: string, data?: Record<string, unknown>) {
   (window as any).fbq?.("track", event, data);
 }
 
+/** Quiz result from sessionStorage (or a legacy query string, which is then stripped from the URL). */
+function useQuizResultParams(): URLSearchParams | null {
+  const [qs, setQs] = useState<string | null>(null);
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search);
+    const redirect = fromUrl.get("redirect");
+    fromUrl.delete("redirect");
+    const legacy = fromUrl.toString();
+    if (legacy) {
+      sessionStorage.setItem("vc_quiz_result", legacy);
+      window.history.replaceState(null, "", window.location.pathname + (redirect ? `?redirect=${redirect}` : ""));
+    }
+    setQs(legacy || sessionStorage.getItem("vc_quiz_result") || "");
+  }, []);
+  return qs === null ? null : new URLSearchParams(qs);
+}
+
 function ResultContent() {
-  const params = useSearchParams();
+  const stored = useQuizResultParams();
+  const params = stored ?? new URLSearchParams();
   const mAge = Number(params.get("mAge") || 0);
   const chrono = Number(params.get("chrono") || 0);
   const delta = Number(params.get("delta") || 0);
@@ -64,7 +81,8 @@ function ResultContent() {
   const fg = params.get("fg") ?? "0";
 
   const scorecardBase = `mAge=${mAge}&chrono=${chrono}&delta=${delta}&band=${bandKey}&weakest=${weakest}&fw=${fw}&fe=${fe}&fs=${fs}&fst=${fst}&fa=${fa}&fd=${fd}&fg=${fg}`;
-  const scorecardUrl = `/metabolic-quiz/scorecard?${scorecardBase}&redirect=discovery-quiz`;
+  void scorecardBase;
+  const scorecardUrl = "/metabolic-quiz/scorecard?redirect=discovery-quiz";
 
   const deltaLabel = delta > 0 ? `+${delta} years` : delta < 0 ? `${delta} years` : "Matched";
   const interpretation =
@@ -80,6 +98,8 @@ function ResultContent() {
   const [gLoading, setGLoading] = useState(false);
   const [gError, setGError] = useState("");
   const [gTurnstileToken, setGTurnstileToken] = useState("");
+  const [gConsent, setGConsent] = useState(false);
+  const [gMarketing, setGMarketing] = useState(false);
   const siteKeySet = !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
   useEffect(() => {
@@ -88,20 +108,21 @@ function ResultContent() {
 
   useEffect(() => {
     if (submitted) {
-      fbq("ViewContent", { content_name: "Metabolic Age Result", content_category: bandKey });
+      fbq("ViewContent", { content_name: "Metabolic Age Result" });
     }
   }, [submitted, bandKey]);
 
   async function handleGateSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!gEmail.trim()) { setGError("Please enter your email address."); return; }
+    if (!gConsent) { setGError("Please tick the box so we can store your answers and email your result."); return; }
     setGLoading(true);
     setGError("");
     try {
       const res = await fetch("/api/quiz-lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: gEmail.trim(), firstName: gName.trim(), mAge, chrono, band: bandKey, delta, weakest, fw: Number(fw), fe: Number(fe), fs: Number(fs), fst: Number(fst), fa: Number(fa), fd: Number(fd), fg: Number(fg), turnstileToken: gTurnstileToken }),
+        body: JSON.stringify({ email: gEmail.trim(), firstName: gName.trim(), mAge, chrono, band: bandKey, delta, weakest, fw: Number(fw), fe: Number(fe), fs: Number(fs), fst: Number(fst), fa: Number(fa), fd: Number(fd), fg: Number(fg), consent: gConsent, marketing: gMarketing, turnstileToken: gTurnstileToken }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -110,7 +131,7 @@ function ResultContent() {
         return;
       }
       fbq("Lead", { value: 0, currency: "GBP", content_name: "Metabolic Quiz" });
-      fbq("QuizComplete", { content_name: "Metabolic Quiz", content_category: bandKey, score: mAge });
+      fbq("QuizComplete", { content_name: "Metabolic Quiz" });
       sessionStorage.setItem("vc_quiz_gate", "1");
       setSubmitted(true);
     } catch {
@@ -162,6 +183,14 @@ function ResultContent() {
                   disabled={gLoading}
                   autoFocus
                 />
+                <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: ".8rem", color: "var(--sl3)", lineHeight: 1.7, cursor: "pointer", textAlign: "left" }}>
+                  <input type="checkbox" checked={gConsent} onChange={(e) => setGConsent(e.target.checked)} disabled={gLoading} style={{ marginTop: 3, minWidth: 18, minHeight: 18, flexShrink: 0 }} />
+                  <span>I agree to Veridian Clinic storing my quiz answers and result, which are health information, and emailing my result to me. See our <a href="/privacy" style={{ textDecoration: "underline" }}>privacy policy</a>.</span>
+                </label>
+                <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: ".8rem", color: "var(--sl3)", lineHeight: 1.7, cursor: "pointer", textAlign: "left" }}>
+                  <input type="checkbox" checked={gMarketing} onChange={(e) => setGMarketing(e.target.checked)} disabled={gLoading} style={{ marginTop: 3, minWidth: 18, minHeight: 18, flexShrink: 0 }} />
+                  <span>Optional: send me four follow-up emails over the next fortnight with metabolic health guidance and offers. Unsubscribe at any time.</span>
+                </label>
                 {gError && (
                   <p style={{ fontSize: ".85rem", color: "var(--red)", margin: 0 }}>{gError}</p>
                 )}
@@ -180,7 +209,7 @@ function ResultContent() {
                   {gLoading ? "Loading…" : "See My Metabolic Age →"}
                 </button>
                 <p style={{ fontSize: ".75rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.7 }}>
-                  No spam. You&apos;ll get your result now plus 2 clinical follow-up emails. Unsubscribe anytime.
+                  No spam. Follow-up emails only if you tick the second box.
                 </p>
               </form>
             </div>

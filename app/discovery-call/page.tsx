@@ -60,6 +60,10 @@ const faqs = [
     q: "Will I be pushed towards the most expensive option?",
     a: "No. The recommendation is based on your clinical picture. For some people, the Energy & Fatigue panel (£249) is the right first move. For others, the full Baseline is more appropriate. We will tell you which and why.",
   },
+  {
+    q: "I already see my GP or a specialist. Can I still book?",
+    a: "Veridian complements, rather than replaces, your NHS or regular GP care. If you live with an existing condition, including heart conditions, you're very welcome. We'll review your history and medication and offer guidance, and any changes to your established treatment stay with your GP and specialists, with whom we're happy to share a summary.",
+  },
 ];
 
 export default function DiscoveryCallPage() {
