@@ -46,6 +46,7 @@ td-*.js
 next-env.d.ts
 data/*
 !data/panels.ts
+!data/partners.ts
 .env*.local
 scripts/screenshots/
 scripts/linkedin-scheduler/post.log

@@ -3,6 +3,8 @@
 //   1. a panel's landingPage does not resolve to a real app route
 //   2. a panel's checkoutTier is missing from app/api/checkout/route.ts
 //   3. a panel's price disagrees with the Stripe amount for its tier
+//   4. a partner rate is approved but Discovery has no ThanksDoc booking slug,
+//      so members would have nowhere to enter their code
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,6 +50,12 @@ for (const p of panelBlocks) {
       );
     }
   }
+}
+
+const partnersSrc = readFileSync(join(root, "data/partners.ts"), "utf8");
+const bookingSlugs = panelsSrc.match(/THANKSDOC_BOOKING_SLUG[^=]*=\s*\{([\s\S]*?)\n\};/)?.[1] ?? "";
+if (/approvedOn:\s*"/.test(partnersSrc) && !/^\s*"metabolic-discovery":/m.test(bookingSlugs)) {
+  errors.push('partners.ts: a partner is approved but "metabolic-discovery" is not in THANKSDOC_BOOKING_SLUG');
 }
 
 if (errors.length) {
