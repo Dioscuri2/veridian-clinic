@@ -42,7 +42,7 @@ const uses = [
 ];
 
 const steps = [
-  { time: "Before", title: "Your health questionnaire", body: "After booking, you complete our online form, which takes about 10 minutes, and share any recent test results. The GP reads them before you meet." },
+  { time: "Before", title: "Your health questionnaire", body: "After booking, you complete our online form, which takes about 10 minutes, covering all four areas, and attach any recent test results. The GP reads them before you meet." },
   { time: "30 min", title: "Your video consultation", body: "We start with your history and what matters to you, work through the four areas, then agree your priorities. There is time for your questions." },
   { time: "24 hours", title: "Your Personal Health Blueprint", body: "The GP writes and approves your plan, and you receive it within 24 hours of the consultation." },
 ];
@@ -190,7 +190,7 @@ export function ReviewSteps() {
           </div>
         ))}
         <p style={{ fontSize: ".92rem", color: "var(--sl2)", lineHeight: 1.85, marginTop: 20 }}>
-          Already booked? <Link href="/intake" style={{ color: "var(--fo)", textDecoration: "underline" }}>Complete your health history form</Link>
+          Already booked? <Link href="/intake?for=review" style={{ color: "var(--fo)", textDecoration: "underline" }}>Complete your health history form</Link>
         </p>
       </div>
     </section>
