@@ -24,7 +24,7 @@ export type Partner = {
 };
 
 export const PARTNERS: Partner[] = [
-  { slug: "flempton", clubName: "Flempton Golf Club", ratePence: 8900, bookingSlug: "flempton-member-gp-health-review", approvedOn: null },
+  { slug: "flempton", clubName: "Flempton Golf Club", ratePence: 8900, bookingSlug: "flempton-member-gp-health-review", approvedOn: "2026-12-23" },
 ];
 
 /** How a visitor reached the partner page, from utm_medium. Anything else counts as "other". */
