@@ -1,30 +1,30 @@
-import { bookUrl } from "@/data/panels";
+import { thanksDocServiceUrl } from "@/data/panels";
 
 /**
  * Partner rates on the Discovery consultation. The public price stays in
  * data/panels.ts; only the partner's own landing page shows the rate below.
  *
  * TO PUT A PARTNER LIVE (Dr Tosin only):
- *   1. Activate the Discovery service (136) in ThanksDoc and add its slug to
- *      THANKSDOC_BOOKING_SLUG in data/panels.ts.
- *   2. Create the club code on that service so the payment step charges ratePence.
- *      It must not combine with QUIZRATE.
- *   3. Set approvedOn to the date of approval.
+ *   1. Create a separate "Link only" service in ThanksDoc priced at ratePence and
+ *      copy its booking slug into bookingSlug. Do not use a discount code: codes
+ *      there apply to every service, blood panels included.
+ *   2. Set approvedOn to the date of approval.
  * Until then the landing page redirects to /discovery-call.
  *
- * This repository is public: never write the club code in it. Members get the
- * code from the club, which is also what keeps the rate to members.
+ * The booking link is unlisted, not secret: anyone who has it can book the rate.
  */
 export type Partner = {
   slug: string;
   clubName: string;
   ratePence: number;
+  /** ThanksDoc booking slug of the partner's own service, copied from its booking link. */
+  bookingSlug: string;
   /** ISO date Dr Tosin approved the page and the rate. null = not live. */
   approvedOn: string | null;
 };
 
 export const PARTNERS: Partner[] = [
-  { slug: "flempton", clubName: "Flempton Golf Club", ratePence: 8900, approvedOn: null },
+  { slug: "flempton", clubName: "Flempton Golf Club", ratePence: 8900, bookingSlug: "flempton-member-gp-health-review", approvedOn: null },
 ];
 
 /** How a visitor reached the partner page, from utm_medium. Anything else counts as "other". */
@@ -46,4 +46,4 @@ export const visiblePartner = (slug: string | null | undefined): Partner | undef
 
 /** Booking link tagged so ThanksDoc reports the partner and channel back to us. */
 export const partnerBookUrl = (partner: Partner, medium: PartnerMedium): string =>
-  bookUrl("discovery", `${partner.slug}-${medium}`);
+  thanksDocServiceUrl(partner.bookingSlug, `${partner.slug}-${medium}`);

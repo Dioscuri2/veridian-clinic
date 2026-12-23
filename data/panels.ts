@@ -542,6 +542,8 @@ const THANKSDOC_BOOKING_HOST = "https://my.thanksdoc.co.uk";
  * there, so verify the service is Active first.
  */
 const THANKSDOC_BOOKING_SLUG: Record<string, string> = {
+  // Activated 2026-12-23 at £127. QUIZRATE takes £30 off at the payment step.
+  "metabolic-discovery": "discovery-core",
   "gp-consultation-15": "private-gp-consultation-15-minutes",
   "gp-consultation-20": "private-gp-consultation-20-minutes",
   // Blood-test panels: activated in ThanksDoc 2026-11-15 as "Pay now, no
@@ -561,6 +563,7 @@ const THANKSDOC_BOOKING_SLUG: Record<string, string> = {
 
 /** Same mapping keyed by the legacy numeric service id, for thanksDocBookingUrl. */
 const THANKSDOC_SLUG_BY_SERVICE_ID: Record<number, string> = {
+  136: "discovery-core",
   334: "private-gp-consultation-15-minutes",
   335: "private-gp-consultation-20-minutes",
   231: "veridian-baseline",
