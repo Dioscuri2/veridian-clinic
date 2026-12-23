@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -220,6 +220,9 @@ export default function MetabolicQuizPage() {
     return partner && { partner, medium: toPartnerMedium(query.get("m")) };
   }
 
+  const [isMember, setIsMember] = useState(false);
+  useEffect(() => setIsMember(!!partnerVisit()), []);
+
   function handleStart() {
     const visit = partnerVisit();
     if (visit) sendPartnerEvent(visit.partner.slug, "quiz_start", visit.medium);
@@ -271,9 +274,11 @@ export default function MetabolicQuizPage() {
                   marginBottom: 18,
                 }}
               >
+                {isMember ? "Your health and lifestyle questionnaire" : (<>
                 Get Your Metabolic Age
                 <br />
                 <em style={{ fontStyle: "italic", color: "var(--fo)" }}>in 60 Seconds</em>
+                </>)}
               </h1>
               <p
                 className="a3"
@@ -285,7 +290,9 @@ export default function MetabolicQuizPage() {
                   margin: "0 auto 30px",
                 }}
               >
-                A free 10-question tool that estimates how your metabolism is tracking and where the early warning signs are showing up before they become bigger problems.
+                {isMember
+                  ? "Ten short questions about your sleep, energy, activity and eating. You will see the areas that may be worth talking through with a GP. It is a guide, not a diagnosis."
+                  : "A free 10-question tool that estimates how your metabolism is tracking and where the early warning signs are showing up before they become bigger problems."}
               </p>
               <div className="badge-row a4" style={{ justifyContent: "center", marginBottom: 36 }}>
                 <span className="badge">10 Questions</span>

@@ -8,6 +8,7 @@ import TurnstileWidget from "@/components/TurnstileWidget";
 import { bookUrl } from "@/data/panels";
 import { PartnerBookButton } from "@/components/PartnerTracking";
 import { partnerBookUrl, toPartnerMedium, visiblePartner } from "@/data/partners";
+import { areasToDiscuss } from "@/lib/partnerQuiz";
 
 const BANDS = {
   strong: {
@@ -156,7 +157,7 @@ function ResultContent() {
           >
             <div className="wrap" style={{ maxWidth: 540 }}>
               <div className="text-center a1" style={{ marginBottom: 36 }}>
-                <p className="lbl">Metabolic Age Result</p>
+                <p className="lbl">{partner ? "Questionnaire" : "Metabolic Age Result"}</p>
                 <div className="rule rule-c" />
                 <h1
                   className="cg a2"
@@ -165,7 +166,9 @@ function ResultContent() {
                   Your result is ready.
                 </h1>
                 <p className="a3" style={{ fontSize: ".97rem", color: "var(--sl2)", lineHeight: 1.9 }}>
-                  Enter your email to receive your full scorecard breakdown your metabolic age and a colour-coded report across all seven factors.
+                  {partner
+                    ? "Enter your email to see the areas worth talking through, and to have them sent to you."
+                    : "Enter your email to receive your full scorecard breakdown your metabolic age and a colour-coded report across all seven factors."}
                 </p>
               </div>
               <form onSubmit={handleGateSubmit} className="a4" style={{ display: "grid", gap: 14 }}>
@@ -211,12 +214,55 @@ function ResultContent() {
                   disabled={gLoading || (siteKeySet && !gTurnstileToken)}
                   style={{ width: "100%", padding: "15px 32px", opacity: (siteKeySet && !gTurnstileToken) ? 0.55 : 1 }}
                 >
-                  {gLoading ? "Loading…" : "See My Metabolic Age →"}
+                  {gLoading ? "Loading…" : partner ? "See my areas →" : "See My Metabolic Age →"}
                 </button>
                 <p style={{ fontSize: ".75rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.7 }}>
-                  No spam. Follow-up emails only if you tick the second box.
+                  {partner ? "We will email your result once. No follow-up emails." : "No spam. Follow-up emails only if you tick the second box."}
                 </p>
               </form>
+            </div>
+          </section>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  if (partner) {
+    const areas = areasToDiscuss({ waist: Number(fw), energy: Number(fe), sleep: Number(fs), stress: Number(fst), activity: Number(fa), diet: Number(fd), gut: Number(fg) });
+    return (
+      <>
+        <style>{FONTS + CSS}</style>
+        <Navigation />
+        <main style={{ paddingTop: "var(--nav-h)" }}>
+          <section className="sec bg-iv">
+            <div className="wrap" style={{ maxWidth: 720 }}>
+              <h1 className="cg" style={{ fontSize: "clamp(1.9rem,4vw,2.8rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.2, marginBottom: 16 }}>
+                {areas.length ? "Areas worth talking through" : "Nothing stood out in your answers"}
+              </h1>
+              <p style={{ fontSize: ".97rem", color: "var(--sl2)", lineHeight: 1.9, marginBottom: 28 }}>
+                {areas.length
+                  ? "These come from your own answers. They are a starting point for a conversation, not a diagnosis or a measure of risk."
+                  : "Your answers did not point to a particular area. A short questionnaire cannot rule anything out, so speak to your GP if something is bothering you."}
+              </p>
+              {areas.map((a) => (
+                <div key={a.key} style={{ borderTop: "1px solid rgba(0,0,0,.1)", padding: "20px 0" }}>
+                  <h2 className="cg" style={{ fontSize: "1.35rem", fontWeight: 500, color: "var(--sl)", marginBottom: 6 }}>{a.title}</h2>
+                  <p style={{ fontSize: ".94rem", color: "var(--sl2)", lineHeight: 1.85 }}>{a.body}</p>
+                </div>
+              ))}
+              <div style={{ padding: "26px 28px", background: "var(--fo)", marginTop: 20 }}>
+                <p style={{ fontSize: "1.05rem", color: "rgba(246,241,232,.95)", lineHeight: 1.4, fontWeight: 500, marginBottom: 8 }}>
+                  Talk it through with a GP for £{partner.ratePence / 100}
+                </p>
+                <p style={{ fontSize: ".92rem", color: "rgba(246,241,232,.8)", lineHeight: 1.85, marginBottom: 20 }}>
+                  A 30-minute video review for {partner.clubName} members, with written recommendations within 24 hours. You can also take these points to your usual GP.
+                </p>
+                <PartnerBookButton partner={partner.slug} medium={partnerMedium} href={partnerBookUrl(partner, partnerMedium)} full />
+              </div>
+              <p style={{ fontSize: ".86rem", color: "var(--sl2)", lineHeight: 1.8, marginTop: 24 }}>
+                Call 999 if you have chest pain, breathlessness at rest, sudden face or arm weakness, or slurred speech. If you need help today and it is not an emergency, contact your GP surgery or NHS 111.
+              </p>
             </div>
           </section>
         </main>
@@ -413,18 +459,6 @@ function ResultContent() {
                   </p>
                 </div>
 
-                {/* Partner visitors see only their own rate, never the public quiz offers below */}
-                {partner ? (
-                  <div style={{ padding: "24px 28px", background: "var(--fo)" }}>
-                    <p style={{ fontSize: "1rem", color: "rgba(246,241,232,.95)", lineHeight: 1.4, fontWeight: 500, marginBottom: 8 }}>
-                      Talk your result through with a GP for £{partner.ratePence / 100}
-                    </p>
-                    <p style={{ fontSize: ".88rem", color: "rgba(246,241,232,.8)", lineHeight: 1.85, marginBottom: 20 }}>
-                      This questionnaire is a guide, not a diagnosis. In a 30-minute video review the GP looks at your full history and sends you written recommendations. Enter your {partner.clubName} member code at the payment step.
-                    </p>
-                    <PartnerBookButton partner={partner.slug} medium={partnerMedium} href={partnerBookUrl(partner, partnerMedium)} full />
-                  </div>
-                ) : (<>
                 {/* Primary CTA band conditional */}
                 {bandKey === "strong" ? (
                   <div style={{ padding: "24px 28px", background: "var(--fo)" }}>
@@ -532,7 +566,6 @@ function ResultContent() {
                     Book now, use QUIZRATE at the payment step →
                   </a>
                 </div>
-                </>)}
               </div>
             </div>
           </div>

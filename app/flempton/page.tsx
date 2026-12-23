@@ -23,7 +23,7 @@ const pillars = [
 ];
 
 const steps = [
-  { time: "Before", title: "Your health history", body: "You complete a health history form, which takes about 10 minutes, and share any recent test results. The GP reads them before you meet." },
+  { time: "Before", title: "Your health history", body: "After booking, you complete our health history form, which takes about 10 minutes, and share any recent test results. The GP reads them before you meet." },
   { time: "30 min", title: "Your video consultation", body: "You talk through your history, your lifestyle, the four areas above and anything that is on your mind. There is time for your questions." },
   { time: "24 hours", title: "Your written recommendations", body: "You receive a personal summary: what was discussed, what matters most for you, practical steps to take and any follow-up that is clinically indicated." },
 ];
@@ -60,7 +60,7 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
   const bookHref = partnerBookUrl(partner, medium);
 
   const faqs = [
-    { q: "How do I get the member rate?", a: `Your club code is in the club newsletter and on the clubhouse poster. Enter it at the payment step and the price changes from ${publicPrice} to ${rate}.` },
+    { q: "How do I get the member rate?", a: `Book from this page and you pay ${rate}. There is no code to enter. The rate is for members of ${partner.clubName}, and our standard price is ${publicPrice}.` },
     { q: "Is this the same as a GP appointment?", a: "No. It is a planned review of your longer-term health, not an appointment for a new or urgent problem. It complements, rather than replaces, your NHS or regular GP care, and any changes to your established treatment stay with your GP and specialists. We are happy to share a summary with them if you wish." },
     { q: "Will I be asked to buy tests?", a: "You may not need any. If a test could change what you do next, the GP will explain why, what it costs and what else you could do, including asking your NHS GP or doing nothing for now. Veridian sells blood tests, so we want you to know that and to feel free to say no or go elsewhere." },
     { q: "If I choose a blood test, how is it done?", a: "Our comprehensive panels need a sample from a vein, taken by a trained professional at a Randox clinic. They cannot be done with a finger-prick kit at home. There is no Randox clinic in Suffolk at the moment, so you would need to travel. The test and the clinic's blood draw fee are both separate from this consultation, and you would see the full cost before deciding." },
@@ -113,11 +113,11 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
                 <p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Member rate</p>
                 <p className="cg" style={{ fontSize: "3rem", fontWeight: 500, color: "var(--go)", lineHeight: 1 }}>{rate}</p>
                 <p style={{ fontSize: ".9rem", color: "rgba(246,241,232,.8)", lineHeight: 1.8, margin: "12px 0 20px" }}>
-                  For {partner.clubName} members, with your club code. Our standard price is {publicPrice}. One payment, with nothing further to buy.
+                  For {partner.clubName} members. Our standard price is {publicPrice}. One payment, with nothing further to buy.
                 </p>
                 <PartnerBookButton partner={partner.slug} medium={medium} href={bookHref} full />
                 <p style={{ fontSize: ".82rem", color: "rgba(246,241,232,.8)", lineHeight: 1.7, marginTop: 16 }}>
-                  Enter your club code at the payment step. UK adults aged 18 and over.
+                  No code needed. UK adults aged 18 and over.
                 </p>
               </div>
             </div>
@@ -156,6 +156,9 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
                 </div>
               </div>
             ))}
+            <p style={{ fontSize: ".92rem", color: "var(--sl2)", lineHeight: 1.85, marginTop: 20 }}>
+              Already booked? <Link href="/intake" style={{ color: "var(--fo)", textDecoration: "underline" }}>Complete your health history form</Link>
+            </p>
           </div>
         </section>
 

@@ -53,9 +53,9 @@ for (const p of panelBlocks) {
 }
 
 const partnersSrc = readFileSync(join(root, "data/partners.ts"), "utf8");
-const bookingSlugs = panelsSrc.match(/THANKSDOC_BOOKING_SLUG[^=]*=\s*\{([\s\S]*?)\n\};/)?.[1] ?? "";
-if (/approvedOn:\s*"/.test(partnersSrc) && !/^\s*"metabolic-discovery":/m.test(bookingSlugs)) {
-  errors.push('partners.ts: a partner is approved but "metabolic-discovery" is not in THANKSDOC_BOOKING_SLUG');
+// An approved partner page must open the partner's own ThanksDoc service.
+for (const [entry] of partnersSrc.matchAll(/\{[^{}]*approvedOn:\s*"[^{}]*\}/g)) {
+  if (!/bookingSlug:\s*"[a-z0-9-]+"/.test(entry)) errors.push(`partners.ts: approved partner has no bookingSlug: ${entry}`);
 }
 
 if (errors.length) {
