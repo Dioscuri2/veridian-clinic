@@ -640,11 +640,11 @@ export const panelForTier = (tier: string): Panel | undefined =>
   getPanel(TIER_ALIASES[tier] ?? tier);
 
 /** Booking URL for a panel slug or legacy tier value. Falls back to the clinic page. */
-export const bookUrl = (tier: string): string => {
+export const bookUrl = (tier: string, ref?: string): string => {
   const panel = panelForTier(tier);
   const bookingSlug = panel ? THANKSDOC_BOOKING_SLUG[panel.slug] : undefined;
   return bookingSlug
-    ? thanksDocServiceUrl(bookingSlug)
+    ? thanksDocServiceUrl(bookingSlug, ref)
     : whatsAppBookingUrl(bookingLabel(panel));
 };
 

@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { bookUrl } from "@/data/panels";
+import { PartnerBookButton } from "@/components/PartnerTracking";
+import { partnerBookUrl, toPartnerMedium, visiblePartner } from "@/data/partners";
 
 const BANDS = {
   strong: {
@@ -71,6 +73,8 @@ function ResultContent() {
   const bandKey = (params.get("band") || "drifting") as keyof typeof BANDS;
   const weakest = params.get("weakest") || "sleep";
   const band = BANDS[bandKey] ?? BANDS.drifting;
+  const partner = visiblePartner(params.get("partner"));
+  const partnerMedium = toPartnerMedium(params.get("m"));
 
   const fw = params.get("fw") ?? "0";
   const fe = params.get("fe") ?? "0";
@@ -122,7 +126,7 @@ function ResultContent() {
       const res = await fetch("/api/quiz-lead", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: gEmail.trim(), firstName: gName.trim(), mAge, chrono, band: bandKey, delta, weakest, fw: Number(fw), fe: Number(fe), fs: Number(fs), fst: Number(fst), fa: Number(fa), fd: Number(fd), fg: Number(fg), consent: gConsent, marketing: gMarketing, turnstileToken: gTurnstileToken }),
+        body: JSON.stringify({ email: gEmail.trim(), firstName: gName.trim(), mAge, chrono, band: bandKey, delta, weakest, fw: Number(fw), fe: Number(fe), fs: Number(fs), fst: Number(fst), fa: Number(fa), fd: Number(fd), fg: Number(fg), consent: gConsent, marketing: gMarketing, partner: partner?.slug, turnstileToken: gTurnstileToken }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -187,10 +191,11 @@ function ResultContent() {
                   <input type="checkbox" checked={gConsent} onChange={(e) => setGConsent(e.target.checked)} disabled={gLoading} style={{ marginTop: 3, minWidth: 18, minHeight: 18, flexShrink: 0 }} />
                   <span>I agree to Veridian Clinic storing my quiz answers and result, which are health information, and emailing my result to me. See our <a href="/privacy" style={{ textDecoration: "underline" }}>privacy policy</a>.</span>
                 </label>
-                <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: ".8rem", color: "var(--sl3)", lineHeight: 1.7, cursor: "pointer", textAlign: "left" }}>
+                {/* The follow-up emails promote the public quiz rate, so partner visitors are not offered them */}
+                {!partner && <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: ".8rem", color: "var(--sl3)", lineHeight: 1.7, cursor: "pointer", textAlign: "left" }}>
                   <input type="checkbox" checked={gMarketing} onChange={(e) => setGMarketing(e.target.checked)} disabled={gLoading} style={{ marginTop: 3, minWidth: 18, minHeight: 18, flexShrink: 0 }} />
                   <span>Optional: send me four follow-up emails over the next fortnight with metabolic health guidance and offers. Unsubscribe at any time.</span>
-                </label>
+                </label>}
                 {gError && (
                   <p style={{ fontSize: ".85rem", color: "var(--red)", margin: 0 }}>{gError}</p>
                 )}
@@ -408,6 +413,18 @@ function ResultContent() {
                   </p>
                 </div>
 
+                {/* Partner visitors see only their own rate, never the public quiz offers below */}
+                {partner ? (
+                  <div style={{ padding: "24px 28px", background: "var(--fo)" }}>
+                    <p style={{ fontSize: "1rem", color: "rgba(246,241,232,.95)", lineHeight: 1.4, fontWeight: 500, marginBottom: 8 }}>
+                      Talk your result through with a GP for £{partner.ratePence / 100}
+                    </p>
+                    <p style={{ fontSize: ".88rem", color: "rgba(246,241,232,.8)", lineHeight: 1.85, marginBottom: 20 }}>
+                      This questionnaire is a guide, not a diagnosis. In a 30-minute video review the GP looks at your full history and sends you written recommendations. Enter your {partner.clubName} member code at the payment step.
+                    </p>
+                    <PartnerBookButton partner={partner.slug} medium={partnerMedium} href={partnerBookUrl(partner, partnerMedium)} full />
+                  </div>
+                ) : (<>
                 {/* Primary CTA band conditional */}
                 {bandKey === "strong" ? (
                   <div style={{ padding: "24px 28px", background: "var(--fo)" }}>
@@ -515,6 +532,7 @@ function ResultContent() {
                     Book now, use QUIZRATE at the payment step →
                   </a>
                 </div>
+                </>)}
               </div>
             </div>
           </div>

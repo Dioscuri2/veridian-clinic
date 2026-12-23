@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
+import { visiblePartner, toPartnerMedium } from "@/data/partners";
+import { sendPartnerEvent } from "@/lib/partnerEvent";
 
 type Answers = {
   age: string;
@@ -211,6 +213,19 @@ export default function MetabolicQuizPage() {
   const progress = ((step + 1) / QUESTIONS.length) * 100;
   const isLast = step === QUESTIONS.length - 1;
 
+  /** Set when the visitor came from a partner page (?partner=&m=). */
+  function partnerVisit() {
+    const query = new URLSearchParams(window.location.search);
+    const partner = visiblePartner(query.get("partner"));
+    return partner && { partner, medium: toPartnerMedium(query.get("m")) };
+  }
+
+  function handleStart() {
+    const visit = partnerVisit();
+    if (visit) sendPartnerEvent(visit.partner.slug, "quiz_start", visit.medium);
+    setStarted(true);
+  }
+
   function setAnswer(key: string, value: string) {
     setAnswers((prev) => ({ ...prev, [key]: value }));
   }
@@ -220,8 +235,11 @@ export default function MetabolicQuizPage() {
     if (!isLast) { setStep((s) => s + 1); return; }
     const { mAge, chrono, delta, band, weakest, scores } = computeResult(answers);
     const s = scores;
+    const visit = partnerVisit();
+    if (visit) sendPartnerEvent(visit.partner.slug, "quiz_complete", visit.medium);
+    const partnerParams = visit ? `&partner=${visit.partner.slug}&m=${visit.medium}` : "";
     // Results are health inferences: keep them out of the URL, which analytics records.
-    sessionStorage.setItem("vc_quiz_result", `mAge=${mAge}&chrono=${chrono}&delta=${delta}&band=${band}&weakest=${weakest}&fw=${s.waist}&fe=${s.energy}&fs=${s.sleep}&fst=${s.stress}&fa=${s.activity}&fd=${s.diet}&fg=${s.gut}`);
+    sessionStorage.setItem("vc_quiz_result", `mAge=${mAge}&chrono=${chrono}&delta=${delta}&band=${band}&weakest=${weakest}&fw=${s.waist}&fe=${s.energy}&fs=${s.sleep}&fst=${s.stress}&fa=${s.activity}&fd=${s.diet}&fg=${s.gut}${partnerParams}`);
     router.push("/metabolic-quiz/result");
   }
 
@@ -275,7 +293,7 @@ export default function MetabolicQuizPage() {
                 <span className="badge">Free</span>
               </div>
               <button
-                onClick={() => setStarted(true)}
+                onClick={handleStart}
                 className="btn btn-fo a4"
                 style={{ fontSize: ".92rem", padding: "15px 40px" }}
               >

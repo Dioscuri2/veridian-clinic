@@ -1,4 +1,5 @@
 import { bookUrl } from "@/data/panels";
+import type { Partner } from "@/data/partners";
 import { decryptRecord, encryptRecord, r } from "@/lib/intakeStore";
 /**
  * Email sequence for metabolic quiz leads (both quiz-gate and scorecard paths).
@@ -116,7 +117,7 @@ const BAND_COLORS: Record<string, string> = {
   "high-risk": "#7a1616",
 };
 
-function buildEmail1(firstName: string, mAge: number, band: string, delta: number): { subject: string; html: string } {
+function buildEmail1(firstName: string, mAge: number, band: string, delta: number, partner?: Partner): { subject: string; html: string } {
   const name = firstName || "there";
   const bandLabel = BAND_LABELS[band] || "Needs Attention";
   const bandColor = BAND_COLORS[band] || "#8a5500";
@@ -126,14 +127,19 @@ function buildEmail1(firstName: string, mAge: number, band: string, delta: numbe
       : delta < 0
         ? `Your metabolism is tracking <strong>${Math.abs(delta)} year${Math.abs(delta) === 1 ? "" : "s"} behind</strong> your chronological age, a positive sign.`
         : "Your metabolic age closely matches your chronological age.";
+  // Partner members get their own rate, never the public quiz rate.
   const ctaUrl =
-    band === "strong"
+    partner
+      ? `${SITE}/${partner.slug}?utm_medium=email`
+      : band === "strong"
       ? `${SITE}/assessments`
       : band === "high-risk"
         ? bookUrl("discovery-quiz")
         : `${SITE}/metabolic-reset-guide`;
   const ctaText =
-    band === "strong"
+    partner
+      ? `See your ${partner.clubName} member rate →`
+      : band === "strong"
       ? "See Your Recommended Blood Panels →"
       : band === "high-risk"
         ? "Book Your GP Discovery Core, code QUIZRATE for £97 →"
@@ -157,7 +163,7 @@ function buildEmail1(firstName: string, mAge: number, band: string, delta: numbe
     ${p("<strong style=\"color:#2c2a26;\">Your free Metabolic Reset Guide</strong> covers the practical framework for addressing the factors that your quiz flagged. It includes the 21-day roadmap I use with patients, meal structure, fasting strategy, and movement tiers.")}
     ${btn("Download Your Free Metabolic Reset Guide →", `${SITE}/metabolic-reset-guide`)}
     ${rule()}
-    ${p("Over the next fortnight I'll share the specific clinical markers that most GPs don't routinely check, and what they'd tell you about your metabolic health that your quiz cannot.")}
+    ${partner ? "" : p("Over the next fortnight I'll share the specific clinical markers that most GPs don't routinely check, and what they'd tell you about your metabolic health that your quiz cannot.")}
     ${p("<strong>Dr Tosin Taiwo</strong><br><span style=\"font-size:13px;color:#8a8278;\">MBBS · MRCGP · MRCS<br>Founder, Veridian Clinic</span>")}
     ${rule()}
     ${callout("Ready for the next step?", `${ctaText.replace("→", "").trim()}, <a href="${ctaUrl}" style="color:#c8a84b;font-weight:600;">click here</a>.`)}
@@ -373,13 +379,14 @@ export async function scheduleQuizSequence(
   mAge: number,
   band: string,
   delta: number,
-  withFollowUps = true
+  withFollowUps = true,
+  partner?: Partner
 ): Promise<void> {
   const apiKey = process.env.BREVO_API_KEY || "";
   if (!apiKey) return;
 
   const to = { email, name: firstName || email };
-  const e1 = buildEmail1(firstName, mAge, band, delta);
+  const e1 = buildEmail1(firstName, mAge, band, delta, partner);
   // Email 1 is the result itself; emails 2-5 are marketing and need their own consent.
   if (!withFollowUps) {
     await sendEmail(apiKey, to, e1.subject, e1.html);

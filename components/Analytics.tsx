@@ -41,7 +41,8 @@ function loadGA4() {
   document.head.appendChild(script);
 
   w.dataLayer = w.dataLayer || [];
-  function gtag(...args: any[]) { w.dataLayer.push(args); }
+  // Google's tag ignores plain arrays: it only processes the `arguments` object.
+  const gtag: any = function () { w.dataLayer.push(arguments); };
   w.gtag = gtag;
   gtag("js", new Date());
   gtag("consent", "default", {

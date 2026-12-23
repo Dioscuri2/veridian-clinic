@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 import { scheduleQuizSequence } from "@/lib/quizEmailSequence";
 import { saveLead } from "@/lib/leadStore";
+import { visiblePartner } from "@/data/partners";
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY || "";
 const BREVO_BASE_URL = "https://api.brevo.com/v3";
@@ -59,6 +60,7 @@ export async function POST(request: NextRequest) {
     const chrono = Number(payload.chrono || 0);
     const consent = payload.consent === true;
     const marketing = payload.marketing === true;
+    const partner = visiblePartner(payload.partner);
     // Per-factor year contributions from the quiz. The raw answers are not sent
     // to this endpoint, but each score maps back to one answer band.
     const domainScores: Record<string, number> = {};
@@ -85,7 +87,7 @@ export async function POST(request: NextRequest) {
       source: "quiz-result-gate",
       email,
       firstName,
-      data: { mAge, chrono, delta, band, weakest, domainScores, consent, marketing, consentAt: new Date().toISOString() },
+      data: { ...(partner ? { partner: partner.slug } : {}), mAge, chrono, delta, band, weakest, domainScores, consent, marketing, consentAt: new Date().toISOString() },
     });
 
     // A Brevo network failure must not fail the request: the lead is already saved above.
@@ -122,7 +124,7 @@ export async function POST(request: NextRequest) {
     }
     if (!saved.ok) console.error("quiz-lead: lead store save failed");
 
-    scheduleQuizSequence(email, firstName, mAge, band, delta, marketing).catch(() =>
+    scheduleQuizSequence(email, firstName, mAge, band, delta, marketing, partner).catch(() =>
       pingDiscord("⚠️ A quiz email sequence failed to schedule. Check the Railway logs for /api/quiz-lead."),
     );
 
