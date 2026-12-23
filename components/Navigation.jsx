@@ -24,7 +24,7 @@ export default function Navigation() {
     { label: "Metabolic Quiz", href: "/metabolic-quiz" },
     { label: "Assessments", href: "/assessments" },
     { label: "Weight Loss", href: "/weight-loss" },
-    { label: "Discovery Core", href: "/discovery-call" },
+    { label: "Personal Health Review", href: "/discovery-call" },
     { label: "Insights", href: "/blog" },
   ];
 

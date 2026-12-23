@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import MobileStickyCTA from "@/components/MobileStickyCTA";
-import { ReviewDoctor, ReviewInclusions, ReviewPillars, ReviewQuestions, ReviewSteps, SafetyNotice, reviewFaqs } from "@/components/ReviewSections";
+import { REVIEW_HEADLINE, REVIEW_INTRO, REVIEW_NAME, ReviewBlueprint, ReviewDoctor, ReviewInclusions, ReviewPillars, ReviewQuestions, ReviewSteps, ReviewUses, SafetyNotice, reviewFaqs } from "@/components/ReviewSections";
 import { FONTS, CSS } from "@/components/globalStyles";
 import { bookUrl, formatPrice, getPanel } from "@/data/panels";
 
@@ -116,18 +116,18 @@ export default function HomePage() {
         {/* Hero */}
         <section className="hero-split">
           <div className="hero-text-col">
-            <p className="lbl">Longevity and Metabolic Health Review</p>
+            <p className="lbl">{REVIEW_NAME}</p>
             <div className="rule" />
             <h1 className="cg" style={{ fontSize: "clamp(2.3rem,4.6vw,3.8rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.12, marginBottom: 20 }}>
-              Thirty minutes with a GP to plan for your long-term health.
+              {REVIEW_HEADLINE}
             </h1>
             <p style={{ fontSize: "1rem", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 24, maxWidth: 560 }}>
-              A personal review by video, covering your heart, metabolism, energy and fitness. You finish with written recommendations that are yours to use, whether or not you do anything further with us.
+              {REVIEW_INTRO}
             </p>
             <div className="card-fo" style={{ maxWidth: 560, padding: "24px 26px" }}>
               <p className="cg" style={{ fontSize: "2.6rem", fontWeight: 500, color: "var(--go)", lineHeight: 1 }}>{rate}</p>
               <p style={{ fontSize: ".9rem", color: "rgba(246,241,232,.8)", lineHeight: 1.7, margin: "8px 0 16px" }}>
-                One payment, with nothing further to buy. Called Discovery Core on our booking page. UK adults aged 18 and over.
+                Includes your written Personal Health Blueprint. Called Discovery Core on our booking page. UK adults aged 18 and over.
               </p>
               <Link href={bookHref} className="btn btn-go btn-full">Book your review →</Link>
             </div>
@@ -141,6 +141,8 @@ export default function HomePage() {
         </section>
 
         <ReviewPillars />
+        <ReviewBlueprint />
+        <ReviewUses />
         <ReviewSteps />
         <ReviewInclusions rate={rate} />
         <ReviewDoctor />

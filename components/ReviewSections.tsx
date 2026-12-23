@@ -2,38 +2,69 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * The GP health review, described once. The homepage and the partner pages share
- * these sections so they always say the same thing and differ only in price.
+ * The Personal Health Review, described once. The homepage, /discovery-call and the
+ * partner pages share these sections so they always say the same thing and differ
+ * only in price. Three questions, kept apart: what we assess, what you receive,
+ * what you can do with it.
  */
+export const REVIEW_NAME = "Personal Health Review";
+export const REVIEW_HEADLINE = "Understand your health. Know what to focus on. Have a plan.";
+export const REVIEW_INTRO =
+  "A 30-minute video consultation with a practising GP, looking at your current health, lifestyle, risk factors and priorities for healthy ageing. Within 24 hours you receive a written plan that is yours to use, whether or not you do anything further with us.";
+
 const pillars = [
-  { title: "Heart health", body: "Your family history, cholesterol results, smoking history and blood pressure readings if you have them, and what they suggest about your cardiovascular risk." },
-  { title: "Metabolic health", body: "Weight and waist changes, blood sugar history, diet and activity, and whether there are early signs worth checking." },
-  { title: "Energy and recovery", body: "Sleep, tiredness, stress and how well you recover, including sleep tracker data if you already collect it." },
-  { title: "Fitness and function", body: "Strength, stamina, balance and mobility, and what you want to keep doing in the years ahead" },
+  { title: "Metabolic health", items: ["Weight and waist measurements", "Blood sugar and diabetes risk factors", "Metabolic blood results you already have", "Nutrition and eating habits", "Energy and tiredness"] },
+  { title: "Cardiovascular health", items: ["Blood pressure history", "Cholesterol results you already have", "Family history and smoking", "Your heart and circulation risk factors", "QRISK3 score, where appropriate and if you have the readings it needs"] },
+  { title: "Fitness and strength", items: ["How active you are", "Stamina and cardiovascular fitness", "Muscle strength and day-to-day function", "Mobility concerns", "Data from your watch or tracker, if you use one"] },
+  { title: "Sleep and recovery", items: ["Sleep quality and duration", "Daytime energy", "Stress and recovery", "Risk factors for sleep disorders", "Emotional wellbeing"] },
+];
+
+const blueprint = [
+  { title: "Your health priorities", body: "Where you stand in each of the four areas, and which to work on first." },
+  { title: "Your risk summary", body: "The risk factors that apply to you, explained in plain English." },
+  { title: "Your recommendations", body: "Practical steps in order of importance, with the reason for each." },
+  { title: "Tests worth considering", body: "Which further tests may help and why, or a clear note that you do not need any." },
+  { title: "Your 90-day plan", body: "What to do in the first, second and third month." },
+  { title: "Your follow-up", body: "When to review your progress, and with whom." },
+];
+
+const sample = [
+  { area: "Metabolic health", status: "Needs attention" },
+  { area: "Cardiovascular health", status: "Look into further" },
+  { area: "Fitness and strength", status: "Maintain and improve" },
+  { area: "Sleep and recovery", status: "Needs attention" },
+];
+
+const uses = [
+  { time: "Days 1 to 30", title: "Set your priorities", body: "Start with the one or two changes that matter most, and arrange any checks you have agreed." },
+  { time: "Days 31 to 60", title: "Put the plan into practice", body: "Build the activity, food and sleep changes into your week, at a level that suits you." },
+  { time: "Days 61 to 90", title: "Review your progress", body: "Look at what has changed and decide what to keep, adjust or check again." },
 ];
 
 const steps = [
-  { time: "Before", title: "Your health history", body: "After booking, you complete our health history form, which takes about 10 minutes, and share any recent test results. The GP reads them before you meet." },
-  { time: "30 min", title: "Your video consultation", body: "You talk through your history, your lifestyle, the four areas above and anything that is on your mind. There is time for your questions." },
-  { time: "24 hours", title: "Your written recommendations", body: "You receive a personal summary: what was discussed, what matters most for you, practical steps to take and any follow-up that is clinically indicated." },
+  { time: "Before", title: "Your health questionnaire", body: "After booking, you complete our online form, which takes about 10 minutes, and share any recent test results. The GP reads them before you meet." },
+  { time: "30 min", title: "Your video consultation", body: "We start with your history and what matters to you, work through the four areas, then agree your priorities. There is time for your questions." },
+  { time: "24 hours", title: "Your Personal Health Blueprint", body: "The GP writes and approves your plan, and you receive it within 24 hours of the consultation." },
 ];
 
 const included = [
-  "30-minute video consultation with a GP",
-  "Review of your medical and lifestyle history",
-  "Discussion of your cardiovascular and metabolic risk",
-  "Review of your sleep, recovery, fitness and day-to-day function",
-  "Review of relevant results you already have",
-  "Personal written recommendations within 24 hours",
+  "Health questionnaire before your appointment",
+  "30-minute private video consultation with a GP",
+  "Review of all four areas of your health",
+  "Review of relevant blood results you already have",
+  "Your individual risk factors and health priorities",
+  "Your written Personal Health Blueprint",
+  "A 90-day action plan",
+  "Advice on further tests and follow-up, where appropriate",
 ];
 
 const notIncluded = [
   "New blood tests or other investigations",
   "A physical examination",
+  "Formal fitness testing, such as a VO2 max test",
   "Urgent or emergency care",
   "Ongoing care or repeat prescriptions, which stay with your usual GP",
 ];
-
 
 export type Faq = { q: string; a: string };
 
@@ -45,22 +76,98 @@ export const reviewFaqs = (travel: string): Faq[] => [
   { q: "What if I need to cancel?", a: "Bookings are handled by ThanksDoc and their terms apply. You can change your appointment with more than 48 hours' notice. With less than 48 hours' notice you are not entitled to a refund or exchange. If we have to cancel, you are refunded in full. Your statutory cancellation rights also apply and are set out in our terms of service." },
 ];
 
-/** `fitnessEnding` lets a sports club page finish the fitness line in its own words. */
-export function ReviewPillars({ fitnessEnding = "" }: { fitnessEnding?: string }) {
+export function ReviewPillars() {
   return (
     <section className="sec bg-wh">
       <div className="wrap" style={{ maxWidth: 980 }}>
         <div className="sh text-center">
-          <h2 className="sh-title">What we look at together</h2>
+          <h2 className="sh-title">What we assess</h2>
+          <p className="sh-body" style={{ fontSize: "1rem", maxWidth: 620 }}>Four areas of your health, reviewed together in one conversation.</p>
         </div>
         <div className="g2">
           {pillars.map((p) => (
             <div key={p.title} style={{ borderTop: "2px solid var(--go)", paddingTop: 18 }}>
               <h3 className="cg" style={{ fontSize: "1.4rem", fontWeight: 500, color: "var(--sl)", marginBottom: 8 }}>{p.title}</h3>
-              <p style={{ fontSize: ".92rem", color: "var(--sl2)", lineHeight: 1.85 }}>{p.title === "Fitness and function" ? `${p.body}${fitnessEnding}.` : p.body}</p>
+              <ul className="chk">{p.items.map((x) => <li key={x}>{x}</li>)}</ul>
             </div>
           ))}
         </div>
+        <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8, marginTop: 32 }}>
+          These are the areas we talk through. The review does not include new measurements or diagnostic tests, and we work from the information you have.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function ReviewBlueprint() {
+  return (
+    <section className="sec bg-iv2">
+      <div className="wrap" style={{ maxWidth: 1040 }}>
+        <div className="sh text-center">
+          <h2 className="sh-title">What you receive</h2>
+          <p className="sh-body" style={{ fontSize: "1rem", maxWidth: 640 }}>Your Personal Health Blueprint: a written report, prepared for you and approved by the GP you spoke to.</p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,380px),1fr))", gap: 48, alignItems: "start" }}>
+          <figure style={{ margin: 0 }}>
+            <div style={{ background: "var(--wh)", boxShadow: "0 18px 50px rgba(13,40,24,.14)", padding: "clamp(22px,4vw,36px)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 16, borderBottom: "2px solid var(--go)", paddingBottom: 14, marginBottom: 20 }}>
+                <span className="cg" style={{ fontSize: "1.05rem", fontWeight: 600, letterSpacing: ".08em", color: "var(--fo)" }}>VERIDIAN CLINIC</span>
+                <span style={{ fontSize: ".78rem", fontWeight: 600, color: "var(--sl2)" }}>Example</span>
+              </div>
+              <p className="cg" style={{ fontSize: "1.7rem", fontWeight: 500, color: "var(--sl)", lineHeight: 1.2, marginBottom: 18 }}>Your Personal Health Blueprint</p>
+              <p style={{ fontSize: ".86rem", fontWeight: 600, color: "var(--fo)", marginBottom: 6 }}>Your health priorities</p>
+              {sample.map((x) => (
+                <div key={x.area} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "2px 16px", padding: "9px 0", borderBottom: "1px solid rgba(0,0,0,.08)", fontSize: ".88rem" }}>
+                  <span style={{ color: "var(--sl)" }}>{x.area}</span>
+                  <span style={{ color: "var(--fo)", fontWeight: 600 }}>{x.status}</span>
+                </div>
+              ))}
+              <p style={{ fontSize: ".86rem", fontWeight: 600, color: "var(--fo)", margin: "20px 0 6px" }}>Your recommendations</p>
+              <ol style={{ paddingLeft: 18, fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
+                <li>Record your blood pressure at home for a week.</li>
+                <li>Ask for an up-to-date cholesterol test.</li>
+                <li>Add two short strength sessions a week.</li>
+              </ol>
+            </div>
+            <figcaption style={{ fontSize: ".82rem", color: "var(--sl2)", lineHeight: 1.7, marginTop: 14 }}>
+              Illustrative example, not a real patient. Your recommendations depend on your own health and the information available.
+            </figcaption>
+          </figure>
+          <dl style={{ margin: 0 }}>
+            {blueprint.map((x, i) => (
+              <div key={x.title} style={{ padding: i ? "16px 0" : "0 0 16px", borderBottom: i < blueprint.length - 1 ? "1px solid rgba(0,0,0,.1)" : "none" }}>
+                <dt className="cg" style={{ fontSize: "1.25rem", fontWeight: 500, color: "var(--sl)", marginBottom: 2 }}>{x.title}</dt>
+                <dd style={{ margin: 0, fontSize: ".92rem", color: "var(--sl2)", lineHeight: 1.75 }}>{x.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function ReviewUses() {
+  return (
+    <section className="sec bg-fo">
+      <div className="wrap" style={{ maxWidth: 1040 }}>
+        <div className="sh text-center">
+          <h2 className="sh-title" style={{ color: "var(--iv)" }}>What you can do with it</h2>
+          <p className="sh-body" style={{ fontSize: "1rem", maxWidth: 620, color: "rgba(246,241,232,.8)" }}>Your Blueprint turns the conversation into a plan for the next three months.</p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,260px),1fr))", gap: 32 }}>
+          {uses.map((u) => (
+            <div key={u.time} style={{ borderTop: "2px solid var(--go)", paddingTop: 18 }}>
+              <p style={{ fontSize: ".86rem", fontWeight: 600, color: "var(--go2)", marginBottom: 6 }}>{u.time}</p>
+              <h3 className="cg" style={{ fontSize: "1.4rem", fontWeight: 500, color: "var(--iv)", marginBottom: 8 }}>{u.title}</h3>
+              <p style={{ fontSize: ".92rem", color: "rgba(246,241,232,.8)", lineHeight: 1.8 }}>{u.body}</p>
+            </div>
+          ))}
+        </div>
+        <p style={{ fontSize: ".95rem", color: "rgba(246,241,232,.85)", lineHeight: 1.85, maxWidth: 720, margin: "36px auto 0", textAlign: "center" }}>
+          The report is yours. You can share it with your NHS GP, use it to decide which tests are worth having and where, or simply follow the plan yourself.
+        </p>
       </div>
     </section>
   );
@@ -106,6 +213,9 @@ export function ReviewInclusions({ rate }: { rate: string }) {
             </ul>
           </div>
         </div>
+        <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.8, marginTop: 28, textAlign: "center" }}>
+          One payment. No subscription, and no obligation to buy anything else.
+        </p>
       </div>
     </section>
   );
@@ -121,7 +231,7 @@ export function ReviewDoctor() {
             <h2 className="cg" style={{ fontSize: "1.9rem", fontWeight: 500, color: "var(--sl)", marginBottom: 6 }}>Dr Tosin Taiwo</h2>
             <p style={{ fontSize: ".86rem", fontWeight: 600, color: "var(--fo)", marginBottom: 14 }}>MBBS MRCGP MRCS. GP and founder, Veridian Clinic</p>
             <p style={{ fontSize: ".94rem", color: "var(--sl2)", lineHeight: 1.9 }}>
-              A UK-qualified GP with a special interest in preventive medicine, metabolic health and longevity. Your review is with a GP throughout, and your written recommendations come from the GP you spoke to.
+              A UK-qualified GP with a special interest in preventive medicine, metabolic health and longevity. Your review is with a GP throughout, and your Blueprint is approved by the GP you spoke to.
             </p>
           </div>
         </div>

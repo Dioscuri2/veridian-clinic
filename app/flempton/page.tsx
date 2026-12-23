@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import Footer from "@/components/Footer";
-import { ReviewDoctor, ReviewInclusions, ReviewPillars, ReviewQuestions, ReviewSteps, SafetyNotice, reviewFaqs } from "@/components/ReviewSections";
+import { REVIEW_HEADLINE, REVIEW_INTRO, REVIEW_NAME, ReviewBlueprint, ReviewDoctor, ReviewInclusions, ReviewPillars, ReviewQuestions, ReviewSteps, ReviewUses, SafetyNotice, reviewFaqs } from "@/components/ReviewSections";
 import { FONTS, CSS } from "@/components/globalStyles";
 import { PartnerBookButton, PartnerView } from "@/components/PartnerTracking";
 import { formatPrice, getPanel } from "@/data/panels";
@@ -64,13 +64,13 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
           <div className="wrap" style={{ maxWidth: 980 }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,400px),1fr))", gap: 48, alignItems: "start" }}>
               <div>
-                <p className="lbl">Longevity and Metabolic Health Review</p>
+                <p className="lbl">{REVIEW_NAME}</p>
                 <div className="rule" />
                 <h1 className="cg" style={{ fontSize: "clamp(2.2rem,5vw,3.4rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.15, marginBottom: 18 }}>
-                  Thirty minutes with a GP to plan for your long-term health.
+                  {REVIEW_HEADLINE}
                 </h1>
                 <p style={{ fontSize: "1rem", color: "var(--sl2)", lineHeight: 1.9, marginBottom: 18 }}>
-                  A personal review by video, covering your heart, metabolism, energy and fitness. You finish with written recommendations that are yours to use, whether or not you do anything further with us.
+                  {REVIEW_INTRO}
                 </p>
                 <p style={{ fontSize: ".9rem", color: "var(--sl2)", lineHeight: 1.85 }}>
                   With Dr Tosin Taiwo, a practising UK GP. Services run through ThanksDoc&apos;s CQC-registered framework.
@@ -81,7 +81,7 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
                 <p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Member rate</p>
                 <p className="cg" style={{ fontSize: "3rem", fontWeight: 500, color: "var(--go)", lineHeight: 1 }}>{rate}</p>
                 <p style={{ fontSize: ".9rem", color: "rgba(246,241,232,.8)", lineHeight: 1.8, margin: "12px 0 20px" }}>
-                  For {partner.clubName} members. Our standard price is {publicPrice}. One payment, with nothing further to buy.
+                  For {partner.clubName} members. Our standard price is {publicPrice}. Includes your written Personal Health Blueprint.
                 </p>
                 <PartnerBookButton partner={partner.slug} medium={medium} href={bookHref} full />
                 <p style={{ fontSize: ".82rem", color: "rgba(246,241,232,.8)", lineHeight: 1.7, marginTop: 16 }}>
@@ -92,7 +92,9 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
           </div>
         </section>
 
-        <ReviewPillars fitnessEnding=", on and off the course" />
+        <ReviewPillars />
+        <ReviewBlueprint />
+        <ReviewUses />
         <ReviewSteps />
         <ReviewInclusions rate={rate} />
         <ReviewDoctor />
