@@ -63,7 +63,7 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
     { q: "How do I get the member rate?", a: `Book from this page and you pay ${rate}. There is no code to enter. The rate is for members of ${partner.clubName}, and our standard price is ${publicPrice}.` },
     { q: "Is this the same as a GP appointment?", a: "No. It is a planned review of your longer-term health, not an appointment for a new or urgent problem. It complements, rather than replaces, your NHS or regular GP care, and any changes to your established treatment stay with your GP and specialists. We are happy to share a summary with them if you wish." },
     { q: "Will I be asked to buy tests?", a: "You may not need any. If a test could change what you do next, the GP will explain why, what it costs and what else you could do, including asking your NHS GP or doing nothing for now. Veridian sells blood tests, so we want you to know that and to feel free to say no or go elsewhere." },
-    { q: "If I choose a blood test, how is it done?", a: "Our comprehensive panels need a sample from a vein, taken by a trained professional at a Randox clinic. They cannot be done with a finger-prick kit at home. There is no Randox clinic in Suffolk at the moment, so you would need to travel. The test and the clinic's blood draw fee are both separate from this consultation, and you would see the full cost before deciding." },
+    { q: "If I choose a blood test, how is it done?", a: `Our comprehensive panels need a sample from a vein, taken by a trained professional at a Randox clinic. They cannot be done with a finger-prick kit at home. There is no Randox clinic in Suffolk at the moment, so you would need to travel. The test and the clinic's blood draw fee are both separate from this consultation, and you would see the full cost before deciding. If you book a Metabolic Baseline or Longevity Panel within 30 days of your review, the ${rate} you paid comes off its price. The blood draw fee is not reduced.` },
     { q: "What if I need to cancel?", a: "Bookings are handled by ThanksDoc and their terms apply. You can change your appointment with more than 48 hours' notice. With less than 48 hours' notice you are not entitled to a refund or exchange. If we have to cancel, you are refunded in full. Your statutory cancellation rights also apply and are set out in our terms of service." },
     { q: "Will the club see anything about my health?", a: "No. The club is not told who books, and nothing you tell us is shared with it." },
   ];
@@ -113,7 +113,7 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
                 <p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Member rate</p>
                 <p className="cg" style={{ fontSize: "3rem", fontWeight: 500, color: "var(--go)", lineHeight: 1 }}>{rate}</p>
                 <p style={{ fontSize: ".9rem", color: "rgba(246,241,232,.8)", lineHeight: 1.8, margin: "12px 0 20px" }}>
-                  For {partner.clubName} members. Our standard price is {publicPrice}. One payment, with nothing further to buy.
+                  For {partner.clubName} members. Our standard price is {publicPrice}. One payment, no obligation to continue. Your {rate} comes off a Baseline or Longevity package booked within 30 days.
                 </p>
                 <PartnerBookButton partner={partner.slug} medium={medium} href={bookHref} full />
                 <p style={{ fontSize: ".82rem", color: "rgba(246,241,232,.8)", lineHeight: 1.7, marginTop: 16 }}>
