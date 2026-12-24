@@ -933,6 +933,7 @@ export default function AdminDashboardClient({
         <button style={tabStyle(activeTab === "overview")} onClick={() => setActiveTab("overview")}>Overview</button>
           <button style={tabStyle(activeTab === "intake")} onClick={() => setActiveTab("intake")}>Intake</button>
           <a href="/admin/intakes" style={{ ...tabStyle(false), textDecoration: "none" }}>Patient intakes</a>
+          <a href="/admin/blueprint" style={{ ...tabStyle(false), textDecoration: "none" }}>Health Blueprint</a>
           <a href="/admin/leads" style={{ ...tabStyle(false), textDecoration: "none" }}>Leads</a>
           <a href="/admin/partners" style={{ ...tabStyle(false), textDecoration: "none" }}>Partners</a>
         <button style={tabStyle(activeTab === "whatsapp")} onClick={() => setActiveTab("whatsapp")}>📱 WhatsApp</button>

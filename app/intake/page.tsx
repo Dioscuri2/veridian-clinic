@@ -1,9 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FONTS, CSS } from "@/components/globalStyles";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import TurnstileWidget from "@/components/TurnstileWidget";
+import IntakePillars, { darkField } from "@/components/IntakePillars";
+import ResultsUpload from "@/components/ResultsUpload";
+import { BOOKED_FOR, INTAKE_PILLARS, REVIEW_BOOKING, type ReviewAnswers } from "@/lib/intakeQuestions";
 import Link from "next/link";
 
 const steps = [
@@ -14,8 +17,8 @@ const steps = [
   },
   {
     n: "2",
-    title: "Upload recent NHS blood results (if available)",
-    desc: "If you have had blood tests in the last 12 months, please upload them or note the results in the form. You can download your NHS results via the NHS App, GP Patient Access, or Patients Know Best.",
+    title: "Add recent results (if you have them)",
+    desc: "If you have had blood tests in the last 12 months, attach them in the form as a PDF or photo, or type in the results you know. You can download your NHS results via the NHS App, GP Patient Access, or Patients Know Best.",
   },
   {
     n: "3",
@@ -32,6 +35,7 @@ const steps = [
 const dataPoints = [
   "Sent over an encrypted connection and handled under UK GDPR",
   "Saved, encrypted, to a private clinic record that only Dr Taiwo, your treating clinician, can open",
+  "Results files you attach are encrypted in the same way before they are stored",
   "Never sold, and never used for marketing",
   "Our email provider (Brevo, EU) holds your email address for appointment messages. It carries your answers to Dr Taiwo only if the clinic record is unavailable",
   "You can ask us to delete it at any time at support@veridianclinic.com",
@@ -52,13 +56,12 @@ const fieldStyle: React.CSSProperties = {
 };
 
 const labelStyle: React.CSSProperties = {
-  fontSize: ".72rem",
-  fontWeight: 700,
-  letterSpacing: ".12em",
-  textTransform: "uppercase",
-  color: "var(--sl3)",
   display: "block",
-  marginBottom: 6,
+  fontSize: ".9rem",
+  fontWeight: 600,
+  color: "rgba(246,241,232,.9)",
+  lineHeight: 1.5,
+  marginBottom: 7,
 };
 
 // The same questions as the form, sent as a WhatsApp message the patient
@@ -78,6 +81,9 @@ const WHATSAPP_INTAKE_TEXT = [
   "10. My NHS GP practice, and whether you may send them a summary (yes or no):",
   "11. Email address, home address and postcode:",
   "12. Anything else:",
+  "",
+  "If you booked a Personal Health Review, please also tell us:",
+  ...INTAKE_PILLARS.map((p, i) => `${13 + i}. ${p.title}. ${p.whatsapp}`),
   "",
   "By sending this I confirm I am 18 or over, my answers are accurate, and I agree to Dr Taiwo holding them to provide my care.",
 ].join("\n");
@@ -108,10 +114,20 @@ export default function IntakePage() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [record, setRecord] = useState("");
+  const [bookedFor, setBookedFor] = useState("");
+  const [review, setReview] = useState<ReviewAnswers>({});
+  const [files, setFiles] = useState<File[]>([]);
+  const [resultsTyped, setResultsTyped] = useState("");
+  const [filesNotSaved, setFilesNotSaved] = useState(0);
+
+  // The review pages link here with ?for=review so the right questions are open.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("for") === "review") setBookedFor(REVIEW_BOOKING);
+  }, []);
 
   const siteKeySet = !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const canSubmit =
-    name.trim() && email.trim() && symptoms.trim() &&
+    bookedFor && name.trim() && email.trim() && symptoms.trim() &&
     phone.trim() && allergies.trim() &&
     isAdult && consent &&
     status !== "submitting" &&
@@ -123,10 +139,11 @@ export default function IntakePage() {
     setStatus("submitting");
     setErrorMsg("");
     try {
-      const res = await fetch("/api/intake", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const form = new FormData();
+      form.append("answers", JSON.stringify({
+          bookedFor,
+          review: bookedFor === REVIEW_BOOKING ? review : {},
+          results: resultsTyped,
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
@@ -146,8 +163,9 @@ export default function IntakePage() {
           notes,
           recordingUrl: recordingUrl.trim(),
           turnstileToken,
-        }),
-      });
+      }));
+      files.forEach((f) => form.append("files", f));
+      const res = await fetch("/api/intake", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok) {
         setErrorMsg(data?.error || "Something went wrong. Please try again.");
@@ -155,6 +173,7 @@ export default function IntakePage() {
         return;
       }
       setRecord(typeof data?.record === "string" ? data.record : "");
+      setFilesNotSaved(Number(data?.filesNotSaved) || 0);
       setStatus("done");
     } catch {
       setErrorMsg("Something went wrong. Please try again.");
@@ -231,6 +250,11 @@ export default function IntakePage() {
                   <p style={{ fontSize: ".74rem", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--go2)", marginBottom: 12 }}>Intake Received</p>
                   <h2 className="cg" style={{ fontSize: "clamp(1.6rem,3.5vw,2.2rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.2, marginBottom: 16 }}>Thank you. Dr Taiwo will be in touch.</h2>
                   <p style={{ fontSize: ".88rem", color: "rgba(246,241,232,.65)", lineHeight: 1.85, maxWidth: 480, margin: "0 auto 24px" }}>Your intake has been received. You will receive a confirmation email within 24 hours once Dr Taiwo has reviewed your details.</p>
+                  {filesNotSaved > 0 && (
+                    <p role="alert" style={{ maxWidth: 560, margin: "0 auto 24px", padding: "14px 16px", background: "rgba(122,22,22,.35)", border: "1px solid #ff9b9b", fontSize: ".92rem", color: "var(--iv)", lineHeight: 1.7 }}>
+                      Your answers are saved, but {filesNotSaved === 1 ? "one results file was" : `${filesNotSaved} results files were`} not. Please email {filesNotSaved === 1 ? "it" : "them"} to support@veridianclinic.com, or have {filesNotSaved === 1 ? "it" : "them"} ready for your appointment.
+                    </p>
+                  )}
                   {record && (
                     <div style={{ textAlign: "left", maxWidth: 560, margin: "0 auto 28px" }}>
                       <p style={{ fontSize: ".74rem", fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: "var(--go2)", marginBottom: 8 }}>Your copy</p>
@@ -270,46 +294,54 @@ export default function IntakePage() {
                         You can answer by WhatsApp message or voice note and skip this form. The button opens a chat with the clinic on 020 3633 9518 with the questions already written out. Type your answers under each one, or hold the microphone and talk through them.
                       </p>
                       <a href={WHATSAPP_INTAKE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-go" style={{ fontSize: ".85rem" }}>Answer on WhatsApp</a>
-                      <p style={{ fontSize: ".76rem", color: "rgba(246,241,232,.45)", lineHeight: 1.7, margin: "12px 0 0" }}>
+                      <p style={{ fontSize: ".76rem", color: "rgba(246,241,232,.7)", lineHeight: 1.7, margin: "12px 0 0" }}>
                         Answers sent this way pass through WhatsApp before they reach the clinic. Dr Taiwo will check your medicines and allergies with you at the start of your appointment.
                       </p>
                     </div>
 
+                    <div>
+                      <label htmlFor="booked-for" style={{ display: "block", fontSize: ".95rem", fontWeight: 600, color: "var(--iv)", marginBottom: 7 }}>What have you booked? *</label>
+                      <select id="booked-for" required value={bookedFor} onChange={e => setBookedFor(e.target.value)} style={darkField}>
+                        <option value="" style={{ color: "#131f2e" }}>Select...</option>
+                        {BOOKED_FOR.map(b => <option key={b} value={b} style={{ color: "#131f2e" }}>{b === REVIEW_BOOKING ? `${b} (also called Discovery Core)` : b}</option>)}
+                      </select>
+                    </div>
+
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Full name *</label>
+                        <label style={labelStyle}>Full name *</label>
                         <input type="text" required value={name} onChange={e => setName(e.target.value)}
                           placeholder="Your full name"
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)" }}
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)" }}
                         />
                       </div>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Email address *</label>
+                        <label style={labelStyle}>Email address *</label>
                         <input type="email" required value={email} onChange={e => setEmail(e.target.value)}
                           placeholder="your@email.com"
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)" }}
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)" }}
                         />
                       </div>
                     </div>
 
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Mobile number *</label>
+                        <label style={labelStyle}>Mobile number *</label>
                         <input type="tel" required value={phone} onChange={e => setPhone(e.target.value)}
                           placeholder="So Dr Taiwo can reach you"
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)" }}
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)" }}
                         />
                       </div>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Date of birth</label>
+                        <label style={labelStyle}>Date of birth</label>
                         <input type="date" value={dob} onChange={e => setDob(e.target.value)}
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: dob ? "var(--iv)" : "rgba(246,241,232,.35)" }}
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: dob ? "var(--iv)" : "rgba(246,241,232,.7)" }}
                         />
                       </div>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Sex registered at birth</label>
+                        <label style={labelStyle}>Sex registered at birth</label>
                         <select value={sexAtBirth} onChange={e => setSexAtBirth(e.target.value)}
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: sexAtBirth ? "var(--iv)" : "rgba(246,241,232,.35)" }}>
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: sexAtBirth ? "var(--iv)" : "rgba(246,241,232,.7)" }}>
                           <option value="">Select...</option>
                           <option value="Female">Female</option>
                           <option value="Male">Male</option>
@@ -319,38 +351,38 @@ export default function IntakePage() {
                     </div>
 
                     <div>
-                      <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Home address and postcode</label>
+                      <label style={labelStyle}>Home address and postcode</label>
                       <textarea value={address} onChange={e => setAddress(e.target.value)} rows={2}
                         placeholder="Needed for any private prescription or referral letter, and for your invoice."
-                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
+                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
                       />
                     </div>
 
                     <div>
-                      <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Current medications</label>
+                      <label style={labelStyle}>Current medications</label>
                       <textarea value={medications} onChange={e => setMedications(e.target.value)} rows={3}
                         placeholder="List any medications you currently take, including dose if known. Write 'None' if not applicable."
-                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
+                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
                       />
                     </div>
 
                     {/* Required. An unanswered allergy box is not the same as "no
                         allergies", and this form feeds a consultation that may prescribe. */}
                     <div>
-                      <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Allergies *</label>
+                      <label style={labelStyle}>Allergies *</label>
                       <textarea required value={allergies} onChange={e => setAllergies(e.target.value)} rows={2}
                         placeholder="Any medicine, food or other allergy, and what reaction it caused. Write 'None known' if you have none."
-                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
+                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
                       />
-                      <p style={{ fontSize: ".76rem", color: "rgba(246,241,232,.45)", lineHeight: 1.7, marginTop: 8 }}>
+                      <p style={{ fontSize: ".76rem", color: "rgba(246,241,232,.7)", lineHeight: 1.7, marginTop: 8 }}>
                         Please answer this one even if the answer is none. It cannot be left blank.
                       </p>
                     </div>
 
                     <div>
-                      <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Pregnancy and breastfeeding</label>
+                      <label style={labelStyle}>Pregnancy and breastfeeding</label>
                       <select value={pregnancy} onChange={e => setPregnancy(e.target.value)}
-                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: pregnancy ? "var(--iv)" : "rgba(246,241,232,.35)" }}>
+                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: pregnancy ? "var(--iv)" : "rgba(246,241,232,.7)" }}>
                         <option value="">Select...</option>
                         <option value="Not applicable">Not applicable</option>
                         <option value="Not pregnant or breastfeeding">Not pregnant or breastfeeding</option>
@@ -362,26 +394,26 @@ export default function IntakePage() {
                     </div>
 
                     <div>
-                      <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Medical conditions / diagnoses</label>
+                      <label style={labelStyle}>Medical conditions / diagnoses</label>
                       <textarea value={conditions} onChange={e => setConditions(e.target.value)} rows={3}
                         placeholder="List any diagnosed conditions (e.g. Type 2 diabetes, hypothyroidism, PCOS). Write 'None' if not applicable."
-                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
+                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
                       />
                     </div>
 
                     <div>
-                      <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Main symptoms / reason for booking *</label>
+                      <label style={labelStyle}>Main symptoms / reason for booking *</label>
                       <textarea required value={symptoms} onChange={e => setSymptoms(e.target.value)} rows={4}
                         placeholder="Describe your main concerns and what you are hoping to understand or achieve from this consultation."
-                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
+                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
                       />
                     </div>
 
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Recent NHS blood tests (last 12 months)?</label>
+                        <label style={labelStyle}>Recent NHS blood tests (last 12 months)?</label>
                         <select value={recentTests} onChange={e => setRecentTests(e.target.value)}
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: recentTests ? "var(--iv)" : "rgba(246,241,232,.35)" }}>
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: recentTests ? "var(--iv)" : "rgba(246,241,232,.7)" }}>
                           <option value="">Select...</option>
                           <option value="Yes - I will share the results">Yes - I will share the results</option>
                           <option value="Yes - I do not have them to hand">Yes - I do not have them to hand</option>
@@ -390,9 +422,9 @@ export default function IntakePage() {
                         </select>
                       </div>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Smoking status</label>
+                        <label style={labelStyle}>Smoking status</label>
                         <select value={smoking} onChange={e => setSmoking(e.target.value)}
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: smoking ? "var(--iv)" : "rgba(246,241,232,.35)" }}>
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: smoking ? "var(--iv)" : "rgba(246,241,232,.7)" }}>
                           <option value="">Select...</option>
                           <option value="Never smoked">Never smoked</option>
                           <option value="Ex-smoker">Ex-smoker</option>
@@ -401,26 +433,32 @@ export default function IntakePage() {
                         </select>
                       </div>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Alcohol, units per week</label>
+                        <label style={labelStyle}>Alcohol, units per week</label>
                         <input type="text" value={alcohol} onChange={e => setAlcohol(e.target.value)}
                           placeholder="Roughly. A pint or a medium glass of wine is about 2 units."
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)" }}
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)" }}
                         />
                       </div>
                     </div>
 
+                    {bookedFor === REVIEW_BOOKING && (
+                      <IntakePillars answers={review} onChange={(id, value) => setReview(a => ({ ...a, [id]: value }))} />
+                    )}
+
+                    <ResultsUpload files={files} onFiles={setFiles} typed={resultsTyped} onTyped={setResultsTyped} />
+
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 16 }}>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Your NHS GP practice</label>
+                        <label style={labelStyle}>Your NHS GP practice</label>
                         <input type="text" value={gpPractice} onChange={e => setGpPractice(e.target.value)}
                           placeholder="Practice name and town"
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)" }}
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)" }}
                         />
                       </div>
                       <div>
-                        <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>May we send a summary to your NHS GP?</label>
+                        <label style={labelStyle}>May we send a summary to your NHS GP?</label>
                         <select value={gpConsent} onChange={e => setGpConsent(e.target.value)}
-                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: gpConsent ? "var(--iv)" : "rgba(246,241,232,.35)" }}>
+                          style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: gpConsent ? "var(--iv)" : "rgba(246,241,232,.7)" }}>
                           <option value="">Select...</option>
                           <option value="Yes">Yes</option>
                           <option value="No">No</option>
@@ -428,15 +466,15 @@ export default function IntakePage() {
                         </select>
                       </div>
                     </div>
-                    <p style={{ fontSize: ".78rem", color: "rgba(246,241,232,.45)", lineHeight: 1.75, marginTop: -6 }}>
+                    <p style={{ fontSize: ".78rem", color: "rgba(246,241,232,.7)", lineHeight: 1.75, marginTop: -6 }}>
                       Sharing a summary is good practice and keeps your NHS record complete, but it is your choice and saying no will not affect your care here. This service does not replace your NHS GP, so please stay registered with them.
                     </p>
 
                     <div>
-                      <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Anything else Dr Tosin should know?</label>
+                      <label style={labelStyle}>Anything else Dr Tosin should know?</label>
                       <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={3}
                         placeholder="Any additional context, concerns, or questions you would like Dr Taiwo to be aware of before your appointment."
-                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
+                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)", resize: "vertical", lineHeight: 1.7 }}
                       />
                     </div>
 
@@ -454,15 +492,15 @@ export default function IntakePage() {
                         <a href="https://www.loom.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--go)", textDecoration: "underline" }}>Loom</a>{" "}
                         and paste the share link below instead. Either way, cover the same ground as the questions above: what brought you here, how long it has been going on, what you have already tried, and what you are hoping for.
                       </p>
-                      <label style={{ ...labelStyle, color: "rgba(246,241,232,.55)" }}>Link to your recording</label>
+                      <label style={labelStyle}>Link to your recording</label>
                       <input
                         type="url"
                         value={recordingUrl}
                         onChange={e => setRecordingUrl(e.target.value)}
                         placeholder="https://www.loom.com/share/..."
-                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.14)", color: "var(--iv)" }}
+                        style={{ ...fieldStyle, background: "rgba(246,241,232,.06)", border: "1px solid rgba(246,241,232,.3)", color: "var(--iv)" }}
                       />
-                      <p style={{ fontSize: ".76rem", color: "rgba(246,241,232,.45)", lineHeight: 1.7, marginTop: 10 }}>
+                      <p style={{ fontSize: ".76rem", color: "rgba(246,241,232,.7)", lineHeight: 1.7, marginTop: 10 }}>
                         Please still complete the medication and medical condition fields above, as these need to be accurate in writing for your clinical record. Set your recording so that only people with the link can view it, and do not include payment details or passwords.
                       </p>
                     </div>
@@ -470,7 +508,7 @@ export default function IntakePage() {
                     {/* Both required. Note the wording: the patient confirms their
                         own age and accuracy. Nothing here tells them they qualify
                         for anything, which is decided in consultation. */}
-                    <div style={{ padding: "18px 20px", background: "rgba(246,241,232,.04)", border: "1px solid rgba(246,241,232,.14)", display: "grid", gap: 14 }}>
+                    <div style={{ padding: "18px 20px", background: "rgba(246,241,232,.04)", border: "1px solid rgba(246,241,232,.3)", display: "grid", gap: 14 }}>
                       <label style={{ display: "flex", gap: 12, alignItems: "flex-start", cursor: "pointer" }}>
                         <input type="checkbox" required checked={isAdult} onChange={e => setIsAdult(e.target.checked)}
                           style={{ marginTop: 4, width: 16, height: 16, flexShrink: 0, accentColor: "#c8a84b" }}
@@ -511,7 +549,7 @@ export default function IntakePage() {
                       {status === "submitting" ? "Submitting..." : "Submit Intake Form →"}
                     </button>
 
-                    <p style={{ fontSize: ".74rem", color: "rgba(246,241,232,.36)", lineHeight: 1.7 }}>
+                    <p style={{ fontSize: ".74rem", color: "rgba(246,241,232,.7)", lineHeight: 1.7 }}>
                       Your intake is sent securely to Dr Taiwo only. GDPR compliant. You will receive a confirmation email within 24 hours.
                     </p>
                   </form>

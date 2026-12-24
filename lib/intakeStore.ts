@@ -5,7 +5,15 @@ import { Redis } from "@upstash/redis";
 // the system of record: /api/intake saves here BEFORE it notifies anyone, so a
 // mail provider outage can no longer lose a patient's history (that is what
 // happened in Nov 2026, when Brevo's IP allow-list rejected Railway).
-const INTAKES_KEY = "veridian:intakes";
+export const INTAKES_KEY = "veridian:intakes";
+
+/** A results file the patient attached. The contents live in lib/intakeFiles.ts. */
+export interface IntakeFile {
+  id: string;
+  name: string;
+  type: string;
+  bytes: number;
+}
 
 export interface IntakeRecord {
   id: string;
@@ -14,6 +22,7 @@ export interface IntakeRecord {
   email: string;
   text: string; // the plain-text block exactly as built at submission
   source?: string; // set only when the clinic added it by hand, e.g. from WhatsApp
+  files?: IntakeFile[];
 }
 
 export function r(): Redis {
@@ -28,7 +37,7 @@ export function r(): Redis {
 // that is the one secret the reader (the admin) already has.
 // TRAP: changing ADMIN_PASSWORD makes earlier records unreadable. Download or
 // sync them first. Unreadable records are reported, never silently dropped.
-function key(): Buffer {
+export function intakeKey(): Buffer {
   const secret = process.env.ADMIN_PASSWORD || "";
   if (!secret) throw new Error("ADMIN_PASSWORD not set, cannot encrypt intake records");
   return createHmac("sha256", secret).update("veridian-intake-store-v1").digest();
@@ -36,7 +45,7 @@ function key(): Buffer {
 
 export function encryptRecord<T = IntakeRecord>(record: T): string {
   const iv = randomBytes(12);
-  const cipher = createCipheriv("aes-256-gcm", key(), iv);
+  const cipher = createCipheriv("aes-256-gcm", intakeKey(), iv);
   const body = Buffer.concat([cipher.update(JSON.stringify(record), "utf8"), cipher.final()]);
   return ["v1", iv.toString("base64"), cipher.getAuthTag().toString("base64"), body.toString("base64")].join(".");
 }
@@ -44,13 +53,13 @@ export function encryptRecord<T = IntakeRecord>(record: T): string {
 export function decryptRecord<T = IntakeRecord>(value: string): T {
   const [version, iv, tag, body] = String(value).split(".");
   if (version !== "v1" || !iv || !tag || !body) throw new Error("Unrecognised intake record format");
-  const decipher = createDecipheriv("aes-256-gcm", key(), Buffer.from(iv, "base64"));
+  const decipher = createDecipheriv("aes-256-gcm", intakeKey(), Buffer.from(iv, "base64"));
   decipher.setAuthTag(Buffer.from(tag, "base64"));
   const plain = Buffer.concat([decipher.update(Buffer.from(body, "base64")), decipher.final()]);
   return JSON.parse(plain.toString("utf8")) as T;
 }
 
-export async function saveIntake(data: Pick<IntakeRecord, "name" | "email" | "text" | "source">): Promise<IntakeRecord> {
+export async function saveIntake(data: Pick<IntakeRecord, "name" | "email" | "text" | "source" | "files">): Promise<IntakeRecord> {
   const record: IntakeRecord = { ...data, id: randomUUID(), receivedAt: new Date().toISOString() };
   const redis = r();
   await redis.hset(INTAKES_KEY, { [record.id]: encryptRecord(record) });

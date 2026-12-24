@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { noteTemplate, prefillFromIntake } from "@/lib/blueprintNote";
 
 interface Intake {
   id: string;
@@ -10,6 +11,7 @@ interface Intake {
   text: string;
   filename: string;
   markdown: string;
+  files?: { id: string; name: string; type: string; bytes: number }[];
 }
 
 type State = "loading" | "ready" | "error";
@@ -41,6 +43,8 @@ export default function IntakesClient() {
   const [unreadable, setUnreadable] = useState(0);
   const [openId, setOpenId] = useState("");
   const [copiedId, setCopiedId] = useState("");
+  const [confirmFile, setConfirmFile] = useState("");
+  const [fileErr, setFileErr] = useState("");
   const [addName, setAddName] = useState("");
   const [addText, setAddText] = useState("");
   const [addState, setAddState] = useState<"idle" | "saving" | "error">("idle");
@@ -99,6 +103,35 @@ export default function IntakesClient() {
     }
     setCopiedId(intake.id);
     setTimeout(() => setCopiedId(""), 2000);
+  }
+
+  async function copyNote(intake: Intake) {
+    const today = new Date().toLocaleDateString("en-GB", { timeZone: "Europe/London" });
+    try {
+      await navigator.clipboard.writeText(noteTemplate({ ...prefillFromIntake(intake.text), reviewDate: today, clinician: "Dr Tosin Taiwo" }));
+    } catch {
+      return;
+    }
+    setCopiedId(`note-${intake.id}`);
+    setTimeout(() => setCopiedId(""), 2000);
+  }
+
+  const fileUrl = (intakeId: string, fileId: string) => `/api/admin/intake-files?intake=${intakeId}&file=${fileId}`;
+
+  // Two clicks: the first asks, the second deletes. There is no undo.
+  async function removeFile(intakeId: string, fileId: string) {
+    if (confirmFile !== fileId) {
+      setConfirmFile(fileId);
+      return;
+    }
+    setConfirmFile("");
+    setFileErr("");
+    const res = await fetch(fileUrl(intakeId, fileId), { method: "DELETE" }).catch(() => null);
+    if (!res?.ok) {
+      setFileErr("The file could not be deleted. Please try again.");
+      return;
+    }
+    setIntakes((list) => list.map((i) => (i.id === intakeId ? { ...i, files: i.files?.filter((f) => f.id !== fileId) } : i)));
   }
 
   return (
@@ -169,9 +202,24 @@ export default function IntakesClient() {
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                     <button style={btn} onClick={() => setOpenId(open ? "" : intake.id)}>{open ? "Close" : "View"}</button>
                     <button style={btn} onClick={() => copy(intake)}>{copiedId === intake.id ? "Copied" : "Copy"}</button>
+                    <button style={btn} onClick={() => copyNote(intake)}>{copiedId === `note-${intake.id}` ? "Copied" : "Copy review note"}</button>
                     <button style={{ ...btn, background: gold, color: "#2c2a26", fontWeight: 600 }} onClick={() => download(intake)}>Download .md</button>
                   </div>
                 </div>
+                {(intake.files?.length ?? 0) > 0 && (
+                  <div style={{ padding: "0 18px 14px" }}>
+                    <p style={{ margin: "0 0 4px", color: "#f6f1e8", fontSize: ".84rem" }}>Results files. Save them to the patient&apos;s clinical record, then delete them here.</p>
+                    {intake.files!.map((f) => (
+                      <div key={f.id} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14, padding: "6px 0", fontSize: ".84rem" }}>
+                        <a href={fileUrl(intake.id, f.id)} style={{ color: gold }}>{f.name} ({Math.max(1, Math.round(f.bytes / 1024))} KB)</a>
+                        <button style={{ ...btn, color: "#ffb3b3", borderColor: "rgba(255,179,179,.5)" }} onClick={() => removeFile(intake.id, f.id)}>
+                          {confirmFile === f.id ? "Delete for good?" : "Delete"}
+                        </button>
+                      </div>
+                    ))}
+                    {fileErr && <p style={{ margin: 0, color: "#ff9b9b", fontSize: ".82rem" }}>{fileErr}</p>}
+                  </div>
+                )}
                 {open && (
                   <pre style={{ margin: 0, padding: 18, background: "#f6f1e8", fontFamily: "ui-monospace, Menlo, Consolas, monospace", fontSize: ".78rem", lineHeight: 1.7, color: "#2c2a26", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
                     {intake.text}
