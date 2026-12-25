@@ -69,6 +69,38 @@ const GBP = (pounds: number) => Math.round(pounds * 100);
 export const PANELS: Panel[] = [
   // ── Tier 1 panels ────────────────────────────────────────────────
   {
+    // Added 2026-12-25 on Dr Tosin's approval of the phase two ladder. The GP2 panel on
+    // its own: no homocysteine, no glucose monitor, one 15 minute results consultation.
+    // ThanksDoc service "Veridian Essential" (pay now, no appointment), created 2026-12-25.
+    slug: "veridian-essential",
+    productName: "Veridian Essential",
+    positioningLine: "The core metabolic and heart panel",
+    pricePence: GBP(295),
+    landingPage: "/assessments",
+    checkoutTier: null,
+    thanksDocServiceId: null,
+    targetKeyword: "metabolic blood test uk",
+    adGroup: "Metabolic Blood Test",
+    status: "live",
+    kind: "panel",
+    supplier: {
+      male: {
+        verified: true,
+        verifiedOn: "2026-09-21",
+        lines: [{ code: "HSC8M", name: "Advanced GP2 Male", tradePence: GBP(106.3) }],
+        notes:
+          "Order HSC8M ONLY. Do NOT add HOMO: homocysteine belongs to Veridian Complete, not Essential. Trade £106.30. Clinic (vein) draw only. Composition is the Baseline audit of 2026-09-21.",
+      },
+      female: {
+        verified: true,
+        verifiedOn: "2026-09-21",
+        lines: [{ code: "HSC8F", name: "Advanced GP2 Female", tradePence: GBP(106.3) }],
+        notes:
+          "Order HSC8F ONLY. Do NOT add HOMO. Trade £106.30. Same as the male order except HSC8F carries CA-125 and drops TPSA.",
+      },
+    },
+  },
+  {
     slug: "metabolic-baseline",
     productName: "Veridian Complete",
     positioningLine: "The Cardiovascular & Metabolic Work-Up",
@@ -585,6 +617,7 @@ const THANKSDOC_BOOKING_SLUG: Record<string, string> = {
   "gp-consultation-20": "private-gp-consultation-20-minutes",
   // Blood-test panels: activated in ThanksDoc 2026-11-15 as "Pay now, no
   // appointment slot" services. Slugs copied from each service's booking link.
+  "veridian-essential": "veridian-essential",
   "metabolic-baseline": "veridian-baseline",
   "longevity-panel": "veridian-longevity-panel-biological-age-audit",
   "fatigue-energy": "fatigue-energy-deep-screen",

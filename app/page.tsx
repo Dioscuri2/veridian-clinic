@@ -14,6 +14,7 @@ const rate = formatPrice(getPanel("metabolic-discovery")!);
 // Where a patient may go after the review. Everyday GP appointments (/gp-consultations)
 // are marketed by direct link only and must not appear on this page.
 const nextSteps = [
+  { slug: "veridian-essential", name: "Veridian Essential", body: "Our core blood panel for blood sugar, insulin, cholesterol quality, inflammation, liver, kidney and thyroid, with a GP's written interpretation and a results consultation." },
   { slug: "metabolic-baseline", name: "Veridian Complete", body: "A fuller blood test work-up covering blood sugar, insulin, cholesterol quality, inflammation, liver, kidney and thyroid, with a GP's written interpretation and action plan." },
   { slug: "longevity-panel", name: "Veridian Longevity Plus", body: "Our broadest set of blood tests, including hormones and the Omega-3 Index, and a GP-reviewed written interpretation." },
   { slug: "twelve-week-reset", name: "12-Week Metabolic Reset", body: "Twelve weeks of structured support: blood tests, continuous glucose monitoring, fortnightly check-ins and GP reviews." },
