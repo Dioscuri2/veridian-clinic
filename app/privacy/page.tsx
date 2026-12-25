@@ -60,6 +60,7 @@ const sections = [
     body: [
       "We only share your information where there is a clear need and lawful basis to do so. This may include sharing with clinicians involved in your care, CQC-registered partner providers, diagnostic laboratories, secure technology providers, payment processors, website and analytics providers, regulators, insurers, legal advisers, and other service providers who help us operate the clinic.",
       "We may also share information where required by law, court order, regulatory request, safeguarding duty, or to protect the vital interests of a patient or another person.",
+      "The providers we currently use are ThanksDoc (booking, card payment through Stripe, and clinical records), Randox (laboratory testing), Brevo (email), Upstash (storage of questionnaire results, health forms and messages, which we encrypt before they are stored), Railway and Cloudflare (website hosting and security), Google Analytics (visit statistics, only if you accept analytics cookies) and Groq (our website chat assistant, and drafting tools used by the clinician). Please do not put personal health details into the website chat.",
       "We do not sell your personal information.",
     ],
   },
@@ -95,7 +96,7 @@ const sections = [
     title: "11. Cookies and analytics",
     body: [
       "Our website may use cookies and similar technologies to enable core functionality, understand site usage, and improve performance. For detailed information about the cookies we use and how to manage them, please read our Cookie Policy.",
-      "We do not use advertising pixels, and we do not send your answers, results or bookings to advertising platforms. If you accept analytics cookies, Google Analytics is still switched off on our questionnaires, health history form and weight management pages.",
+      "We do not use advertising pixels, and we do not send your answers, results or bookings to advertising platforms. If you accept analytics cookies, Google Analytics is still switched off on our questionnaires, health history form, weight management pages and blood test pages.",
       "We also keep simple daily counts of steps such as questionnaire starts and booking clicks, with the type of site the visit came from. These use no cookies and cannot be linked to you.",
     ],
   },

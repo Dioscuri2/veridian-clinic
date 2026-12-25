@@ -36,16 +36,6 @@ interface IntakeFields {
   review: ReviewAnswers;
 }
 
-// Patient free text is injected into an HTML email. Without escaping, a stray
-// "<" silently swallows the rest of a field and real markup would be rendered.
-function esc(v: string): string {
-  return String(v)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 function ageFromDob(dob: string): string {
   const d = new Date(dob);
   if (isNaN(d.getTime())) return "";
@@ -112,88 +102,26 @@ function buildScribeBlock(f: IntakeFields, filesNote = ""): string {
   return lines.join("\n");
 }
 
-function buildEmailHtml(f: IntakeFields, filesNote: string): string {
-  const age = ageFromDob(f.dob);
-  const rows: [string, string][] = [
-    ["Name", f.name],
-    ["Date of birth", `${orNone(f.dob, "Not provided")}${age ? `  (age ${age})` : ""}`],
-    ["Sex at birth", orNone(f.sexAtBirth)],
-    ["Phone", orNone(f.phone, "Not provided")],
-    ["Email", f.email],
-    ["Address", orNone(f.address, "Not provided")],
-    ["Symptoms / reason for booking", f.symptoms],
-    ["Medical conditions / diagnoses", orNone(f.conditions, "None stated")],
-    ["Current medications", orNone(f.medications, "None stated")],
-    ["Allergies", orNone(f.allergies, "NOT ANSWERED")],
-    ["Pregnancy / breastfeeding", orNone(f.pregnancy)],
-    ["Recent NHS blood tests (12 mo)", orNone(f.recentTests)],
-    ["Results typed by the patient", orNone(f.results, "None")],
-    ...(f.bookedFor === REVIEW_BOOKING ? [["Personal Health Review answers", answersText(f.review).join("\n").trim()] as [string, string]] : []),
-    ["Smoking status", orNone(f.smoking)],
-    ["Alcohol", orNone(f.alcohol)],
-    ["NHS GP practice", orNone(f.gpPractice, "Not provided")],
-    ["Consent to share summary with GP", orNone(f.gpConsent, "Not answered")],
-    ["Additional notes for Dr Tosin", orNone(f.notes, "None")],
-    ["Voice/video recording link", orNone(f.recordingUrl, "Not provided")],
-  ];
-
-  const tableRows = rows
-    .map(
-      ([label, value]) =>
-        `<tr><td style="font-size:.8rem;font-weight:700;color:#5a534a;padding:10px 12px 10px 0;vertical-align:top;width:200px;border-bottom:1px solid rgba(0,0,0,.06);">${esc(label)}</td><td style="font-size:.88rem;color:#2c2a26;padding:10px 0;vertical-align:top;border-bottom:1px solid rgba(0,0,0,.06);white-space:pre-wrap;">${esc(value)}</td></tr>`,
-    )
-    .join("");
-
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"></head>
-<body style="margin:0;padding:0;background:#f6f1e8;font-family:Georgia,serif;">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#f6f1e8;padding:32px 16px;">
-  <tr><td align="center">
-    <table width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);">
-      <tr><td style="background:#2c2a26;padding:20px 32px;">
-        <p style="margin:0;font-size:.65rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#c8a84b;">NEW CLINICAL INTAKE</p>
-        <p style="margin:4px 0 0;font-size:1.1rem;font-weight:600;color:#f6f1e8;">Patient: ${esc(f.name)}</p>
-      </td></tr>
-      <tr><td style="padding:32px;">
-        <table width="100%" cellpadding="0" cellspacing="0">${tableRows}</table>
-        <p style="margin:24px 0 0;font-size:.74rem;color:#8a8278;">Submitted via veridianclinic.com/intake &middot; ${new Date().toLocaleString("en-GB", { dateStyle: "full", timeStyle: "short", timeZone: "Europe/London" })}</p>
-      </td></tr>
-      <tr><td style="padding:0 32px 32px;">
-        <p style="margin:0 0 8px;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#c8a84b;">Copy the block below into Heidi</p>
-        <p style="margin:0 0 12px;font-size:.78rem;color:#8a8278;line-height:1.6;">Plain text, no formatting. Select it all and paste it into the scribe as context before the consultation starts.</p>
-        <pre style="margin:0;padding:18px;background:#f6f1e8;border:1px solid rgba(0,0,0,.1);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76rem;line-height:1.65;color:#2c2a26;white-space:pre-wrap;word-break:break-word;">${esc(buildScribeBlock(f, filesNote))}</pre>
-      </td></tr>
-    </table>
-  </td></tr>
-</table>
-</body></html>`;
-}
-
-// FALLBACK ONLY. The record store is the system of record; this full-content
-// email is sent only when the store is down, so the patient's history still
-// reaches the clinician. It throws on every failure, including a missing key,
-// because at that point nothing else is holding the submission.
-async function sendEmail(f: IntakeFields, filesNote: string) {
-  if (!BREVO_API_KEY) throw new Error("Brevo is not configured, so the email fallback cannot run");
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    signal: AbortSignal.timeout(15000),
-    headers: {
-      accept: "application/json",
-      "content-type": "application/json",
-      "api-key": BREVO_API_KEY,
-    },
-    body: JSON.stringify({
-      sender: { name: "Veridian Intake", email: "support@veridianclinic.com" },
-      to: [{ email: "support@veridianclinic.com", name: "Dr Tosin Taiwo" }],
-      subject: `Clinical intake: ${f.name}`,
-      htmlContent: buildEmailHtml(f, filesNote),
-      textContent: buildScribeBlock(f, filesNote),
-      tags: ["clinical-intake"],
-    }),
-  });
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(`Brevo rejected the intake email (${res.status}): ${detail.slice(0, 200)}`);
+// Sent only when the record store is down. CONTACT DETAILS ONLY, never the
+// answers: health information is not put in an email. The patient is told to
+// submit again, and this lets the clinic chase them if they do not.
+async function sendNotSavedNotice(f: IntakeFields) {
+  if (!BREVO_API_KEY) return;
+  try {
+    await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      signal: AbortSignal.timeout(8000),
+      headers: { accept: "application/json", "content-type": "application/json", "api-key": BREVO_API_KEY },
+      body: JSON.stringify({
+        sender: { name: "Veridian Intake", email: "support@veridianclinic.com" },
+        to: [{ email: "support@veridianclinic.com", name: "Dr Tosin Taiwo" }],
+        subject: "A health form could not be saved",
+        textContent: `A patient tried to send their health form and it could not be saved. They were asked to try again. If no form arrives, contact them.\n\nName: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone || "not given"}\n\nNo answers are included in this email.`,
+        tags: ["clinical-intake"],
+      }),
+    });
+  } catch (err) {
+    console.error("[api/intake] not-saved notice failed:", err instanceof Error ? err.message : "unknown error");
   }
 }
 
@@ -228,7 +156,7 @@ async function sendSavedNotice() {
   }
 }
 
-type AlertKind = "saved" | "emailFallback" | "failed";
+type AlertKind = "saved" | "failed";
 
 const ALERTS: Record<AlertKind, { title: string; description: string; color: number }> = {
   saved: {
@@ -236,16 +164,10 @@ const ALERTS: Record<AlertKind, { title: string; description: string; color: num
     description: `A patient intake has been saved. Read or download it at ${INTAKES_ADMIN_URL}. No patient data is sent to Discord.`,
     color: 0xc8a84b,
   },
-  emailFallback: {
-    title: "Clinical intake delivered by email (record store failed)",
-    description:
-      "A patient intake could not be confirmed as saved in the record store, so it was emailed to support@veridianclinic.com instead. It may be missing from the admin list. Check the server logs. No patient data is sent to Discord.",
-    color: 0xd98a00,
-  },
   failed: {
     title: "A clinical intake FAILED to submit",
     description:
-      "A patient completed the intake form but it could not be saved or emailed. They were told to try again. Nothing was stored. Check the server logs. No patient data is sent to Discord.",
+      "A patient completed the intake form but it could not be saved. They were told to try again. Nothing was stored, and their contact details only were emailed to support@veridianclinic.com. Check the server logs. No patient data is sent to Discord.",
     color: 0x7a1616,
   },
 };
@@ -375,17 +297,15 @@ export async function POST(request: NextRequest) {
       const saved = await saveIntake({ name: fields.name, email: fields.email, text, ...(files.length ? { files } : {}) });
       reference = saved.id;
     } catch (storeErr) {
-      console.error("[api/intake] record store failed, falling back to email:", storeErr);
-      // Files without a record would be unreachable, so remove them and say so.
+      // Files without a record would be unreachable, so remove them.
       await Promise.all(files.map((x) => discardIntakeFile(x.id)));
-      await sendEmail(fields, buffers.length ? `Results files attached: ${buffers.length}, NOT SAVED - ASK THE PATIENT TO SEND THEM AGAIN` : ""); // throws if this fails too, and the patient is told to retry
+      // The answers are not emailed. The clinic gets contact details only, and the
+      // throw below tells the patient to submit again.
+      await sendNotSavedNotice(fields);
+      throw storeErr;
     }
 
-    if (reference) {
-      await Promise.all([sendSavedNotice(), pingDiscord("saved")]);
-    } else {
-      await pingDiscord("emailFallback");
-    }
+    await Promise.all([sendSavedNotice(), pingDiscord("saved")]);
 
     // Form is in, so stop chasing them.
     await cancelIntakeReminders(fields.email);

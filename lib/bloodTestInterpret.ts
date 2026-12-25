@@ -75,6 +75,12 @@ export async function generateInterpretationDraft(
   questionnaire: QuestionnaireAnswers,
   resultsText: string
 ): Promise<InterpretationDraft> {
+  // The lab report header can carry the patient's name, date of birth and address. The
+  // drafting model needs none of them, so those lines are removed before anything is sent.
+  resultsText = resultsText
+    .split("\n")
+    .filter((line) => !/^\s*(patient\s*)?(name|surname|forename|dob|d\.o\.b|date of birth|nhs(\s*(no|number))?|address|postcode|email|phone|mobile|tel)\b/i.test(line))
+    .join("\n");
   const patientContext = `
 PATIENT CONTEXT:
 - Age: ${questionnaire.age || "not provided"}

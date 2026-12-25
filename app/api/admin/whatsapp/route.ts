@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminRequest } from "@/lib/adminAuth";
+import { listWaMessages, markWaReplied } from "@/lib/waStore";
 
 const GIST_ID = process.env.GITHUB_GIST_WA_ID || "";
 const GH_TOKEN = process.env.GITHUB_TOKEN || "";
@@ -36,8 +37,10 @@ async function writeGist(messages: any[]) {
 // GET, list messages newest first
 export async function GET(req: NextRequest) {
   if (!verifyAdminRequest(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const messages = await readGist();
-  return NextResponse.json({ messages: [...messages].reverse() });
+  // New messages are in the encrypted store. The Gist holds only messages from before 2026-12-25.
+  const [legacy, stored] = await Promise.all([readGist(), listWaMessages().catch(() => [])]);
+  const messages = [...legacy, ...stored].sort((a, b) => String(a.timestamp).localeCompare(String(b.timestamp)));
+  return NextResponse.json({ messages: messages.reverse() });
 }
 
 // POST, send reply + optionally mark message replied
@@ -66,7 +69,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "WA send failed", detail: err }, { status: 502 });
   }
 
-  if (markId) {
+  if (markId && !(await markWaReplied(markId).catch(() => false))) {
     const messages = await readGist();
     const idx = messages.findIndex((m: any) => m.id === markId);
     if (idx >= 0) {
