@@ -291,7 +291,7 @@ export default function FastInsulinClient() {
               </p>
               <div className="fi-hero-actions">
                 <Link href={bookUrl("baseline")} className="fi-btn fi-btn-primary">
-                  Book Baseline Audit
+                  Book Veridian Complete
                 </Link>
                 <Link href="/assessments" className="fi-btn fi-btn-secondary">
                   View Assessments
@@ -413,7 +413,7 @@ export default function FastInsulinClient() {
             </div>
             <div className="fi-cta-actions">
               <Link href={bookUrl("baseline")} className="fi-btn fi-btn-primary">
-                Book Baseline Audit
+                Book Veridian Complete
               </Link>
               <Link href="/assessments" className="fi-btn fi-btn-secondary">
                 View Assessments

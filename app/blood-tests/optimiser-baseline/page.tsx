@@ -164,7 +164,7 @@ export default function OptimiserBaselinePage() {
           {[
             { href: "/blood-tests/cardiovascular-risk", label: "Advanced Cardiovascular Risk Panel", note: TOTAL["cardiovascular-risk"] },
             { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: TOTAL["mens-testosterone"] },
-            { href: "/blood-tests/biological-age", label: "Longevity Panel", note: TOTAL["longevity-panel"] },
+            { href: "/blood-tests/biological-age", label: "Veridian Longevity Plus", note: TOTAL["longevity-panel"] },
             { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
             { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
           ].map((t) => (

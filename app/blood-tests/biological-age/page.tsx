@@ -50,10 +50,10 @@ export default function BiologicalAgeTestPage() {
       />
       <ClinicalArticleLayout
         eyebrow="Private Blood Tests UK"
-        title="Longevity Panel: our broadest blood test, read by a GP"
+        title="Veridian Longevity Plus: our broadest blood test, read by a GP"
         intro="More than 150 data points across your metabolic health, cardiovascular risk, inflammation, organ function, hormones and nutrition, brought together in one GP-written report with a clear order of priorities."
         ctas={[
-          { href: bookUrl("longevity-panel"), label: `Book Longevity Panel ${TOTAL["longevity-panel"]} →` },
+          { href: bookUrl("longevity-panel"), label: `Book Veridian Longevity Plus ${TOTAL["longevity-panel"]} →` },
           { href: "/discovery-call", label: "Not sure? Start with a Personal Health Review →", variant: "secondary" },
         ]}
       >

@@ -7,7 +7,7 @@ import { TotalsNote } from "@/components/PanelCost";
 export const metadata: Metadata = {
   title: { absolute: "ApoB Blood Test UK: Private Apolipoprotein B Testing | Veridian Clinic" },
   description:
-    `A private ApoB blood test in the UK measures the number of atherogenic lipoprotein particles in your blood, a more accurate cardiovascular risk marker than LDL cholesterol, especially in metabolic syndrome and insulin resistance. Included in Veridian panels from ${TOTAL["metabolic-weight"]}, including the Cardiovascular panel (${TOTAL["cardiovascular-risk"]}) and the Metabolic Baseline (${TOTAL["metabolic-baseline"]}).`,
+    `A private ApoB blood test in the UK measures the number of atherogenic lipoprotein particles in your blood, a more accurate cardiovascular risk marker than LDL cholesterol, especially in metabolic syndrome and insulin resistance. Included in Veridian panels from ${TOTAL["metabolic-weight"]}, including the Cardiovascular panel (${TOTAL["cardiovascular-risk"]}) and Veridian Complete (${TOTAL["metabolic-baseline"]}).`,
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/apob",
   },
@@ -69,7 +69,7 @@ export default function ApoBTestPage() {
         title="ApoB blood test UK: what apolipoprotein B measures and why it matters more than LDL"
         intro="Most UK NHS cholesterol panels measure LDL-C, the amount of cholesterol carried inside low-density lipoprotein particles. ApoB measures something more fundamental: the number of atherogenic lipoprotein particles circulating in your bloodstream. That distinction changes how cardiovascular risk should be assessed, especially in people with insulin resistance, elevated triglycerides, or metabolic syndrome."
         ctas={[
-          { href: bookUrl("baseline"), label: `Book Metabolic Baseline (ApoB included) ${TOTAL["metabolic-baseline"]} →` },
+          { href: bookUrl("baseline"), label: `Book Veridian Complete (ApoB included) ${TOTAL["metabolic-baseline"]} →` },
           { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "secondary" },
         ]}
       >
@@ -134,7 +134,7 @@ export default function ApoBTestPage() {
 
         <h2 className="cg" style={sectionHeading}>How ApoB fits into Veridian&apos;s assessment panels</h2>
         <p style={paragraph}>
-          At Veridian Clinic, ApoB is included as standard in the Weight &amp; Metabolism panel ({TOTAL["metabolic-weight"]}), the Cardiovascular panel ({TOTAL["cardiovascular-risk"]}), the Metabolic Baseline ({TOTAL["metabolic-baseline"]}) and the Longevity Panel ({TOTAL["longevity-panel"]}). In the Metabolic Baseline and the Longevity Panel it is interpreted alongside fasting insulin, HbA1c, triglycerides, HDL-C, lipoprotein(a), liver function, full blood count and thyroid.
+          At Veridian Clinic, ApoB is included as standard in the Weight &amp; Metabolism panel ({TOTAL["metabolic-weight"]}), the Cardiovascular panel ({TOTAL["cardiovascular-risk"]}), Veridian Complete ({TOTAL["metabolic-baseline"]}) and Veridian Longevity Plus ({TOTAL["longevity-panel"]}). In Veridian Complete and Veridian Longevity Plus it is interpreted alongside fasting insulin, HbA1c, triglycerides, HDL-C, lipoprotein(a), liver function, full blood count and thyroid.
         </p>
         <p style={paragraph}>
           The reason ApoB is never offered as a single standalone marker at Veridian is clinical: an isolated ApoB number without fasting insulin, triglycerides, and HOMA-IR context is meaningfully harder to act on. ApoB is most useful when the metabolic drivers behind it are also understood, because the treatment pathway depends on whether the elevation is primarily genetic, driven by insulin resistance, dietary, or a combination.
@@ -144,7 +144,7 @@ export default function ApoBTestPage() {
         </p>
 
         <ul className="chk">
-          <li>ApoB included in Weight &amp; Metabolism ({TOTAL["metabolic-weight"]}), Cardiovascular ({TOTAL["cardiovascular-risk"]}), Metabolic Baseline ({TOTAL["metabolic-baseline"]}) and Longevity Panel ({TOTAL["longevity-panel"]}).</li>
+          <li>ApoB included in Weight &amp; Metabolism ({TOTAL["metabolic-weight"]}), Cardiovascular ({TOTAL["cardiovascular-risk"]}), Veridian Complete ({TOTAL["metabolic-baseline"]}) and Veridian Longevity Plus ({TOTAL["longevity-panel"]}).</li>
           <li>Nationally accredited UK laboratory processing.</li>
           <li>GP-written results report with personalised action plan.</li>
         </ul>
@@ -172,7 +172,7 @@ export default function ApoBTestPage() {
             {[
               { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
               { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
-              { href: "/blood-tests/biological-age", label: "Longevity Panel", note: TOTAL["longevity-panel"] },
+              { href: "/blood-tests/biological-age", label: "Veridian Longevity Plus", note: TOTAL["longevity-panel"] },
               { href: "/blood-tests/fatigue-energy", label: "Energy & Fatigue Panel", note: TOTAL["fatigue-energy"] },
               { href: "/blood-tests/cardiovascular-risk", label: "Cardiovascular Risk Panel", note: TOTAL["cardiovascular-risk"] },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },

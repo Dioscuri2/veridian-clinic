@@ -128,7 +128,7 @@ export default function MetabolicTurnaroundPage() {
               The NHS Health Check measures fasting glucose, total cholesterol, and blood pressure. It is a good screening check and worth having. This programme is for people who want to look at their metabolic health in more depth, with time to act on what is found.
             </p>
             <p style={{ fontSize: "1rem", color: "var(--sl2)", lineHeight: 1.95, marginBottom: 18 }}>
-              The programme uses our Metabolic Baseline blood panel. It adds fasting insulin, ApoB, lipoprotein(a), homocysteine, full thyroid function, vitamin D, inflammation, liver and kidney markers to the usual checks.
+              The programme uses our Veridian Complete blood panel. It adds fasting insulin, ApoB, lipoprotein(a), homocysteine, full thyroid function, vitamin D, inflammation, liver and kidney markers to the usual checks.
             </p>
             <div style={callout}>
               <p style={{ fontSize: ".92rem", color: "var(--sl2)", lineHeight: 1.85, margin: 0 }}>
@@ -151,7 +151,7 @@ export default function MetabolicTurnaroundPage() {
                 {
                   num: "01",
                   title: "Comprehensive Blood Panel",
-                  body: "The Metabolic Baseline panel, covering metabolic function, cardiovascular risk, thyroid, inflammation, liver and kidney. Blood is taken from a vein by a trained professional at a Randox clinic, and you may need to travel. Results are usually back within 3 to 5 working days.",
+                  body: "The Veridian Complete panel, covering metabolic function, cardiovascular risk, thyroid, inflammation, liver and kidney. Blood is taken from a vein by a trained professional at a Randox clinic, and you may need to travel. Results are usually back within 3 to 5 working days.",
                 },
                 {
                   num: "02",

@@ -49,11 +49,11 @@ METABOLIC AND LONGEVITY PACKAGES
    Book: online from the page below
    Page: veridianclinic.com/discovery-call
 
-2. Metabolic Baseline, ${TOTAL["metabolic-baseline"]} total
+2. Veridian Complete, ${TOTAL["metabolic-baseline"]} total
    Includes: initial clinical consultation, advanced metabolic blood panel, 14-day CGM glucose monitor, follow-up consultation, personalised written action plan
    Best for: a comprehensive health baseline covering blood sugar, cholesterol, inflammation, liver, kidney and thyroid
 
-3. Longevity Panel, ${TOTAL["longevity-panel"]} total
+3. Veridian Longevity Plus, ${TOTAL["longevity-panel"]} total
    Includes: full hormonal profile and Omega-3 Index, with a GP-reviewed written interpretation
    Best for: people who want our broadest panel. It does not give a biological age and cannot rule out disease.
    Page: veridianclinic.com/blood-tests/biological-age
@@ -109,7 +109,7 @@ HOW TO BUY A PANEL: each panel can be bought online from its own page on veridia
 
 MARKER CLAIMS, STRICT RULES
 - Never claim leptin, resistin, ApoC-II or ApoC-III. Randox does not offer them in any form.
-- Cortisol and DHEA-S are only in the Men's Health panel and the Performance panel. Never claim cortisol for Women's Health, Longevity or the fatigue panel.
+- Cortisol and DHEA-S are only in the Men's Health panel and the Performance panel. Never claim cortisol for Women's Health, Veridian Longevity Plus or the fatigue panel.
 - hs-CRP and standard CRP are different tests. Only say a panel includes hs-CRP if its list above says so.
 - Free testosterone is always CALCULATED from total testosterone and SHBG. Never describe it as a directly measured assay.
 - Cortisol is always a single morning serum sample. Never describe it as a cortisol awakening response, a diurnal profile, a pattern, a curve or a rhythm.

@@ -70,7 +70,7 @@ export const PANELS: Panel[] = [
   // ── Tier 1 panels ────────────────────────────────────────────────
   {
     slug: "metabolic-baseline",
-    productName: "Metabolic Baseline",
+    productName: "Veridian Complete",
     positioningLine: "The Cardiovascular & Metabolic Work-Up",
     pricePence: GBP(595),
     landingPage: "/assessments",
@@ -105,7 +105,7 @@ export const PANELS: Panel[] = [
   },
   {
     slug: "longevity-panel",
-    productName: "Longevity Panel",
+    productName: "Veridian Longevity Plus",
     positioningLine: "Our broadest blood panel",
     pricePence: GBP(795),
     landingPage: "/blood-tests/biological-age",
@@ -642,7 +642,7 @@ const whatsAppBookingUrl = (what?: string): string =>
 const bookingLabel = (panel?: Panel): string | undefined => {
   if (!panel) return undefined;
   const name = panel.productName;
-  // Some productNames already carry the word ("Longevity Panel"); do not double it.
+  // Some productNames already carry the word ("Veridian Longevity Plus"); do not double it.
   return panel.kind === "panel" && !/panel/i.test(name) ? `${name} panel` : name;
 };
 

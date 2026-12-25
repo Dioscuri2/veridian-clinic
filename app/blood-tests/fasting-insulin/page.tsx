@@ -7,7 +7,7 @@ import { TotalsNote } from "@/components/PanelCost";
 export const metadata: Metadata = {
   title: { absolute: "Fasting Insulin Blood Test UK: Private Testing for Insulin Resistance | Veridian Clinic" },
   description:
-    `A private fasting insulin blood test in the UK reveals early insulin resistance years before HbA1c rises. Not offered on NHS routine screening. Included in the Weight & Metabolism panel (${TOTAL["metabolic-weight"]}), the Energy & Fatigue panel (${TOTAL["fatigue-energy"]}) and the Metabolic Baseline (${TOTAL["metabolic-baseline"]}). Results interpreted by a GP, with a personalised action plan.`,
+    `A private fasting insulin blood test in the UK reveals early insulin resistance years before HbA1c rises. Not offered on NHS routine screening. Included in the Weight & Metabolism panel (${TOTAL["metabolic-weight"]}), the Energy & Fatigue panel (${TOTAL["fatigue-energy"]}) and Veridian Complete (${TOTAL["metabolic-baseline"]}). Results interpreted by a GP, with a personalised action plan.`,
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/fasting-insulin",
   },
@@ -70,7 +70,7 @@ export default function FastingInsulinTestPage() {
         intro="Fasting insulin is one of the most clinically useful markers in preventive metabolic medicine, and one of the most under-requested. A normal fasting glucose does not rule out early insulin resistance. Fasting insulin measures directly whether the system is already under compensatory strain, often years before standard NHS tests catch the problem."
         ctas={[
           { href: bookUrl("fatigue-energy"), label: `Book Energy & Fatigue Panel (fasting insulin included) ${TOTAL["fatigue-energy"]} →` },
-          { href: bookUrl("baseline"), label: `Book Metabolic Baseline ${TOTAL["metabolic-baseline"]}`, variant: "secondary" },
+          { href: bookUrl("baseline"), label: `Book Veridian Complete ${TOTAL["metabolic-baseline"]}`, variant: "secondary" },
         ]}
       >
         <p style={paragraph}>
@@ -145,17 +145,17 @@ export default function FastingInsulinTestPage() {
 
         <h2 className="cg" style={sectionHeading}>How fasting insulin fits into Veridian&apos;s assessment panels</h2>
         <p style={paragraph}>
-          Fasting insulin is included in Veridian&apos;s Energy &amp; Fatigue panel ({TOTAL["fatigue-energy"]}), a panel designed for people experiencing unexplained fatigue or energy dysfunction, and in the Metabolic Baseline ({TOTAL["metabolic-baseline"]}), the most comprehensive assessment for overall metabolic health. It is also part of the Weight &amp; Metabolism panel ({TOTAL["metabolic-weight"]}).
+          Fasting insulin is included in Veridian&apos;s Energy &amp; Fatigue panel ({TOTAL["fatigue-energy"]}), a panel designed for people experiencing unexplained fatigue or energy dysfunction, and in Veridian Complete ({TOTAL["metabolic-baseline"]}), the most comprehensive assessment for overall metabolic health. It is also part of the Weight &amp; Metabolism panel ({TOTAL["metabolic-weight"]}).
         </p>
         <p style={paragraph}>
-          In the Metabolic Baseline, fasting insulin is interpreted alongside fasting glucose, HbA1c, lipid profile, ApoB, liver function and thyroid function, which allows HOMA-IR to be calculated and ApoB discordance to be identified. In the Energy &amp; Fatigue panel it is interpreted alongside thyroid function, ferritin, B12, vitamin D, uric acid and CRP, so the metabolic contribution to fatigue is weighed against the other drivers before recommendations are made.
+          In Veridian Complete, fasting insulin is interpreted alongside fasting glucose, HbA1c, lipid profile, ApoB, liver function and thyroid function, which allows HOMA-IR to be calculated and ApoB discordance to be identified. In the Energy &amp; Fatigue panel it is interpreted alongside thyroid function, ferritin, B12, vitamin D, uric acid and CRP, so the metabolic contribution to fatigue is weighed against the other drivers before recommendations are made.
         </p>
         <p style={paragraph}>
           Every result is accompanied by a GP-written report covering what each marker means for you, whether HOMA-IR is in the optimal or intervention range, and a prioritised action plan that identifies which interventions are most likely to move fasting insulin in the right direction based on your specific results.
         </p>
 
         <ul className="chk">
-          <li>Fasting insulin included in the Weight &amp; Metabolism panel ({TOTAL["metabolic-weight"]}), the Energy &amp; Fatigue panel ({TOTAL["fatigue-energy"]}) and the Metabolic Baseline ({TOTAL["metabolic-baseline"]}).</li>
+          <li>Fasting insulin included in the Weight &amp; Metabolism panel ({TOTAL["metabolic-weight"]}), the Energy &amp; Fatigue panel ({TOTAL["fatigue-energy"]}) and Veridian Complete ({TOTAL["metabolic-baseline"]}).</li>
           <li>HOMA-IR calculated from fasting insulin and fasting glucose.</li>
           <li>Nationally accredited UK laboratory processing.</li>
           <li>GP-written results report with personalised action plan.</li>
@@ -185,7 +185,7 @@ export default function FastingInsulinTestPage() {
               { href: "/blood-tests/apob", label: "ApoB Blood Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
               { href: "/blood-tests/fatigue-energy", label: "Energy & Fatigue Panel", note: TOTAL["fatigue-energy"] },
               { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
-              { href: "/blood-tests/biological-age", label: "Longevity Panel", note: TOTAL["longevity-panel"] },
+              { href: "/blood-tests/biological-age", label: "Veridian Longevity Plus", note: TOTAL["longevity-panel"] },
               { href: "/blood-tests/metabolic-weight", label: "Metabolic Weight Resistance Panel", note: TOTAL["metabolic-weight"] },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
             ].map((t) => (
