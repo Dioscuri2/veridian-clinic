@@ -3,12 +3,10 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { REVIEW_HEADLINE, REVIEW_INTRO, REVIEW_NAME, ReviewBlueprint, ReviewDoctor, ReviewInclusions, ReviewPillars, ReviewQuestions, ReviewSteps, ReviewUses, SafetyNotice, reviewFaqs } from "@/components/ReviewSections";
+import { ReviewBookButton, SiteView } from "@/components/SiteTracking";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl, formatPrice, getPanel } from "@/data/panels";
+import { formatPrice, getPanel } from "@/data/panels";
 
-// Booked in ThanksDoc as "Discovery Core". The per-service link is the only one
-// where the QUIZRATE code can be entered.
-const BOOK_HREF = bookUrl("discovery");
 const rate = formatPrice(getPanel("metabolic-discovery")!);
 
 const title = "Personal Health Review with a GP";
@@ -25,6 +23,7 @@ export default function DiscoveryCallPage() {
   return (
     <>
       <style>{FONTS + CSS}</style>
+      <SiteView event="review_view" />
       <Navigation />
       <main style={{ paddingTop: "var(--nav-h)" }}>
         <section className="sec bg-iv">
@@ -43,12 +42,12 @@ export default function DiscoveryCallPage() {
                 <div className="card-fo">
                   <p className="cg" style={{ fontSize: "3rem", fontWeight: 500, color: "var(--go)", lineHeight: 1 }}>{rate}</p>
                   <p style={{ fontSize: ".9rem", color: "rgba(246,241,232,.8)", lineHeight: 1.8, margin: "12px 0 20px" }}>
-                    Includes your written Personal Health Blueprint. Called Discovery Core on our booking page. UK adults aged 18 and over.
+                    Includes your written Personal Health Blueprint and 90-day plan. New blood tests are not included. UK adults aged 18 and over.
                   </p>
-                  <a href={BOOK_HREF} className="btn btn-go btn-full" target="_blank" rel="noopener noreferrer">Book your review →</a>
+                  <ReviewBookButton from="review-page" full />
                 </div>
                 <p style={{ fontSize: ".9rem", color: "var(--sl2)", lineHeight: 1.8, marginTop: 18 }}>
-                  Complete our free two-minute questionnaire first and the review is £97. You are given the code QUIZRATE at the end, to enter at the payment step.{" "}
+                  Complete our free two-minute questionnaire first and the review is £97. You are given a code at the end, to enter at the payment step.{" "}
                   <Link href="/metabolic-quiz" style={{ color: "var(--fo)", fontWeight: 600, textDecoration: "underline" }}>Take the questionnaire</Link>
                 </p>
               </div>
@@ -56,18 +55,18 @@ export default function DiscoveryCallPage() {
           </div>
         </section>
 
-        <ReviewPillars />
+        <ReviewInclusions rate={rate} />
         <ReviewBlueprint />
+        <ReviewPillars />
         <ReviewUses />
         <ReviewSteps />
-        <ReviewInclusions rate={rate} />
         <ReviewDoctor />
         <ReviewQuestions faqs={reviewFaqs("Randox does not have a clinic in every county, so you may need to travel.")} />
 
         <section className="sec bg-fo">
           <div className="wrap" style={{ maxWidth: 720, textAlign: "center" }}>
             <h2 className="cg" style={{ fontSize: "clamp(1.8rem,4vw,2.6rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.25, marginBottom: 24 }}>Book your review for {rate}</h2>
-            <a href={BOOK_HREF} className="btn btn-go" target="_blank" rel="noopener noreferrer">Book your review →</a>
+            <ReviewBookButton from="review-page" />
           </div>
         </section>
         <SafetyNotice />

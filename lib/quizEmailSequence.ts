@@ -1,4 +1,4 @@
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 import type { Partner } from "@/data/partners";
 import { areasToDiscuss, type QuizScores } from "@/lib/partnerQuiz";
 import { decryptRecord, encryptRecord, r } from "@/lib/intakeStore";
@@ -104,74 +104,18 @@ function callout(headline: string, body: string): string {
   </table>`;
 }
 
-// ─── Email 1, Immediate: scorecard + free guide ──────────────────────────────
+const QUIZ_RATE = "The standard price is £127. Because you completed the questionnaire, it is £97 with the code QUIZRATE at the payment step.";
 
-const BAND_LABELS: Record<string, string> = {
-  strong: "On Track",
-  drifting: "Needs Attention",
-  "high-risk": "High Priority",
-};
+// ─── Email 1, immediate: the areas to discuss. Never a metabolic age or a risk band ─
 
-const BAND_COLORS: Record<string, string> = {
-  strong: "#145226",
-  drifting: "#8a5500",
-  "high-risk": "#7a1616",
-};
-
-function buildEmail1(firstName: string, mAge: number, band: string, delta: number): { subject: string; html: string } {
-  const name = firstName || "there";
-  const bandLabel = BAND_LABELS[band] || "Needs Attention";
-  const bandColor = BAND_COLORS[band] || "#8a5500";
-  const deltaText =
-    delta > 0
-      ? `Your metabolism is running approximately <strong>${delta} year${delta === 1 ? "" : "s"} ahead</strong> of your chronological age.`
-      : delta < 0
-        ? `Your metabolism is tracking <strong>${Math.abs(delta)} year${Math.abs(delta) === 1 ? "" : "s"} behind</strong> your chronological age, a positive sign.`
-        : "Your metabolic age closely matches your chronological age.";
-  const ctaUrl =
-    band === "strong"
-      ? `${SITE}/assessments`
-      : band === "high-risk"
-        ? bookUrl("discovery-quiz")
-        : `${SITE}/metabolic-reset-guide`;
-  const ctaText =
-    band === "strong"
-      ? "See Your Recommended Blood Panels →"
-      : band === "high-risk"
-        ? "Book Your GP Discovery Core, code QUIZRATE for £97 →"
-        : "Get Your Free Metabolic Reset Guide →";
-
-  const subject = `Your metabolic age is ${mAge}${firstName ? ", " + firstName : ""}, here's what that means`;
-
-  const body = `
-    ${lbl("Your Metabolic Scorecard")}
-    ${h2(`Hi ${name}. Your estimated metabolic age is ${mAge}.`)}
-    ${rule()}
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;background:#f6f1e8;border-left:4px solid ${bandColor};">
-      <tr><td style="padding:18px 22px;">
-        <p style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:${bandColor};text-transform:uppercase;">Result Band</p>
-        <p style="margin:0 0 6px;font-family:Georgia,serif;font-size:18px;color:${bandColor};font-weight:600;">${bandLabel}</p>
-        <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5a534a;line-height:1.8;">${deltaText}</p>
-      </td></tr>
-    </table>
-    ${p("Your quiz result reflects lifestyle signals, how your daily habits are affecting your metabolic clock. It's a meaningful starting point. But the full picture comes from blood.")}
-    ${p("Most people in your band have one or more markers that would change the clinical picture significantly, fasting insulin, ApoB, Lp(a), all of which are absent from a standard NHS blood check.")}
-    ${p("<strong style=\"color:#2c2a26;\">Your free Metabolic Reset Guide</strong> covers the practical framework for addressing the factors that your quiz flagged. It includes the 21-day roadmap I use with patients, meal structure, fasting strategy, and movement tiers.")}
-    ${btn("Download Your Free Metabolic Reset Guide →", `${SITE}/metabolic-reset-guide`)}
-    ${rule()}
-    ${p("Over the next fortnight I'll share the specific clinical markers that most GPs don't routinely check, and what they'd tell you about your metabolic health that your quiz cannot.")}
-    ${p("<strong>Dr Tosin Taiwo</strong><br><span style=\"font-size:13px;color:#8a8278;\">MBBS · MRCGP · MRCS<br>Founder, Veridian Clinic</span>")}
-    ${rule()}
-    ${callout("Ready for the next step?", `${ctaText.replace("→", "").trim()}, <a href="${ctaUrl}" style="color:#c8a84b;font-weight:600;">click here</a>.`)}
-  `;
-
-  return { subject, html: wrap(`Metabolic age: ${mAge} · ${bandLabel} · Your free guide is inside`, body) };
-}
-
-// ─── Partner members: areas to discuss, no metabolic age and no public offers ─
-
-function buildPartnerEmail(firstName: string, partner: Partner, scores: QuizScores): { subject: string; html: string } {
+function buildEmail1(firstName: string, scores: QuizScores, partner?: Partner): { subject: string; html: string } {
   const areas = areasToDiscuss(scores);
+  const offer = partner
+    ? `${p(`If you would like to talk them through, ${partner.clubName} members can book a 30-minute video review with a GP for £${partner.ratePence / 100}. You can also take these points to your usual GP.`)}
+    ${btn("See the member review →", `${SITE}/${partner.slug}?utm_medium=email`)}`
+    : `${p(`If you would like to talk them through, you can book a Personal Health Review: a 30-minute video consultation with a GP and a written plan. ${QUIZ_RATE} You can also take these points to your usual GP.`)}
+    ${btn("See what the review includes →", `${SITE}/discovery-call`)}
+    ${p(`<a href="${bookUrl("discovery", "questionnaire-email")}" style="color:#2c2a26;">Book your review</a>`)}`;
   const body = `
     ${h2(`Hi ${firstName || "there"}. Here is your questionnaire result.`)}
     ${rule()}
@@ -179,142 +123,79 @@ function buildPartnerEmail(firstName: string, partner: Partner, scores: QuizScor
       ? "These areas come from your own answers. They are a starting point for a conversation, not a diagnosis or a measure of risk."
       : "Your answers did not point to a particular area. A short questionnaire cannot rule anything out, so speak to your GP if something is bothering you.")}
     ${areas.map((a) => callout(a.title, a.body)).join("")}
-    ${p(`If you would like to talk them through, ${partner.clubName} members can book a 30-minute video review with a GP for £${partner.ratePence / 100}. You can also take these points to your usual GP.`)}
-    ${btn("See the member review →", `${SITE}/${partner.slug}?utm_medium=email`)}
+    ${offer}
     ${p("Call 999 if you have chest pain, breathlessness at rest, sudden face or arm weakness, or slurred speech. If you need help today and it is not an emergency, contact your GP surgery or NHS 111.")}
     ${p("<strong>Dr Tosin Taiwo</strong>")}
   `;
   return { subject: "Your Veridian questionnaire result", html: wrap("The areas worth talking through with a GP", body) };
 }
 
-// ─── Email 2, Day 2: 3 tests your GP hasn't ordered ─────────────────────────
+// ─── Email 2, day 2: three blood tests worth understanding ───────────────────
 
 function buildEmail2(firstName: string): { subject: string; html: string } {
-  const name = firstName || "there";
-  const subject = "3 blood tests your GP probably hasn't ordered (that could explain everything)";
   const body = `
-    ${lbl("Clinical education")}
-    ${h2("The tests your NHS health check quietly skips.")}
+    ${h2(`${firstName ? firstName + ", three" : "Three"} blood tests worth understanding.`)}
     ${rule()}
-    ${p(`${name !== "there" ? name + ", there" : "There"}'s a version of metabolic health that standard care misses entirely, not through negligence, but through design.`)}
-    ${p("The NHS health check was built for population screening, not individual optimisation. It catches the obvious. But there are three markers that consistently tell me far more about where someone's metabolic health is actually heading, and none of them appear on a standard blood form.")}
-    ${callout("Fasting Insulin", "Fasting insulin is the earliest detectable signal of insulin resistance, often rising <em>years before</em> blood sugar becomes abnormal. Optimal is 2 to 6 μIU/mL. Most labs flag nothing until you hit 25. By the time HbA1c rises, insulin resistance has typically been present for a decade.<br><br>If you're experiencing weight gain despite no dietary change, energy crashes after meals, or persistent fatigue, fasting insulin is almost always the first place I look.")}
-    ${callout("ApoB (Apolipoprotein B)", "Standard cholesterol measures LDL, a calculation that misses particle count entirely. ApoB counts the actual number of atherogenic particles in circulation. Two people with identical LDL can have wildly different ApoB, and wildly different cardiovascular risk.<br><br>I've seen patients with 'normal' LDL whose ApoB places them in the top quartile of cardiovascular risk. The NHS health check would have told them they were fine.")}
-    ${callout("Lipoprotein(a), Lp(a)", "Lp(a) is a modified LDL particle that is more inflammatory, stickier, and harder to clear. It independently increases the risk of heart attack and stroke, regardless of your standard cholesterol.<br><br>Critical point: Lp(a) is largely genetic. No amount of diet or exercise will meaningfully lower it. If it's elevated, you need to know, because it changes every other risk management decision you make. And it's rarely checked unless you specifically request it.")}
-    ${rule()}
-    ${p("These three markers, alongside the standard lipid panel, full blood count, thyroid, and kidney function, are what I include in the Veridian cardiovascular screening.")}
-    ${p("Tomorrow I want to walk you through what the cardiovascular risk picture actually looks like, and why I consider this the most important panel for anyone whose quiz result flagged metabolic drift.")}
-    ${p("<strong>Dr Tosin</strong>")}
+    ${p("The NHS Health Check looks at blood pressure, cholesterol and diabetes risk, and it is worth having. These three tests are not usually part of it. Whether any of them would help depends on your own history.")}
+    ${callout("Fasting insulin", "Shows how much insulin your body needs to keep blood sugar steady. It can add detail when blood sugar is normal but other risk factors are present. It does not diagnose diabetes on its own.")}
+    ${callout("ApoB", "Counts the cholesterol-carrying particles linked to heart disease. It can be useful when standard cholesterol results are hard to interpret, for example with raised triglycerides.")}
+    ${callout("Lipoprotein(a)", "Largely inherited, so most people only need it measured once. A raised level adds to heart and circulation risk and may change the advice you are given.")}
+    ${p("You may not need any of these. If you are unsure, ask your GP, or talk it through with us first.")}
+    ${btn("Read about our blood tests →", `${SITE}/blood-tests`)}
+    ${p("<strong>Dr Tosin Taiwo</strong>")}
   `;
-  return { subject, html: wrap("Fasting insulin. ApoB. Lp(a). The three markers that change the clinical picture.", body) };
+  return { subject: "Three blood tests worth understanding", html: wrap("What they show, and who they may help.", body) };
 }
 
-// ─── Email 3, Day 4: Cardiovascular risk urgency ─────────────────────────────
+// ─── Email 3, day 4: what the Personal Health Review covers ──────────────────
 
-function buildEmail3(firstName: string, band: string): { subject: string; html: string } {
-  const name = firstName || "there";
-  const isHighRisk = band === "high-risk";
-  const subject = isHighRisk
-    ? "Your quiz result flagged something your GP might not have checked yet"
-    : "Your cholesterol result may be missing the most dangerous number";
-
+function buildEmail3(firstName: string): { subject: string; html: string } {
   const body = `
-    ${lbl("Why this matters")}
-    ${h2(isHighRisk
-      ? "When multiple metabolic signals appear together, the cardiovascular picture shifts significantly."
-      : "Standard cholesterol checks miss approximately 30% of elevated cardiovascular risk.")}
+    ${h2(`${firstName ? firstName + ", what" : "What"} happens in a Personal Health Review.`)}
     ${rule()}
-    ${p(`${name !== "there" ? name + ", I" : "I"} want to share something I see regularly in clinic.`)}
-    ${p("A patient comes in. Standard bloods look fine. Cholesterol normal, blood pressure acceptable, weight borderline. Everything within range. Then we run a more complete panel.")}
-    ${p("Fasting insulin: 18 μIU/mL. ApoB: 105 mg/dL. Lp(a): 92 nmol/L.")}
-    ${p("That's a patient who would have been told they were fine, while their actual cardiovascular trajectory was pointing somewhere entirely different.")}
-    ${p("This isn't unusual. It's the norm. Standard screening is designed to catch advanced disease. It's not designed to catch the 8 to 12 years of silent drift that precede it.")}
-    ${callout("What the cardiovascular risk panel adds", "The Veridian Cardiovascular Risk Panel includes: ApoB, Lp(a), small dense LDL, homocysteine, hs-CRP, full lipid profile, ApoA-I, fasting insulin, and HbA1c.<br><br>Every result comes with a GP-authored written interpretation, not just numbers, but a clear clinical narrative explaining what your specific values mean for you personally, and what to do about them.")}
-    ${p("The panel is <strong style=\"color:#2c2a26;\">£349</strong>. Collection at a Randox clinic near you, or by home kit. Results within 3 to 5 working days. GP-reviewed written report included.")}
-    ${btn("Book Cardiovascular Risk Panel, £349 →", `${SITE}/blood-tests/cardiovascular-risk`, "#2c2a26", "#f6f1e8")}
-    ${p(`<em style="font-size:13px;color:#8a8278;">Or if you'd prefer to start with a 30-minute clinical conversation first: <a href="${bookUrl("discovery-quiz")}" style="color:#c8a84b;">Discovery Core, £127 with code QUIZRATE for £97 →</a></em>`)}
-    ${rule()}
-    ${p("<strong>Dr Tosin</strong>")}
+    ${p("Before we meet, you complete a health questionnaire and share any blood results you already have. We then spend 30 minutes on video going through your metabolic health, heart health, fitness and strength, and sleep and recovery.")}
+    ${p("Within 24 hours you receive your Personal Health Blueprint: your risk factors in plain English, your priorities, and a 90-day plan.")}
+    ${p("New blood tests are not included, and you may not need any. If a test could change what you do next, I will explain why and what it costs in total.")}
+    ${p(QUIZ_RATE)}
+    ${btn("See what is included →", `${SITE}/discovery-call`)}
+    ${p("<strong>Dr Tosin Taiwo</strong>")}
   `;
-  return { subject, html: wrap("What a complete cardiovascular panel reveals that standard bloods miss.", body) };
+  return { subject: "What happens in a Personal Health Review", html: wrap("30 minutes with a GP and a written plan.", body) };
 }
 
-// ─── Email 4, Day 7: Which blood test suits your result ─────────────────────
+// ─── Email 4, day 7: how to choose a blood test, if you need one ─────────────
 
-function buildEmail4(firstName: string, band: string): { subject: string; html: string } {
-  const name = firstName || "there";
-  const subject = "Which test is right for your quiz result? A quick guide.";
-
-  const recommendedPanel =
-    band === "strong"
-      ? { name: "Optimiser's Baseline", price: "£549", path: "/blood-tests/optimiser-baseline", reason: "Your quiz result suggests strong metabolic function. The Optimiser's Baseline gives you a performance baseline, IGF-1, morning cortisol, testosterone, ApoB, fasting insulin, so you know exactly what to maintain and where marginal gains are available. A GP-led 30-minute consultation to go through the results is included." }
-      : band === "high-risk"
-        ? { name: "Metabolic Baseline", price: "£595", path: "/assessments", reason: "With multiple metabolic signals flagged, the full Baseline gives the most complete picture, 9-marker advanced panel including ApoB, Lp(a), fasting insulin, HbA1c, liver, kidney, and inflammation, plus GP consultation to walk through your results and build a clinical plan." }
-        : { name: "Metabolic Weight Resistance Panel", price: "£199", path: "/blood-tests/metabolic-weight", reason: "For 'drifting' results, the Metabolic Weight Panel targets the most common hidden drivers: fasting insulin, HOMA-IR, adiponectin, Lp(a), and thyroid. It's the panel that explains why weight isn't shifting despite genuine effort." };
-
+function buildEmail4(firstName: string): { subject: string; html: string } {
+  const row = (name: string, about: string, slug: string, path: string) =>
+    callout(name, `${about}<br><strong style="color:#2c2a26;">${TOTAL[slug]} in total</strong>, including the clinic blood draw. <a href="${SITE}${path}" style="color:#2c2a26;">Details</a>`);
   const body = `
-    ${lbl("Based on your quiz result")}
-    ${h2(`${name !== "there" ? name + ", here" : "Here"}'s which blood panel fits your metabolic picture.`)}
+    ${h2(`${firstName ? firstName + ", do" : "Do"} you need a blood test?`)}
     ${rule()}
-    ${p("The right panel isn't the most comprehensive one. It's the one that answers the specific question your quiz result raised.")}
-    ${callout(`Recommended for your result: ${recommendedPanel.name}`, `${recommendedPanel.reason}<br><br><strong style="color:#2c2a26;">${recommendedPanel.price}</strong> · GP-reviewed written report included.`)}
-    ${btn(`Book ${recommendedPanel.name}, ${recommendedPanel.price} →`, `${SITE}${recommendedPanel.path}`, "#2c2a26", "#f6f1e8")}
-    ${rule()}
-    <p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:1px;color:#2c2a26;text-transform:uppercase;">Other panels worth considering:</p>
-    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;border-top:1px solid rgba(0,0,0,.07);">
-      <tr>
-        <td style="padding:12px 0;border-bottom:1px solid rgba(0,0,0,.05);font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2c2a26;font-weight:600;">Cardiovascular Risk Panel</td>
-        <td style="padding:12px 0 12px 12px;border-bottom:1px solid rgba(0,0,0,.05);font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5a534a;">ApoB, Lp(a), homocysteine, hs-CRP</td>
-        <td style="padding:12px 0 12px 12px;border-bottom:1px solid rgba(0,0,0,.05);font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#c8a84b;font-weight:700;white-space:nowrap;"><a href="${SITE}/blood-tests/cardiovascular-risk" style="color:#c8a84b;text-decoration:none;">£349 →</a></td>
-      </tr>
-      <tr>
-        <td style="padding:12px 0;border-bottom:1px solid rgba(0,0,0,.05);font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2c2a26;font-weight:600;">Energy &amp; Fatigue Panel</td>
-        <td style="padding:12px 0 12px 12px;border-bottom:1px solid rgba(0,0,0,.05);font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5a534a;">Thyroid, ferritin, B12, fasting insulin</td>
-        <td style="padding:12px 0 12px 12px;border-bottom:1px solid rgba(0,0,0,.05);font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#c8a84b;font-weight:700;white-space:nowrap;"><a href="${SITE}/blood-tests/fatigue-energy" style="color:#c8a84b;text-decoration:none;">£249 →</a></td>
-      </tr>
-      <tr>
-        <td style="padding:12px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2c2a26;font-weight:600;">Metabolic Baseline</td>
-        <td style="padding:12px 0 12px 12px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#5a534a;">Full metabolic panel + 2 GP consultations</td>
-        <td style="padding:12px 0 12px 12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#c8a84b;font-weight:700;white-space:nowrap;"><a href="${SITE}/assessments" style="color:#c8a84b;text-decoration:none;">£595 →</a></td>
-      </tr>
-    </table>
-    ${p("Not sure which one is right? Discovery Core is the quickest way to get clarity, 30 minutes with me to review your quiz result and map the right next step.")}
-    ${p("Enter code <strong style=\"color:#2c2a26;letter-spacing:.06em;\">QUIZRATE</strong> at the payment step and the price drops from £127 to £97.")}
-    ${btn("Book Discovery Core, use code QUIZRATE →", bookUrl("discovery-quiz"), "#c8a84b", "#2c2a26")}
-    ${rule()}
-    ${p("<strong>Dr Tosin</strong>")}
+    ${p("Often the answer is no, or that your NHS GP can arrange it. A questionnaire cannot tell you which test you need, so please do not choose one from your answers alone. If you already know what you want to look into, these are the panels people ask about most.")}
+    ${row("Weight & Metabolism Panel", "Blood sugar, insulin and related markers.", "metabolic-weight", "/blood-tests/metabolic-weight")}
+    ${row("Cardiovascular Risk Panel", "Cholesterol in more detail, with ApoB and lipoprotein(a).", "cardiovascular-risk", "/blood-tests/cardiovascular-risk")}
+    ${row("Energy & Fatigue Panel", "Thyroid, iron, vitamins and other common causes of tiredness.", "fatigue-energy", "/blood-tests/fatigue-energy")}
+    ${p("Every panel needs blood taken from a vein at a Randox clinic, and you may need to travel. Each includes a written GP interpretation and a 15-minute results consultation.")}
+    ${p(`Not sure? A Personal Health Review is a sensible place to start. ${QUIZ_RATE}`)}
+    ${btn("See what the review includes →", `${SITE}/discovery-call`)}
+    ${p("<strong>Dr Tosin Taiwo</strong>")}
   `;
-  return { subject, html: wrap("Which panel fits your quiz result? A quick guide to the right starting point.", body) };
+  return { subject: "Do you need a blood test?", html: wrap("How to decide, and what each one costs in total.", body) };
 }
 
-// ─── Email 5, Day 12: FOMO close ─────────────────────────────────────────────
+// ─── Email 5, day 12: last email ─────────────────────────────────────────────
 
-function buildEmail5(firstName: string, band: string): { subject: string; html: string } {
-  const name = firstName || "there";
-  const subject = "Your quiz result is still waiting for lab confirmation";
-  const isHighRisk = band === "high-risk";
-
+function buildEmail5(firstName: string): { subject: string; html: string } {
   const body = `
-    ${lbl("A note from Dr Tosin")}
-    ${h2("Your metabolic quiz gave us a picture. Blood confirms it.")}
+    ${h2(`${firstName ? firstName + ", this" : "This"} is the last email in this series.`)}
     ${rule()}
-    ${p(`${name !== "there" ? name + ", I" : "I"} want to be direct with you.`)}
-    ${p("In the 12 days since you took the quiz, I've had this email sitting in my drafts, because I wasn't sure how to say this without sounding like a sales pitch. But I think it's worth saying plainly.")}
-    ${p(`${isHighRisk
-      ? "Your quiz result flagged multiple concurrent drivers of metabolic stress. That's not a diagnosis, but it is a signal worth taking seriously. The lifestyle patterns that produce that result are exactly the ones that show up in blood as elevated fasting insulin, high ApoB, and rising inflammatory markers, years before symptoms become obvious."
-      : "Your quiz result suggests your metabolism has started to drift. Not dramatically, but the gap between metabolic age and chronological age tends to widen, not narrow, without deliberate intervention. The biological signals behind that drift are measurable. And knowing them changes what you do about it."
-    }`)}
-    ${p("I see people in clinic regularly who felt broadly fine, then discovered their Lp(a) was significantly elevated, or their fasting insulin had been quietly climbing for years. The difference between those who caught it and those who didn't wasn't luck. It was the decision to look.")}
-    ${p("The quiz rate for a 30-minute Discovery Core consultation is <strong style=\"color:#2c2a26;\">£97</strong>, a £30 saving on the standard £127 rate. That rate was unlocked when you completed the quiz. Enter code <strong style=\"color:#2c2a26;letter-spacing:.06em;\">QUIZRATE</strong> at the payment step to apply it.")}
-    ${btn("Claim Your £97 Discovery Core, code QUIZRATE →", bookUrl("discovery-quiz"), "#2c2a26", "#f6f1e8")}
-    ${callout("Or go straight to blood", `If you'd rather start with the test than the conversation: the <a href="${SITE}/blood-tests/cardiovascular-risk" style="color:#c8a84b;">Cardiovascular Risk Panel (£349)</a> or the <a href="${SITE}/blood-tests/metabolic-weight" style="color:#c8a84b;">Metabolic Weight Panel (£199)</a> are both available directly, results with GP-reviewed interpretation, no referral needed.`)}
-    ${rule()}
-    ${p("Either way, I'm glad you took the quiz. The awareness itself is worth something. Whatever you decide to do next.")}
-    ${p("<strong>Dr Tosin Taiwo</strong><br><span style=\"font-size:13px;color:#8a8278;\">MBBS · MRCGP · MRCS<br>Founder, Veridian Clinic</span>")}
-    ${rule()}
-    ${p(`<em style="font-size:12px;color:#8a8278;">Questions? Reply to this email directly, I read every message. Or reach us at <a href="mailto:support@veridianclinic.com" style="color:#8a8278;">support@veridianclinic.com</a>.</em>`)}
+    ${p("If your questionnaire raised something you would like to talk through, a Personal Health Review is there when you want it. There is no deadline.")}
+    ${p(QUIZ_RATE)}
+    ${btn("Book your review →", bookUrl("discovery", "questionnaire-email"))}
+    ${p("If you would rather speak to your usual GP, that is a good choice too. Take the areas from your result with you.")}
+    ${p("<strong>Dr Tosin Taiwo</strong>")}
   `;
-  return { subject, html: wrap("Your quiz result gave us a picture. Blood confirms it. Here's what to do next.", body) };
+  return { subject: "If you would like to talk it through", html: wrap("No deadline, and no obligation.", body) };
 }
 
 // ─── Brevo send helper ────────────────────────────────────────────────────────
@@ -359,8 +240,7 @@ const DAY_MS = 86_400_000;
 // The cron runs once a day, so hand over everything due before the run after
 // next. Must stay under Brevo's 3-day scheduledAt limit.
 const HANDOFF_WINDOW_MS = 2.5 * DAY_MS;
-// An email this late is no longer worth sending (the day-12 one says the quiz
-// rate is about to expire), so it is dropped rather than sent out of order.
+// An email this late is no longer worth sending, so it is dropped rather than sent out of order.
 const STALE_MS = 3 * DAY_MS;
 
 type QueuedStep = 3 | 4 | 5;
@@ -368,7 +248,6 @@ type QueuedStep = 3 | 4 | 5;
 interface QueuedQuizEmail {
   email: string;
   firstName: string;
-  band: string;
   step: QueuedStep;
   dueAt: string; // ISO
 }
@@ -376,9 +255,9 @@ interface QueuedQuizEmail {
 const QUEUED_DELAYS: Record<QueuedStep, number> = { 3: 4, 4: 7, 5: 12 };
 
 function buildQueued(q: QueuedQuizEmail): { subject: string; html: string } {
-  if (q.step === 3) return buildEmail3(q.firstName, q.band);
-  if (q.step === 4) return buildEmail4(q.firstName, q.band);
-  return buildEmail5(q.firstName, q.band);
+  if (q.step === 3) return buildEmail3(q.firstName);
+  if (q.step === 4) return buildEmail4(q.firstName);
+  return buildEmail5(q.firstName);
 }
 
 // ─── Public API ───────────────────────────────────────────────────────────────
@@ -391,9 +270,6 @@ function buildQueued(q: QueuedQuizEmail): { subject: string; html: string } {
 export async function scheduleQuizSequence(
   email: string,
   firstName: string,
-  mAge: number,
-  band: string,
-  delta: number,
   withFollowUps = true,
   partner?: Partner,
   scores: QuizScores = {}
@@ -402,7 +278,7 @@ export async function scheduleQuizSequence(
   if (!apiKey) return;
 
   const to = { email, name: firstName || email };
-  const e1 = partner ? buildPartnerEmail(firstName, partner, scores) : buildEmail1(firstName, mAge, band, delta);
+  const e1 = buildEmail1(firstName, scores, partner);
   // Email 1 is the result itself; emails 2-5 are marketing and need their own consent.
   if (!withFollowUps) {
     await sendEmail(apiKey, to, e1.subject, e1.html);
@@ -417,7 +293,7 @@ export async function scheduleQuizSequence(
   const now = Date.now();
   const entries = ([3, 4, 5] as QueuedStep[]).map((step) => {
     const due = now + QUEUED_DELAYS[step] * DAY_MS;
-    const item: QueuedQuizEmail = { email, firstName, band, step, dueAt: new Date(due).toISOString() };
+    const item: QueuedQuizEmail = { email, firstName, step, dueAt: new Date(due).toISOString() };
     return { score: due, member: encryptRecord(item) };
   });
   const [first, ...rest] = entries;

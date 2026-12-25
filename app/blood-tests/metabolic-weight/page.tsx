@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
 
 export const metadata: Metadata = {
   title: { absolute: "Private Metabolic Weight Resistance Blood Test UK | Veridian Clinic" },
   description:
-    "Eating well and exercising but weight won't shift? Fasting insulin, HOMA-IR, adiponectin, uric acid and thyroid: the metabolic panel that explains weight resistance. £199.",
+    `Eating well and exercising but weight won't shift? Fasting insulin, HOMA-IR, adiponectin, uric acid and thyroid: the metabolic panel that explains weight resistance. ${TOTAL["metabolic-weight"]}.`,
   alternates: { canonical: "https://veridianclinic.com/blood-tests/metabolic-weight" },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Metabolic Weight Resistance Blood Test UK | Veridian Clinic",
-    description: "Why won't the weight budge? Insulin resistance, adiponectin, thyroid and metabolic markers tested privately. GP-reviewed written report. £199.",
+    description: `Why won't the weight budge? Insulin resistance, adiponectin, thyroid and metabolic markers tested privately. GP-reviewed written report. ${TOTAL["metabolic-weight"]}.`,
     url: "https://veridianclinic.com/blood-tests/metabolic-weight",
     type: "article",
   },
@@ -52,17 +53,17 @@ export default function MetabolicWeightPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <ClinicalArticleLayout
-      eyebrow="Metabolic weight panel · £199"
+      eyebrow={`Metabolic weight panel · ${TOTAL["metabolic-weight"]}`}
       title="Why won't the weight budge?"
-      intro="You are eating well, exercising regularly, and doing everything right. The weight still isn't moving. This is not a willpower problem. It is a metabolic problem, and the answer is almost always visible in the right blood tests."
+      intro="You are eating well, exercising regularly, and doing everything right. The weight still isn't moving. This is not a willpower problem. There is often more to it, and and blood tests can sometimes help explain it."
       ctas={[
-        { label: "Book Why Won't The Weight Budge? Panel £199", href: bookUrl("metabolic-weight"), variant: "primary" },
-        { label: "Book a Discovery Core consultation first", href: bookUrl("discovery") },
+        { label: `Book Why Won't The Weight Budge? Panel ${TOTAL["metabolic-weight"]}`, href: bookUrl("metabolic-weight"), variant: "primary" },
+        { label: "Book a Personal Health Review first", href: "/discovery-call" },
       ]}
     >
       <h2 className="cg" style={sectionHeading}>The three most common metabolic blocks to weight loss</h2>
       <p style={paragraph}>
-        When a patient comes to clinic frustrated by weight that won't shift despite genuine effort, the answer is almost always one of three things, and none of them are detected by a standard GP blood test.
+        When a patient comes to clinic frustrated by weight that won't shift despite genuine effort, three things are worth checking, and a standard GP blood test may not cover all of them.
       </p>
 
       <div style={{ display: "grid", gap: 14, margin: "20px 0" }}>
@@ -109,12 +110,13 @@ export default function MetabolicWeightPage() {
 
       <h2 className="cg" style={sectionHeading}>What you get back</h2>
       <div style={callout}>
-        <p style={{ fontWeight: 700, color: "var(--fo)", marginBottom: 6 }}>Why Won't The Weight Budge? Panel · £199</p>
+        <p style={{ fontWeight: 700, color: "var(--fo)", marginBottom: 6 }}>Why Won't The Weight Budge? Panel · {TOTAL["metabolic-weight"]}</p>
         <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.75 }}>
           Fasting insulin · HbA1c · HOMA-IR · Uric acid · Lp(a) · Adiponectin · TSH · Full fasting lipid profile<br />
-          GP-reviewed metabolic interpretation · 15 minute results consultation included · No GP referral needed · Results in 3 to 5 working days · £30 Randox phlebotomy fee paid on the day
+          GP-reviewed metabolic interpretation · 15 minute results consultation included · No GP referral needed · Results in 3 to 5 working days
         </p>
       </div>
+      <PanelCost slug="metabolic-weight" />
 
       {/* Related tests */}
       <div style={{ borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 24, marginTop: 8 }}>
@@ -122,8 +124,8 @@ export default function MetabolicWeightPage() {
         <div style={{ display: "grid", gap: 10 }}>
           {[
             { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "Included in this panel" },
-            { href: "/blood-tests/cardiovascular-risk", label: "Cardiovascular Risk Panel", note: "£349" },
-            { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: "£249" },
+            { href: "/blood-tests/cardiovascular-risk", label: "Cardiovascular Risk Panel", note: TOTAL["cardiovascular-risk"] },
+            { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: TOTAL["fatigue-energy"] },
             { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
           ].map((t) => (
             <Link key={t.href} href={t.href} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>

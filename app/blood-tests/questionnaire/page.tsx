@@ -39,6 +39,7 @@ function QuestionnaireForm() {
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
+  const [consent, setConsent] = useState(false);
 
   const [answers, setAnswers] = useState({
     email: "",
@@ -67,13 +68,14 @@ function QuestionnaireForm() {
 
   async function handleSubmit() {
     if (!answers.email) { setError("Please enter your email address so we can match this to your test."); return; }
+    if (!consent) { setError("Please tick the box so we can store your answers."); return; }
     setSubmitting(true);
     setError("");
     try {
       const res = await fetch("/api/blood-test-questionnaire", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...answers, tier }),
+        body: JSON.stringify({ ...answers, tier, consent }),
       });
       if (!res.ok) throw new Error("submission failed");
       setDone(true);
@@ -261,6 +263,10 @@ function QuestionnaireForm() {
               </div>
 
               <div style={{ marginTop: 32, paddingTop: 20, borderTop: "1px solid rgba(0,0,0,.07)" }}>
+                <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: ".84rem", color: "var(--sl2)", lineHeight: 1.7, marginBottom: 16, cursor: "pointer" }}>
+                  <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} style={{ marginTop: 3, minWidth: 18, minHeight: 18, flexShrink: 0 }} />
+                  <span>I agree to Veridian Clinic storing these answers, which are health information, to prepare my results report. See our <a href="/privacy" style={{ textDecoration: "underline" }}>privacy policy</a>.</span>
+                </label>
                 <button
                   onClick={handleSubmit}
                   disabled={submitting || !answers.email}

@@ -3,9 +3,11 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import MobileStickyCTA from "@/components/MobileStickyCTA";
-import { REVIEW_HEADLINE, REVIEW_INTRO, REVIEW_NAME, ReviewBlueprint, ReviewDoctor, ReviewInclusions, ReviewPillars, ReviewQuestions, ReviewSteps, ReviewUses, SafetyNotice, reviewFaqs } from "@/components/ReviewSections";
+import { TotalsNote } from "@/components/PanelCost";
+import { AssessmentPathway, REVIEW_NAME, ReviewBlueprint, ReviewDoctor, ReviewInclusions, ReviewPillars, ReviewQuestions, SafetyNotice, reviewFaqs } from "@/components/ReviewSections";
+import { ReviewBookButton, SiteView } from "@/components/SiteTracking";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl, formatPrice, getPanel } from "@/data/panels";
+import { formatPrice, getPanel, totalPrice } from "@/data/panels";
 
 const rate = formatPrice(getPanel("metabolic-discovery")!);
 
@@ -13,7 +15,7 @@ const rate = formatPrice(getPanel("metabolic-discovery")!);
 // are marketed by direct link only and must not appear on this page.
 const nextSteps = [
   { slug: "metabolic-baseline", name: "Metabolic Baseline", body: "A fuller blood test work-up covering blood sugar, insulin, cholesterol quality, inflammation, liver, kidney and thyroid, with a GP's written interpretation and action plan." },
-  { slug: "longevity-panel", name: "Longevity Panel", body: "Our broadest set of blood tests, with more than 150 markers including hormones and the Omega-3 Index, and a GP-reviewed written interpretation." },
+  { slug: "longevity-panel", name: "Longevity Panel", body: "Our broadest set of blood tests, including hormones and the Omega-3 Index, and a GP-reviewed written interpretation." },
   { slug: "twelve-week-reset", name: "12-Week Metabolic Reset", body: "Twelve weeks of structured support: blood tests, continuous glucose monitoring, fortnightly check-ins and GP reviews." },
 ].map((s) => ({ ...s, panel: getPanel(s.slug)! }));
 
@@ -25,8 +27,7 @@ const testimonials = [
 const faqs = [
   ...reviewFaqs("Randox does not have a clinic in every county, so you may need to travel."),
   { q: "How soon can I be seen?", a: "The booking page shows the appointment times that are available now, including evenings." },
-  { q:"Are your clinical services regulated?", a:"Yes. Registered clinical activities are delivered via ThanksDoc (thanksdoc.co.uk). Veridian Clinic delivers the longevity-focused health optimisation layer, and regulated medical care, including prescribing where indicated, is provided through that registered structure." },
-  { q:"Do you offer medication for weight management or blood sugar control?", a:"Where it is clinically indicated, prescribing pathways may be available through ThanksDoc's registered clinical structure, never as an isolated shortcut and always as part of a structured programme. Any specific treatment is decided with the doctor in consultation, and a prescription is never guaranteed." },
+  { q:"Are your clinical services regulated?", a:"Yes. Registered clinical activities are delivered via ThanksDoc (thanksdoc.co.uk). Veridian Clinic is not itself registered with the Care Quality Commission." },
   { q:"Which conditions, services and medications are not covered?", a:"In line with our regulatory framework through ThanksDoc, we do not provide emergency medical care, NHS referrals, or prescriptions for controlled medications including opioids, benzodiazepines, gabapentinoids, Z-drugs (Zopiclone, Zolpidem, Zaleplon), stimulants, or any Schedule 1-5 controlled substances under the Misuse of Drugs Act 1971. We do not cover pregnancy complications, major trauma, dental problems, patients located outside the UK during consultation, or conditions requiring immediate hospital care." },
   { q:"How do I make a complaint?", a:"As our regulated clinical services are delivered under the ThanksDoc umbrella, complaints regarding regulated medical care should be directed to ThanksDoc at complaints@thanksdoc.co.uk. For concerns about your experience with Veridian Clinic specifically, contact us at support@veridianclinic.com and we will address your concern promptly." },
 ];
@@ -44,7 +45,6 @@ function Stars({ n }: { n: number }) {
 }
 
 export default function HomePage() {
-  const bookHref = bookUrl("discovery", "homepage");
   return (
     <>
       <style>{FONTS + CSS + `
@@ -111,28 +111,38 @@ export default function HomePage() {
           }
         }
       `}</style>
+      <SiteView event="home_view" />
       <Navigation />
       <main>
         {/* Hero */}
         <section className="hero-split">
           <div className="hero-text-col">
-            <p className="lbl">{REVIEW_NAME}</p>
+            <p className="lbl">GP-led metabolic health and healthy ageing</p>
             <div className="rule" />
-            <h1 className="cg" style={{ fontSize: "clamp(2.3rem,4.6vw,3.8rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.12, marginBottom: 20 }}>
-              {REVIEW_HEADLINE}
+            <h1 className="cg" style={{ fontSize: "clamp(2.2rem,4.2vw,3.5rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.12, marginBottom: 16 }}>
+              Private healthcare for the years ahead.
             </h1>
-            <p style={{ fontSize: "1rem", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 24, maxWidth: 560 }}>
-              {REVIEW_INTRO}
+            <p style={{ fontSize: "1rem", color: "var(--sl2)", lineHeight: 1.8, marginBottom: 22, maxWidth: 560 }}>
+              Veridian Clinic brings GP consultations, in-depth blood tests and structured support together, led by Dr Tosin Taiwo, a practising UK GP. Most people start with a Personal Health Review.
             </p>
-            <div className="card-fo" style={{ maxWidth: 560, padding: "24px 26px" }}>
-              <p className="cg" style={{ fontSize: "2.6rem", fontWeight: 500, color: "var(--go)", lineHeight: 1 }}>{rate}</p>
-              <p style={{ fontSize: ".9rem", color: "rgba(246,241,232,.8)", lineHeight: 1.7, margin: "8px 0 16px" }}>
-                Includes your written Personal Health Blueprint. Called Discovery Core on our booking page. UK adults aged 18 and over.
+            <div className="card-fo" style={{ maxWidth: 560, padding: "22px 26px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", justifyContent: "space-between", gap: "4px 16px", marginBottom: 12 }}>
+                <h2 className="cg" style={{ fontSize: "1.5rem", fontWeight: 500, color: "var(--iv)", lineHeight: 1.2 }}>{REVIEW_NAME}</h2>
+                <p className="cg" style={{ fontSize: "1.9rem", fontWeight: 500, color: "var(--go)", lineHeight: 1 }}>{rate}</p>
+              </div>
+              <ul style={{ listStyle: "none", padding: 0, margin: "0 0 16px" }}>
+                {["Health questionnaire and review of results you already have", "30-minute virtual consultation with a GP", "Written Personal Health Blueprint and 90-day plan"].map((x) => (
+                  <li key={x} style={{ fontSize: ".92rem", color: "rgba(246,241,232,.88)", lineHeight: 1.6, padding: "4px 0" }}>{x}</li>
+                ))}
+              </ul>
+              <ReviewBookButton from="homepage" full />
+              <p style={{ fontSize: ".84rem", color: "rgba(246,241,232,.8)", lineHeight: 1.7, marginTop: 14 }}>
+                New blood tests are not included.{" "}
+                <a href="#included" style={{ color: "var(--go)", textDecoration: "underline" }}>See what is and is not included</a>
               </p>
-              <Link href={bookHref} className="btn btn-go btn-full">Book your review →</Link>
             </div>
-            <p style={{ fontSize: ".86rem", color: "var(--sl2)", lineHeight: 1.8, marginTop: 18, maxWidth: 560 }}>
-              With Dr Tosin Taiwo, a practising UK GP. Services run through ThanksDoc&apos;s CQC-registered framework.
+            <p style={{ fontSize: ".84rem", color: "var(--sl2)", lineHeight: 1.75, marginTop: 14, maxWidth: 560 }}>
+              UK adults aged 18 and over. Services run through ThanksDoc&apos;s CQC-registered framework.
             </p>
           </div>
           <div className="hero-img-col">
@@ -140,11 +150,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <ReviewPillars />
-        <ReviewBlueprint />
-        <ReviewUses />
-        <ReviewSteps />
         <ReviewInclusions rate={rate} />
+        <ReviewBlueprint />
+        <AssessmentPathway />
+        <ReviewPillars />
         <ReviewDoctor />
 
         {/* Video testimonials */}
@@ -201,10 +210,11 @@ export default function HomePage() {
                     <strong className="cg" style={{ display: "block", fontSize: "1.4rem", fontWeight: 500, color: "var(--sl)", marginBottom: 4 }}>{s.name}</strong>
                     <span style={{ display: "block", fontSize: ".92rem", color: "var(--sl2)", lineHeight: 1.8 }}>{s.body}</span>
                   </span>
-                  <span style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fo)", whiteSpace: "nowrap" }}>{formatPrice(s.panel)} →</span>
+                  <span style={{ fontSize: "1rem", fontWeight: 600, color: "var(--fo)", whiteSpace: "nowrap" }}>{s.panel.kind === "panel" ? `${totalPrice(s.panel)} total` : formatPrice(s.panel)} →</span>
                 </Link>
               ))}
             </div>
+            <div style={{ marginTop: 18 }}><TotalsNote /></div>
             <div style={{ textAlign: "center", marginTop: 28 }}>
               <Link href="/assessments" className="btn btn-ol">Compare all assessments →</Link>
             </div>
@@ -224,17 +234,17 @@ export default function HomePage() {
               gap: 20,
             }}>
               <div>
-                <p className="lbl" style={{ color: "var(--go2)", marginBottom: 6 }}>Two free quizzes · No account needed</p>
+                <p className="lbl" style={{ color: "var(--go2)", marginBottom: 6 }}>Two free questionnaires, no account needed</p>
                 <h2 className="cg" style={{ fontSize: "clamp(1.5rem,3.5vw,2.4rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.15, margin: 0 }}>
-                  Check your metabolic age, or see if your symptoms fit perimenopause
+                  Take our health questionnaire, or see if your symptoms fit perimenopause
                 </h2>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, maxWidth: "100%" }}>
                 <Link href="/metabolic-quiz" className="btn btn-go" style={{ whiteSpace: "nowrap" }}>
-                  Metabolic age quiz →
+                  Health questionnaire →
                 </Link>
                 <Link href="/perimenopause-quiz" className="btn btn-ol-lt" style={{ whiteSpace: "nowrap" }}>
-                  Perimenopause quiz →
+                  Perimenopause questionnaire →
                 </Link>
               </div>
             </div>
@@ -252,7 +262,7 @@ export default function HomePage() {
                 <h2 className="cg" style={{ fontSize: "clamp(1.7rem,3.8vw,2.7rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.2, marginBottom: 10 }}>Longevity science, translated.</h2>
                 <p style={{ fontSize: ".95rem", color: "rgba(246,241,232,.65)", lineHeight: 1.9, maxWidth: 580 }}>Weekly metabolic health insight and practical next steps from Veridian Clinic.</p>
               </div>
-              <LeadCaptureForm source="homepage-newsletter" title="Join the newsletter" subtitle="Weekly metabolic health insight, longevity thinking, and practical next steps from Veridian Clinic." ctaLabel="Join the Newsletter →" buttonClassName="btn btn-go btn-full" compact />
+              <LeadCaptureForm source="homepage-newsletter" title="Join the newsletter" subtitle="Weekly notes on metabolic health and healthy ageing, with practical next steps from Veridian Clinic." ctaLabel="Join the Newsletter →" buttonClassName="btn btn-go btn-full" compact />
             </div>
           </div>
         </section>
@@ -263,7 +273,7 @@ export default function HomePage() {
             <h2 className="cg" style={{ fontSize: "clamp(1.8rem,4vw,2.6rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.25, marginBottom: 24 }}>
               Book your review for {rate}
             </h2>
-            <Link href={bookHref} className="btn btn-go">Book your review →</Link>
+            <ReviewBookButton from="homepage" />
           </div>
         </section>
 

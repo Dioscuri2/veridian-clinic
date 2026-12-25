@@ -98,7 +98,7 @@ export default function ApoBVsLDLPage() {
         heroAlt="Lipoprotein particles in blood plasma ApoB cardiovascular risk visualization"
         ctas={[
           { href: "/blood-tests", label: "See our cardiovascular blood tests →" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "secondary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "secondary" },
           { href: "/metabolic-reset-guide", label: "Get the 21-Day Reset Guide £19.99", variant: "tertiary" },
         ]}
       >

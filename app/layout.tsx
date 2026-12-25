@@ -3,6 +3,13 @@ import CookieConsent from "@/components/CookieConsent";
 import Analytics from "@/components/Analytics";
 import AOSInit from "@/components/AOSInit";
 import AvaChat from "@/components/AvaChat";
+import { DRAW_FEE_PENCE, getPanel } from "@/data/panels";
+
+/** Structured-data price: the total the patient pays, matching the page. */
+const offer = (slug: string) => {
+ const p = getPanel(slug)!;
+ return { "@type": "Offer", price: String((p.pricePence + (p.kind === "panel" ? DRAW_FEE_PENCE : 0)) / 100), priceCurrency: "GBP" };
+};
 
 export const metadata: Metadata = {
  metadataBase: new URL("https://veridianclinic.com"),
@@ -16,7 +23,7 @@ export const metadata: Metadata = {
  openGraph: {
  type: "website", locale: "en_GB", url: "https://veridianclinic.com", siteName: "Veridian Clinic",
  title: "Veridian Clinic | Longevity & Metabolic Health",
- description: "Understand what's driving your weight, energy, and long-term health then fix it.",
+ description: "Private GP-led reviews and blood tests for your metabolic health and healthy ageing.",
  images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
  },
  twitter: { card: "summary_large_image", title: "Veridian Clinic", description: "Advanced biomarker testing, CGM, and personalised optimisation plans.", images: ["/og-image.jpg"] },
@@ -31,11 +38,11 @@ const schema = {
  url: "https://veridianclinic.com",
  medicalSpecialty: ["Metabolic Health","Longevity Medicine","Preventive Medicine"],
  availableService: [
-  { "@type": "MedicalProcedure", name: "Discovery Core Consultation", offers: { "@type": "Offer", price: "127", priceCurrency: "GBP" } },
- { "@type": "MedicalProcedure", name: "Energy & Fatigue", offers: { "@type": "Offer", price: "249", priceCurrency: "GBP" } },
- { "@type": "MedicalProcedure", name: "Metabolic Baseline", offers: { "@type": "Offer", price: "595", priceCurrency: "GBP" } },
- { "@type": "MedicalProcedure", name: "Longevity Panel", offers: { "@type": "Offer", price: "795", priceCurrency: "GBP" } },
- { "@type": "MedicalProcedure", name: "12-Week Metabolic Reset", offers: { "@type": "Offer", price: "1895", priceCurrency: "GBP" } },
+  { "@type": "MedicalProcedure", name: "Personal Health Review", offers: offer("metabolic-discovery") },
+ { "@type": "MedicalProcedure", name: "Energy & Fatigue", offers: offer("fatigue-energy") },
+ { "@type": "MedicalProcedure", name: "Metabolic Baseline", offers: offer("metabolic-baseline") },
+ { "@type": "MedicalProcedure", name: "Longevity Panel", offers: offer("longevity-panel") },
+ { "@type": "MedicalProcedure", name: "12-Week Metabolic Reset", offers: offer("twelve-week-reset") },
  ],
 };
 

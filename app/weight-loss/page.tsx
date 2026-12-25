@@ -5,7 +5,6 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl } from "@/data/panels";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -41,8 +40,8 @@ const STOP_CONTENT: Record<StopReason, { title: string; body: string; extra?: st
   pregnancy: {
     title: "This treatment is not safe during pregnancy or breastfeeding.",
     body: "Prescription weight management medicines must not be used if you are pregnant, breastfeeding, or planning to conceive. Please speak to your GP or midwife about safe options.",
-    cta: "Book a GP discovery call instead",
-    ctaHref: bookUrl("discovery"),
+    cta: "Book a Personal Health Review instead",
+    ctaHref: "/discovery-call",
   },
   thyroid: {
     title: "We are unable to prescribe this medicine for you.",
@@ -53,8 +52,8 @@ const STOP_CONTENT: Record<StopReason, { title: string; body: string; extra?: st
   pancreatitis: {
     title: "We need to assess your pancreatic history further.",
     body: "A history of acute or chronic pancreatitis is a contraindication for these medicines. This does not mean treatment is impossible, but it requires a careful clinical assessment before any prescription.",
-    cta: "Book a GP discovery call to discuss",
-    ctaHref: bookUrl("discovery"),
+    cta: "Book a Personal Health Review to discuss",
+    ctaHref: "/discovery-call",
   },
   type1: {
     title: "These medicines are not prescribed for type 1 diabetes.",
@@ -78,8 +77,8 @@ const STOP_CONTENT: Record<StopReason, { title: string; body: string; extra?: st
     title: "Weight loss medication is not the right support here.",
     body: "Weight loss medicines are not safe or appropriate alongside an eating disorder, current or past, because they work by suppressing appetite and that can make things considerably worse. This is not a judgement and it is not the end of the road. Support exists, and it does help.",
     extra: "Beat runs a free confidential helpline on 0808 801 0677, and there is support online at beateatingdisorders.org.uk. Your GP can also refer you to specialist services, and that is a conversation worth having.",
-    cta: "Book a GP discovery call to talk it through",
-    ctaHref: bookUrl("discovery"),
+    cta: "Book a Personal Health Review to talk it through",
+    ctaHref: "/discovery-call",
   },
 };
 
@@ -246,8 +245,8 @@ const LOWER_THRESHOLD_ETHNICITIES = ["south-asian", "chinese", "other-asian", "m
 const OUTCOME_SUMMARY: Record<Outcome, string> = {
   glp1: "passes triage, higher licence threshold met",
   orlistat: "below the higher licence threshold, oral route to discuss",
-  discovery: "below every weight loss medicine threshold, Discovery Core offered",
-  low: "BMI in the healthy range, not appropriate, Discovery Core offered",
+  discovery: "below every weight loss medicine threshold, Personal Health Review offered",
+  low: "BMI in the healthy range, not appropriate, Personal Health Review offered",
 };
 
 function calcBmi(a: Answers): number {
@@ -717,10 +716,10 @@ function WlQuiz() {
           </p>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 24 }}>
             {isLow
-              ? "If your weight, your energy or your appetite still does not feel right, that is worth taking seriously. Discovery Core is a GP consultation that starts from the metabolic picture rather than the scales, and it can point to what is actually going on."
+              ? "If your weight, your energy or your appetite still does not feel right, that is worth taking seriously. A Personal Health Review is a GP consultation that starts from the metabolic picture rather than the scales, and it can point to what is actually going on."
               : "A metabolic assessment is the more useful next step. Looking at insulin, thyroid, hormones and inflammation gives Dr Tosin a far more precise picture of what is driving weight resistance for you, and what will actually shift it."}
           </p>
-          <Link href={bookUrl("discovery")} className="btn btn-fo" style={{ display: "inline-block", marginBottom: 12 }}>Book a GP Discovery Core, £127</Link>
+          <Link href="/discovery-call" className="btn btn-fo" style={{ display: "inline-block", marginBottom: 12 }}>Book a Personal Health Review, £127</Link>
           <br />
           <Link href="/assessments" style={{ fontSize: ".82rem", color: "var(--sl2)", textDecoration: "underline" }}>View metabolic blood panels instead</Link>
           <p style={{ fontSize: ".74rem", color: "var(--sl3)", marginTop: 20, lineHeight: 1.7 }}>
@@ -759,14 +758,13 @@ function WlQuiz() {
           The next step is a 15-minute private consultation with Dr Tosin. As you have completed the triage check, your consultation is at the reduced rate.
         </p>
         <div className="card" style={{ textAlign: "left", marginBottom: 24 }}>
-          <p style={{ fontSize: ".7rem", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--go)", marginBottom: 12 }}>Your quiz rate consultation includes</p>
+          <p style={{ fontSize: ".7rem", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--go)", marginBottom: 12 }}>Your consultation includes</p>
           {[
             "Full medical history and safety review",
             "Independent verification of your height and weight",
-            isOrlistat ? "Review of the options licensed at your BMI" : "Treatment selection based on your history and profile",
-            "Dose titration plan and what to expect",
-            "Side effect management and monitoring schedule",
-            "Private prescription if clinically appropriate",
+            "Your options, based on your history",
+            "What is clinically appropriate for you, and what is not",
+            "Follow-up and monitoring, if you need it",
             "Written post-consultation summary",
           ].map(item => (
             <div key={item} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "5px 0", borderBottom: "1px solid rgba(0,0,0,.05)" }}>
@@ -779,9 +777,9 @@ function WlQuiz() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
             <div>
               <p style={{ fontSize: ".7rem", color: "rgba(246,241,232,.55)", fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: 2 }}>Quiz rate</p>
-              <p style={{ fontSize: "2rem", fontWeight: 800, color: "var(--iv)", lineHeight: 1 }}>£48 <span style={{ fontSize: ".9rem", fontWeight: 400, color: "rgba(246,241,232,.5)" }}>was £60</span></p>
+              <p style={{ fontSize: "2rem", fontWeight: 800, color: "var(--iv)", lineHeight: 1 }}>£48 <span style={{ fontSize: ".9rem", fontWeight: 400, color: "rgba(246,241,232,.7)" }}>standard price £60</span></p>
             </div>
-            <p style={{ fontSize: ".78rem", color: "rgba(246,241,232,.6)", lineHeight: 1.6, maxWidth: 200 }}>15-minute virtual consultation. Private prescription pathway if appropriate.</p>
+            <p style={{ fontSize: ".78rem", color: "rgba(246,241,232,.6)", lineHeight: 1.6, maxWidth: 200 }}>15-minute video consultation.</p>
           </div>
         </div>
         <Link href="/weight-loss/consultation?quiz=1" className="btn btn-go" style={{ display: "block", textAlign: "center", width: "100%", boxSizing: "border-box" }}>
@@ -923,14 +921,14 @@ export default function WeightLossPage() {
             <div className="sh text-center">
               <p className="lbl">Simple process</p>
               <div className="rule rule-c" />
-              <h2 className="cg sh-title">From eligibility check to treatment</h2>
+              <h2 className="cg sh-title">How it works</h2>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 2 }}>
               {[
-                { n: "01", t: "Eligibility check", d: "Complete the free check above, up to 8 short questions. It screens for the main contraindications and calculates your BMI against the licensed thresholds. No commitment required." },
-                { n: "02", t: "Book consultation", d: "Book your 15-minute virtual consultation with Dr Tosin. £48 at the quiz rate. He reviews your case and selects the right medicine." },
-                { n: "03", t: "Prescription", d: "If appropriate, Dr Tosin issues a private prescription. You collect from any UK pharmacy or use a registered online pharmacy." },
-                { n: "04", t: "Ongoing support", d: "Monitoring appointments available as you titrate your dose. Dr Tosin is available for review as your treatment progresses." },
+                { n: "01", t: "Eligibility check", d: "Complete the free check above, 10 short questions. It screens for the main contraindications and calculates your BMI against the licensed thresholds. No commitment required." },
+                { n: "02", t: "Book consultation", d: "Book your 15-minute virtual consultation with Dr Tosin. £48 at the quiz rate. He reviews your case with you and explains your options." },
+                { n: "03", t: "A clear answer", d: "You are told what is and is not clinically appropriate for you, and why. A prescription is never guaranteed." },
+                { n: "04", t: "Follow-up", d: "You receive a written summary, and follow-up appointments are available if you need them." },
               ].map((step, i) => (
                 <div key={step.n} style={{ padding: "clamp(24px,4vw,36px)", background: i === 1 ? "var(--fo)" : "var(--iv)", borderRight: i < 3 ? "1px solid var(--iv2)" : "none" }}>
                   <p style={{ fontSize: ".62rem", fontWeight: 700, letterSpacing: ".28em", color: i === 1 ? "var(--go2)" : "var(--go)", marginBottom: 10 }}>{step.n}</p>

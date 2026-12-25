@@ -68,7 +68,7 @@ export default function LeptinResistancePage() {
         ctas={[
           { href: bookUrl("metabolic-weight"), label: "See what the Why Won't The Weight Budge? panel measures →" },
           { href: "/blog/fast-insulin", label: "Read: fasting insulin, the earlier signal →", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <p style={paragraph}>

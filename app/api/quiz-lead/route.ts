@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
     }
     if (!saved.ok) console.error("quiz-lead: lead store save failed");
 
-    scheduleQuizSequence(email, firstName, mAge, band, delta, marketing, partner, domainScores).catch(() =>
+    scheduleQuizSequence(email, firstName, marketing, partner, domainScores).catch(() =>
       pingDiscord("⚠️ A quiz email sequence failed to schedule. Check the Railway logs for /api/quiz-lead."),
     );
 

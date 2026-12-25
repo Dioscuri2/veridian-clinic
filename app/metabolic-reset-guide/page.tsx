@@ -3,7 +3,6 @@ import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl } from "@/data/panels";
 
 const WHAT_IS_INSIDE = [
   { title: "PERC Framework", body: "Four pillars Prepare, Eat & Eliminate, Reset, Condition giving you a structured mental model before you change a single habit." },
@@ -201,13 +200,13 @@ export default function MetabolicResetGuidePage() {
               className="cg"
               style={{ fontSize: "clamp(1.7rem,3.8vw,2.5rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.25, marginBottom: 16 }}
             >
-              The Metabolic Baseline gives you the full clinical picture.
+              If you want to look further
             </h2>
             <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.95, marginBottom: 28, maxWidth: 560, margin: "0 auto 28px" }}>
-              The Baseline Assessment includes a 9-marker blood panel, GP clinical interpretation, and a written action plan going beyond the guide into real diagnostic clarity.
+              The Baseline Assessment is a broad blood panel with a written GP interpretation and an action plan, for people who want to look further. You may not need it.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <a href={bookUrl("discovery")} className="btn btn-fo">Book a Discovery Core →</a>
+              <a href="/discovery-call" className="btn btn-fo">Book a Personal Health Review →</a>
               <a href="/assessments" className="btn btn-ol">Compare All Pathways</a>
             </div>
           </div>

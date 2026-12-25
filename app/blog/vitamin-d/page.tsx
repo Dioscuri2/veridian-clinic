@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "Vitamin D Test UK What Optimal Really Means and Why Most People Are Short | Veridian Clinic" },
@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     "vitamin D dementia risk UK",
     "low vitamin D UK adults",
     "private vitamin D GP UK",
-    "vitamin D biological ageing",
     "vitamin D immune function UK",
   ],
 };
@@ -86,7 +85,7 @@ const faqSchema = {
       name: "Can I get a vitamin D test privately in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Vitamin D (25-OH) is included in Veridian Clinic's Fatigue and Energy Panel (£249) alongside thyroid, ferritin, fasting insulin, and B12, and in the Longevity Panel (£795) as part of a 150+ marker assessment. Tests can be arranged via a walk-in partner laboratory or nurse home visit. Results are reviewed by a GP and returned with a written clinical interpretation.",
+        text: `Yes. Vitamin D (25-OH) is included in Veridian Clinic's Fatigue and Energy Panel (${TOTAL["fatigue-energy"]}) alongside thyroid, ferritin, fasting insulin, and B12, and in the Longevity Panel (${TOTAL["longevity-panel"]}) too. Those prices are totals, including the clinic blood draw fee. Blood is taken from a vein at a Randox clinic. Results are reviewed by a GP and returned with a written clinical interpretation.`,
       },
     },
     {
@@ -94,7 +93,7 @@ const faqSchema = {
       name: "Does vitamin D supplementation actually slow biological ageing?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Research on this is ongoing. A larger randomised trial found that correcting vitamin D deficiency in deficient participants was associated with slowing of epigenetic, biological ageing by approximately 2.6 years compared to placebo. Studies using Mendelian randomisation have also found links between genetically lower vitamin D status and higher all-cause mortality and dementia risk. These are associations from research, not clinical guarantees, but the direction of evidence is consistent.",
+        text: "This has not been established. Some trials report small changes in laboratory measures of ageing with vitamin D, but those measures are still being validated and do not show that anyone lives longer or stays healthier. The clear reason to correct a deficiency is bone and muscle health.",
       },
     },
   ],
@@ -112,14 +111,14 @@ export default function VitaminDPage() {
         title="Vitamin D isn't really a vitamin, and that changes everything"
         intro="Most people think of vitamin D as a supplement you take in winter. It is, in fact, a steroid hormone that enters the nucleus of your cells and regulates around 1,000 genes, roughly 5% of the entire human genome. Around 70% of UK adults are below optimal. The damage is slow, invisible, and cumulative. Here is what that means for long-term health, and what private testing reveals that a standard NHS panel won't."
         ctas={[
-          { href: bookUrl("fatigue-energy"), label: "Book Fatigue and Energy Panel £249, includes vitamin D →" },
-          { href: bookUrl("longevity-panel"), label: "Book Longevity Panel 150+ markers £795", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: bookUrl("fatigue-energy"), label: `Book Fatigue and Energy Panel ${TOTAL["fatigue-energy"]}, includes vitamin D →` },
+          { href: bookUrl("longevity-panel"), label: `Book Longevity Panel ${TOTAL["longevity-panel"]}`, variant: "secondary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <div style={callout}>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-            <strong style={{ color: "var(--fo)" }}>Clinical bottom line:</strong> vitamin D is a steroid hormone regulating around 5% of the human genome. Roughly 70% of UK adults are below optimal due to structural factors that have nothing to do with diet. Low status is linked to higher all-cause mortality, elevated dementia risk, and faster biological ageing, but it is entirely correctable once measured.
+            <strong style={{ color: "var(--fo)" }}>Clinical bottom line:</strong> vitamin D is a steroid hormone regulating around 5% of the human genome. Roughly 70% of UK adults are below optimal due to structural factors that have nothing to do with diet. Low status is linked to higher all-cause mortality and dementia risk in population studies, which cannot show that it is the cause. Deficiency is simple to measure and correct.
           </p>
         </div>
 
@@ -164,7 +163,7 @@ export default function VitaminDPage() {
           In these analyses, genetically lower vitamin D status has been linked to higher all-cause mortality and to roughly 50% higher risk of dementia. The dementia association is biologically plausible: vitamin D receptors are expressed throughout the brain, and the hormone plays a role in neurotrophic factor production, neuroinflammation regulation, and the clearance of amyloid. Vitamin D deficiency in early life has been linked to higher rates of autoimmune conditions, and in adults to impaired immune surveillance and greater susceptibility to respiratory infections.
         </p>
         <p style={paragraph}>
-          On the ageing side, a well-designed randomised trial found that correcting vitamin D deficiency in deficient participants over a period of two years was associated with slowing of epigenetic, biological ageing by approximately 2.6 years compared to placebo. Epigenetic ageing measures, sometimes called biological clocks, are one of the more reliable current proxies for the pace of cellular ageing. A two-year slowing is a meaningful effect, comparable to what has been observed with some lifestyle interventions.
+          On ageing itself, the evidence is not settled. Some trials report small changes in laboratory measures of ageing with vitamin D, but those measures are still being validated and do not show that anyone lives longer or stays healthier.
         </p>
 
         <h2 className="cg" style={sectionHeading}>Who should consider private vitamin D testing in the UK</h2>
@@ -193,7 +192,7 @@ export default function VitaminDPage() {
 
         <div style={callout}>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> vitamin D is included in the Fatigue and Energy Panel (£249) alongside thyroid function, ferritin, fasting insulin, and vitamin B12, and in the Longevity Panel (£795) as part of a 150+ marker assessment. Both panels include a GP-written interpretation of where your level sits relative to optimal ranges rather than just the standard lab reference range.
+            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> vitamin D is included in the Fatigue and Energy Panel ({TOTAL["fatigue-energy"]}) alongside thyroid function, ferritin, fasting insulin, and vitamin B12, and in the Longevity Panel ({TOTAL["longevity-panel"]}) too. Both panels include a GP-written interpretation of where your level sits relative to optimal ranges rather than just the standard lab reference range.
           </p>
         </div>
 
@@ -214,7 +213,7 @@ export default function VitaminDPage() {
             },
             {
               q: "Does vitamin D supplementation slow biological ageing?",
-              a: "A well-designed randomised trial found that correcting vitamin D deficiency was associated with slowing epigenetic, biological ageing by approximately 2.6 years in deficient participants. Mendelian randomisation studies have linked genetically lower vitamin D to higher all-cause mortality and roughly 50% higher dementia risk. These are associations from research, not clinical guarantees, but the direction of evidence is consistent across multiple well-designed studies.",
+              a: "This has not been established. Some trials report small changes in laboratory measures of ageing with vitamin D, but those measures are still being validated and do not show that anyone lives longer or stays healthier. The clear reason to correct a deficiency is bone and muscle health.",
             },
           ].map(({ q, a }) => (
             <div key={q} style={{ borderTop: "1px solid rgba(44,42,38,.08)", paddingTop: 16 }}>
@@ -227,7 +226,7 @@ export default function VitaminDPage() {
         <ul className="chk">
           <li>Vitamin D3 converts to a steroid hormone regulating around 1,000 genes, roughly 5% of the human genome.</li>
           <li>Around 70% of UK adults are below optimal due to latitude, indoor work, age, and body composition, not diet.</li>
-          <li>Low vitamin D status is linked to higher all-cause mortality, roughly 50% higher dementia risk, and faster biological ageing in population research.</li>
+          <li>Low vitamin D status is linked to higher all-cause mortality, and higher dementia risk in population research, which cannot show cause.</li>
           <li>NHS normal (above 50 nmol/L) is a disease-prevention threshold; the optimal range for health is broadly 100 to 150 nmol/L.</li>
           <li>Supplementation requires testing before and after to confirm the dose is working, due to significant genetic variation in conversion efficiency.</li>
         </ul>
@@ -240,7 +239,7 @@ export default function VitaminDPage() {
           {" · "}
           <Link href="/blood-tests/fatigue-energy" style={{ color: "var(--go)", textDecoration: "underline" }}>Private Fatigue and Energy Blood Test UK</Link>
           {" · "}
-          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Longevity Panel 150+ markers</Link>
+          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Longevity Panel</Link>
         </p>
       </ClinicalArticleLayout>
     </>

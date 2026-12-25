@@ -62,15 +62,15 @@ export async function sendGuideEmail({ email, name, downloadUrl }: GuideEmailPar
             <li>Rapid Reset Protocol for recovering from a slip in 24 to 48 hours</li>
           </ul>
 
-          <!-- Discovery call nudge -->
+          <!-- Personal Health Review nudge -->
           <table cellpadding="0" cellspacing="0" width="100%" style="background:#f6f1e8;border-left:3px solid #c8a84b;margin-bottom:28px;">
             <tr><td style="padding:20px 22px;">
               <p style="margin:0 0 8px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2c2a26;">Ready for the clinical layer?</p>
               <p style="margin:0 0 14px;font-size:.88rem;color:#5a534a;line-height:1.85;">
-                The guide gives you the framework. Discovery Core is where Dr Taiwo reviews your specific picture (your symptoms, history and numbers) and identifies your most important clinical levers.
+                The guide gives you the framework. In a Personal Health Review a GP goes through your own symptoms, history and results with you, and writes you a 90-day plan.
               </p>
               <a href="${bookUrl("discovery")}" style="font-size:.85rem;font-weight:600;color:#2c2a26;text-decoration:underline;">
-                Book My Discovery Core →
+                Book My Personal Health Review →
               </a>
             </td></tr>
           </table>

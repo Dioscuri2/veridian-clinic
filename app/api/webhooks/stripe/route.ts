@@ -59,10 +59,8 @@ export async function POST(request: NextRequest) {
         await sendDiscoveryIntakeEmail({ email, name });
       }
       await pingDiscord(
-        `📞 **Discovery call PAID, Veridian Clinic**\n` +
+        `📞 **Personal Health Review PAID, Veridian Clinic**\n` +
         `**Amount:** ${amountGBP}\n` +
-        `**Patient:** ${name || "-"}\n` +
-        `**Email:** ${email || "-"}\n` +
         `\nIntake email sent to patient. Schedule call in ThanksDoc.`
       );
     }
@@ -76,10 +74,7 @@ export async function POST(request: NextRequest) {
       }
       await pingDiscord(
         `💳 **Blood test PAID, Veridian Clinic**\n` +
-        `**Panel:** ${tier}\n` +
         `**Amount:** ${amountGBP}\n` +
-        `**Patient:** ${name || "-"}\n` +
-        `**Email:** ${email || "-"}\n` +
         `**Stripe session:** ${session.id}\n` +
         `\n⚠️ Action: contact patient within 24h to arrange collection. Randox order details in notification email.`
       );
@@ -94,11 +89,9 @@ export async function POST(request: NextRequest) {
         await sendDiscoveryIntakeEmail({ email, name });
       }
       await pingDiscord(
-        `💉 **Weight Loss Consultation PAID, Veridian Clinic**\n` +
+        `**Consultation PAID, Veridian Clinic**\n` +
         `**Rate:** ${rateLabel}\n` +
         `**Amount:** ${amountGBP}\n` +
-        `**Patient:** ${name || "-"}\n` +
-        `**Email:** ${email || "-"}\n` +
         `\nAction: contact patient to schedule 50-min virtual consultation. Intake email sent.`
       );
     }

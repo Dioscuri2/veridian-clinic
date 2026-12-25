@@ -303,7 +303,7 @@ export default function IntakePage() {
                       <label htmlFor="booked-for" style={{ display: "block", fontSize: ".95rem", fontWeight: 600, color: "var(--iv)", marginBottom: 7 }}>What have you booked? *</label>
                       <select id="booked-for" required value={bookedFor} onChange={e => setBookedFor(e.target.value)} style={darkField}>
                         <option value="" style={{ color: "#131f2e" }}>Select...</option>
-                        {BOOKED_FOR.map(b => <option key={b} value={b} style={{ color: "#131f2e" }}>{b === REVIEW_BOOKING ? `${b} (also called Discovery Core)` : b}</option>)}
+                        {BOOKED_FOR.map(b => <option key={b} value={b} style={{ color: "#131f2e" }}>{b}</option>)}
                       </select>
                     </div>
 

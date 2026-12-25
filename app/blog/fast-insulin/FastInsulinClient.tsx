@@ -344,7 +344,7 @@ export default function FastInsulinClient() {
           </p>
         </LuxeSection>
 
-        <LuxeSection eyebrow="The Science" title="Hyperinsulinemia, Kraft curves, and the biological age penalty">
+        <LuxeSection eyebrow="The Science" title="Hyperinsulinemia and Kraft curves">
           <p>
             Hyperinsulinemia simply means insulin levels are inappropriately high relative to the metabolic task at hand. It is often the
             earliest detectable stage of insulin resistance. Dr Joseph Kraft demonstrated decades ago that many people with normal glucose
@@ -362,9 +362,8 @@ export default function FastInsulinClient() {
             fat storage, and reflects a system becoming less metabolically flexible.
           </p>
           <p>
-            I think of this as a biological age penalty. You may be chronologically 38, 44, or 51, but if your insulin dynamics resemble someone
-            much further along the cardiometabolic disease curve, your tissues are paying interest on that mismatch. The cost shows up as reduced
-            resilience, poorer body composition, less stable energy, and greater downstream vascular risk.
+            Raised insulin with normal glucose is linked in research with higher cardiometabolic risk. It is one piece of the picture, not a diagnosis,
+            and it is best read alongside your waist measurement, blood pressure, cholesterol and family history.
           </p>
         </LuxeSection>
 

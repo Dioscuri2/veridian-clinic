@@ -63,7 +63,7 @@ function ConsultationContent() {
               <em style={{ fontStyle: "italic", color: "var(--go)" }}>with Dr Tosin</em>
             </h1>
             <p style={{ fontSize: ".96rem", color: "rgba(246,241,232,.7)", lineHeight: 1.9, maxWidth: 560 }}>
-              A focused 15-minute clinical assessment for adults seeking medical help with their weight. Dr Tosin reviews your case, verifies your measurements, and issues a private prescription only where it is clinically appropriate.
+              A focused 15-minute clinical assessment for adults seeking medical help with their weight. Dr Tosin reviews your case, verifies your measurements, and explains what is and is not clinically appropriate for you.
             </p>
           </div>
         </section>
@@ -77,10 +77,9 @@ function ConsultationContent() {
               <h2 className="cg" style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--fo)", marginBottom: 20 }}>What this consultation covers</h2>
               {[
                 { title: "Full medical history review", detail: "Dr Tosin reviews your weight history, medical conditions, current medications, and relevant family history before any prescribing decision." },
-                { title: "Treatment selection", detail: "Where treatment is appropriate, Dr Tosin selects it with you based on your diabetes status, other conditions, and personal profile." },
+                { title: "Your options", detail: "What could help, including changes that do not involve medicine, based on your history and preferences." },
                 { title: "Safety and contraindication check", detail: "Comprehensive review of all contraindications including thyroid history, pancreatitis, kidney function, and interactions with your current medicines." },
-                { title: "Dose titration plan", detail: "A clear, personalised plan for starting dose and escalation schedule, including what to expect at each stage and how to manage side effects." },
-                { title: "Private prescription", detail: "If clinically appropriate, Dr Tosin issues a private prescription you can take to any registered UK pharmacy or an online pharmacy." },
+                { title: "A clear answer", detail: "What is clinically appropriate for you and why. A prescription is never guaranteed." },
                 { title: "Written clinical summary", detail: "A written post-consultation summary with your agreed plan, monitoring schedule, and when to return for review." },
               ].map(item => (
                 <div key={item.title} style={{ display: "flex", gap: 12, padding: "12px 0", borderBottom: "1px solid rgba(0,0,0,.06)" }}>
@@ -108,7 +107,7 @@ function ConsultationContent() {
                   <p style={{ fontSize: ".7rem", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: "rgba(246,241,232,.5)", marginBottom: 4 }}>{priceLabel}</p>
                   <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
                     <span style={{ fontSize: "2.4rem", fontWeight: 800, color: "var(--iv)", lineHeight: 1 }}>{price}</span>
-                    {quizRate && <span style={{ fontSize: ".88rem", color: "rgba(246,241,232,.4)", textDecoration: "line-through" }}>£60</span>}
+                    {quizRate && <span style={{ fontSize: ".88rem", color: "rgba(246,241,232,.7)" }}>standard price £60</span>}
                   </div>
                   <p style={{ fontSize: ".76rem", color: "rgba(246,241,232,.55)", marginTop: 4 }}>15-minute virtual consultation · Video call</p>
                 </div>
@@ -152,7 +151,7 @@ function ConsultationContent() {
                 {!quizRate && (
                   <div style={{ marginTop: 18, padding: "12px 14px", background: "var(--iv2)", borderLeft: "2px solid var(--go)" }}>
                     <p style={{ fontSize: ".76rem", color: "var(--sl2)", lineHeight: 1.6 }}>
-                      Complete the <Link href="/weight-loss#quiz" style={{ color: "var(--fo)", fontWeight: 700, textDecoration: "underline" }}>free eligibility quiz</Link> to unlock the £48 quiz rate.
+                      Complete the <Link href="/weight-loss#quiz" style={{ color: "var(--fo)", fontWeight: 700, textDecoration: "underline" }}>free eligibility quiz</Link> first and the consultation is £48.
                     </p>
                   </div>
                 )}

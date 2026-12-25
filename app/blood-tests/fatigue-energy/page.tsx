@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
 
 export const metadata: Metadata = {
   title: { absolute: "Private Fatigue Blood Test UK: Thyroid, Insulin & Iron Panel | Veridian Clinic" },
   description:
-    "A private fatigue blood test in the UK that goes beyond standard GP screening. Thyroid (including TPO antibodies), fasting insulin, ferritin with full iron studies, uric acid, B12, folate, vitamin D and CRP. GP-reviewed written interpretation. £249.",
+    `A private fatigue blood test in the UK that goes beyond standard GP screening. Thyroid (including TPO antibodies), fasting insulin, ferritin with full iron studies, uric acid, B12, folate, vitamin D and CRP. GP-reviewed written interpretation. ${TOTAL["fatigue-energy"]}.`,
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/fatigue-energy",
   },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Fatigue Blood Test UK: Thyroid, Insulin & Iron Panel | Veridian Clinic",
     description:
-      "Private fatigue and energy blood testing in the UK. Thyroid including TPO antibodies, fasting insulin, ferritin, uric acid, B12 and vitamin D interpreted by a GP. £249.",
+      `Private fatigue and energy blood testing in the UK. Thyroid including TPO antibodies, fasting insulin, ferritin, uric acid, B12 and vitamin D interpreted by a GP. ${TOTAL["fatigue-energy"]}.`,
     url: "https://veridianclinic.com/blood-tests/fatigue-energy",
     type: "article",
   },
@@ -70,7 +71,7 @@ export default function FatigueEnergyPage() {
         title="Tired of being told you&apos;re fine? Private fatigue &amp; energy blood test UK"
         intro="The most frustrating clinical experience is persistent fatigue paired with a normal blood test. It is also, in our experience, one of the most common. Standard GP panels test for anaemia and gross thyroid failure. They do not test for the markers that explain the majority of cases: subclinical thyroid dysfunction, functional iron deficiency, early insulin resistance, and the mitochondrial contributors that most primary care panels omit entirely."
         ctas={[
-          { href: bookUrl("fatigue-energy"), label: "Book Fatigue & Energy Panel £249 →" },
+          { href: bookUrl("fatigue-energy"), label: `Book Fatigue & Energy Panel ${TOTAL["fatigue-energy"]} →` },
         ]}
       >
         <p style={paragraph}>
@@ -78,7 +79,7 @@ export default function FatigueEnergyPage() {
         </p>
 
         <p style={paragraph}>
-          There is one fatigue panel at Veridian, not a ladder of them. We previously offered a smaller entry-level screen alongside this one, and we withdrew it because it left out the markers that most often change our clinical advice: fasting insulin, C-peptide, vitamin D, both thyroid antibody types, full iron studies and cystatin C among them. A thinner investigation for a fatigue that has already been investigated once and missed is not a saving for the patient. Everything below is in the single £249 panel.
+          There is one fatigue panel at Veridian, not a ladder of them. We previously offered a smaller entry-level screen alongside this one, and we withdrew it because it left out the markers that most often change our clinical advice: fasting insulin, C-peptide, vitamin D, both thyroid antibody types, full iron studies and cystatin C among them. A thinner investigation for a fatigue that has already been investigated once and missed is not a saving for the patient. Everything below is in the single {TOTAL["fatigue-energy"]} panel.
         </p>
 
         <div style={callout}>
@@ -177,23 +178,22 @@ export default function FatigueEnergyPage() {
           <li>Magnesium, adjusted calcium, phosphate, albumin and alkaline phosphatase.</li>
           <li>GP-reviewed written report with personalised interpretation and next-step action plan.</li>
           <li>A 15 minute results consultation with Dr Taiwo, included in the price.</li>
-          <li>A £30 Randox phlebotomy fee is paid on the day of your blood draw.</li>
           <li>Nationally accredited UK laboratory. Results typically within 3 to 5 working days.</li>
-          <li>Home collection kit, walk-in centre, or nurse home visit.</li>
         </ul>
+        <PanelCost slug="fatigue-energy" />
 
         <h2 className="cg" style={sectionHeading}>Optional: talk the results through with a GP</h2>
         <p style={paragraph}>
-          The £249 panel already includes a GP-written report; you do not need to buy anything else to understand your results. The report names which markers are contributing, in what order, and what to do about each.
+          The {TOTAL["fatigue-energy"]} panel already includes a GP-written report; you do not need to buy anything else to understand your results. The report names which markers are contributing, in what order, and what to do about each.
         </p>
         <p style={paragraph}>
-          Some people still want the conversation. If you would rather sit with a GP and work through the report out loud, ask what the borderline numbers mean for you specifically, decide what to change first, or plan when to retest, then{" "}
-          <Link href="/discovery-call" style={{ color: "var(--go)", textDecoration: "underline" }}>Discovery Core</Link>{" "}
+          Some people still want the conversation. If you would rather sit with a GP and work through the report out loud, ask what the borderline numbers mean for you specifically, decide what to change first, or plan when to retest, then the{" "}
+          <Link href="/discovery-call" style={{ color: "var(--go)", textDecoration: "underline" }}>Personal Health Review</Link>{" "}
           is a 30-minute live consultation with Dr Taiwo for £127. It is entirely optional, it can be booked before or after your results arrive, and nothing in your report depends on it.
         </p>
         <div style={{ display: "grid", gap: 10, marginBottom: 8 }}>
           <Link href="/discovery-call" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>
-            <span style={{ fontSize: ".88rem", color: "var(--sl)", fontWeight: 500 }}>Discovery Core: 30-minute GP consultation (optional)</span>
+            <span style={{ fontSize: ".88rem", color: "var(--sl)", fontWeight: 500 }}>Personal Health Review: 30-minute GP consultation (optional)</span>
             <span style={{ fontSize: ".78rem", color: "var(--sl3)" }}>£127 →</span>
           </Link>
         </div>
@@ -203,9 +203,9 @@ export default function FatigueEnergyPage() {
           <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
           <div style={{ display: "grid", gap: 10 }}>
             {[
-              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Blood Test", note: "From £199 (Weight & Metabolism)" },
-              { href: "/blood-tests/womens-hormones", label: "Women's Hormone & Perimenopause Panel", note: "£375" },
-              { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: "£375" },
+              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Blood Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
+              { href: "/blood-tests/womens-hormones", label: "Women's Hormone & Perimenopause Panel", note: TOTAL["womens-hormones"] },
+              { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: TOTAL["mens-testosterone"] },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>

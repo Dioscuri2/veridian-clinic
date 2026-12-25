@@ -38,6 +38,9 @@ const nextConfig = {
       { source: "/metabolic-age", destination: "/metabolic-quiz", permanent: true },
       { source: "/metabolic-scorecard", destination: "/metabolic-quiz", permanent: true },
       { source: "/scorecard", destination: "/metabolic-quiz", permanent: true },
+      // Folded into the result page, which now shows the £97 code directly.
+      { source: "/metabolic-quiz/scorecard", destination: "/metabolic-quiz", permanent: true },
+      { source: "/metabolic-quiz/thank-you", destination: "/metabolic-quiz", permanent: true },
       // North West London / Golders Green page withdrawn 2026-10-16: the
       // face-to-face room there is no longer planned, so every promise on it
       // was unshippable. Temporary, because the site rebuild may reinstate a

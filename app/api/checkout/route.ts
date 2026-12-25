@@ -49,14 +49,14 @@ const tierCatalog: Record<
     cancelPath: "/gp-consultations",
   },
   discovery: {
-    name: "GP-Led Discovery Core",
+    name: "Personal Health Review",
     amount: 12700,
     description:
       "A 30-minute GP-led review of your metabolic result, key risk factors, and a personalised clinical pathway recommendation. Standard rate: £127.",
     successPath: "/book/thank-you",
   },
   "discovery-quiz": {
-    name: "GP-Led Discovery Core, Quiz Rate",
+    name: "Personal Health Review, Quiz Rate",
     amount: 9700,
     description:
       "A 30-minute GP-led review of your metabolic quiz result and a personalised pathway recommendation. Quiz taker rate: £97 (normally £127).",
@@ -86,7 +86,7 @@ const tierCatalog: Record<
     successPath: "/book/thank-you",
   },
   "longevity-panel": {
-    name: "Veridian Longevity Panel, Biological Age Audit",
+    name: "Veridian Longevity Panel",
     amount: 79500,
     description:
       "150+ markers including full hormonal health, Omega-3 index, gut markers, pancreatic health, and comprehensive cardiovascular risk. Includes 45-min GP consultation and written report.",
@@ -111,7 +111,7 @@ const tierCatalog: Record<
     name: "Veridian Longevity Panel, Same-Day Rate",
     amount: 55650,
     description:
-      "Same-day booking rate (30% discount). 150+ marker longevity panel including two GP consultations, full hormonal profile, Omega-3 index, gut markers, pancreatic health, and comprehensive cardiovascular risk. Comprehensive longevity report with biological age assessment.",
+      "Same-day booking rate (30% discount). 150+ marker longevity panel including two GP consultations, full hormonal profile, Omega-3 index, gut markers, pancreatic health, and comprehensive cardiovascular risk. Written report.",
     successPath: "/book/thank-you",
     cancelPath: "/assessments",
   },

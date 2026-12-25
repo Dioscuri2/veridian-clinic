@@ -10,7 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         "/api",
         "/book/thank-you",
         "/metabolic-reset-guide/thank-you",
-        "/metabolic-quiz/thank-you",
       ],
     },
     sitemap: "https://veridianclinic.com/sitemap.xml",

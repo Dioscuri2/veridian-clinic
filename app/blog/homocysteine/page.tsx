@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
 import Image from "next/image";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "Homocysteine Test UK What It Is, When to Test, and What High Levels Mean | Veridian Clinic" },
@@ -106,7 +106,7 @@ const faqSchema = {
       name: "Can I get a homocysteine blood test privately in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Veridian Clinic includes homocysteine in our Metabolic Baseline and Longevity Panel blood tests, which can be arranged via home blood collection, a walk-in partner laboratory, or a nurse home visit. Results are reviewed by a UK GP and returned with a clinical interpretation report.",
+        text: "Yes. Veridian Clinic includes homocysteine in our Metabolic Baseline and Longevity Panel blood tests. Blood is taken from a vein at a Randox clinic. Results are reviewed by a UK GP and returned with a clinical interpretation report.",
       },
     },
     {
@@ -141,7 +141,7 @@ export default function HomocysteinePage() {
         ctas={[
           { href: bookUrl("baseline"), label: "Book Metabolic Baseline homocysteine included →" },
           { href: "/metabolic-turnaround", label: "Explore the 90-Day Metabolic Turnaround programme →", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <p style={paragraph}>
@@ -225,7 +225,7 @@ export default function HomocysteinePage() {
 
         <div style={{ padding: "18px 20px", background: "var(--iv)", borderLeft: "3px solid var(--go)" }}>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> homocysteine is included in both the Metabolic Baseline (£595) and Longevity Panel (£795), alongside ApoB, fasting insulin, Lp(a), and a full lipid fractionation. The combination provides a substantially more complete cardiovascular and metabolic picture than any single marker alone.
+            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> homocysteine is included in both the Metabolic Baseline ({TOTAL["metabolic-baseline"]}) and Longevity Panel ({TOTAL["longevity-panel"]}), alongside ApoB, fasting insulin, Lp(a), and a full lipid fractionation. The combination provides a substantially more complete cardiovascular and metabolic picture than any single marker alone.
           </p>
         </div>
 
@@ -265,7 +265,7 @@ export default function HomocysteinePage() {
             },
             {
               q: "Can I get a homocysteine blood test privately in the UK?",
-              a: "Yes. Veridian Clinic includes homocysteine in the Metabolic Baseline and Longevity Panel, both available via home blood collection, walk-in laboratory, or nurse home visit. Results are reviewed by a UK GP and returned with a clinical interpretation.",
+              a: "Yes. Veridian Clinic includes homocysteine in the Metabolic Baseline and Longevity Panel. Blood is taken from a vein at a Randox clinic. Results are reviewed by a UK GP and returned with a clinical interpretation.",
             },
             {
               q: "Does lowering homocysteine reduce cardiovascular risk?",

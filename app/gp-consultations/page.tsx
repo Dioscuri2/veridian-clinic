@@ -646,12 +646,12 @@ export default function GpConsultationsPage() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,250px),1fr))", gap: 16 }}>
               <Link href="/discovery-call" style={{ textDecoration: "none" }}>
                 <div className="card" style={{ padding: "24px 22px", height: "100%" }}>
-                  <p style={{ fontSize: "clamp(.74rem,2vw,.78rem)", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--go)", marginBottom: 8 }}>Discovery Core</p>
+                  <p style={{ fontSize: "clamp(.74rem,2vw,.78rem)", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--go)", marginBottom: 8 }}>Personal Health Review</p>
                   <p className="cg" style={{ fontSize: "1.5rem", fontWeight: 500, color: "var(--fo)", marginBottom: 8 }}>£127</p>
                   <p style={{ fontSize: "clamp(.93rem,2.5vw,.98rem)", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 12 }}>
                     A 30 minute GP-led review of the whole picture, with a written pathway recommendation within 24 hours. For working out what to investigate, and why.
                   </p>
-                  <span style={{ fontSize: "clamp(.87rem,2.3vw,.92rem)", color: "var(--fo)", fontWeight: 600 }}>See Discovery Core →</span>
+                  <span style={{ fontSize: "clamp(.87rem,2.3vw,.92rem)", color: "var(--fo)", fontWeight: 600 }}>See the Personal Health Review →</span>
                 </div>
               </Link>
               <Link href="/blood-tests" style={{ textDecoration: "none" }}>

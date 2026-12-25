@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
 
 export const metadata: Metadata = {
   title: { absolute: "Private Optimiser Baseline Blood Test UK: Performance & Longevity Panel | Veridian Clinic" },
   description:
-    "A comprehensive performance and longevity blood panel for health optimisers. IGF-1, ApoB, Lp(a), sdLDL, Adiponectin, testosterone, morning cortisol, fasting insulin, full organ safety. GP-reviewed written report and a GP-led 30-minute consultation included. £549.",
+    `A comprehensive performance and longevity blood panel for health optimisers. IGF-1, ApoB, Lp(a), sdLDL, Adiponectin, testosterone, morning cortisol, fasting insulin, full organ safety. GP-reviewed written report and a GP-led 30-minute consultation included. ${TOTAL["optimiser-baseline"]}.`,
   alternates: { canonical: "https://veridianclinic.com/blood-tests/optimiser-baseline" },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Optimiser Baseline Blood Test UK: Performance & Longevity Panel | Veridian Clinic",
-    description: "The health optimiser's baseline panel. IGF-1, ApoB, Lp(a), testosterone, morning cortisol, Adiponectin and full organ safety. GP-reviewed written report and a GP-led 30-minute consultation included. £549.",
+    description: `The health optimiser's baseline panel. IGF-1, ApoB, Lp(a), testosterone, morning cortisol, Adiponectin and full organ safety. GP-reviewed written report and a GP-led 30-minute consultation included. ${TOTAL["optimiser-baseline"]}.`,
     url: "https://veridianclinic.com/blood-tests/optimiser-baseline",
     type: "article",
   },
@@ -54,11 +55,11 @@ export default function OptimiserBaselinePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <ClinicalArticleLayout
-      eyebrow="Optimiser baseline panel · £549"
+      eyebrow={`Optimiser baseline panel · ${TOTAL["optimiser-baseline"]}`}
       title="You track everything. This tells you what's actually happening."
       intro="Most people who optimise their health are doing it without a documented clinical baseline. They're training, tracking sleep, wearing a CGM, taking supplements. But they don't know their IGF-1. They don't know their ApoB. They don't know whether their insulin is quietly undermining every protocol they run. This panel changes that."
       ctas={[
-        { label: "Book The Optimiser's Baseline £549", href: bookUrl("optimiser-baseline"), variant: "primary" },
+        { label: `Book The Optimiser's Baseline ${TOTAL["optimiser-baseline"]}`, href: bookUrl("optimiser-baseline"), variant: "primary" },
         { label: "See all panels and pricing", href: "/assessments" },
       ]}
     >
@@ -67,7 +68,7 @@ export default function OptimiserBaselinePage() {
         A single result tells you where you are today. A documented baseline tells you where you are trending. Inflammation rising from 0.4 to 1.8 mg/L over three years means something very different from a single reading of 1.8 with no prior context. The same applies to IGF-1, ApoB, fasting insulin, testosterone, and every other marker in this panel.
       </p>
       <p style={paragraph}>
-        The Optimiser's Baseline is built to create that reference point. It covers longevity, metabolic function, body composition hormones, cardiovascular risk, adrenal health, and organ safety in a single blood draw, with a GP-reviewed written interpretation and a GP-led 30-minute consultation to go through what it means. Both are included in the £549.
+        The Optimiser's Baseline is built to create that reference point. It covers longevity, metabolic function, body composition hormones, cardiovascular risk, adrenal health, and organ safety in a single blood draw, with a GP-reviewed written interpretation and a GP-led 30-minute consultation to go through what it means. Both are included in the {TOTAL["optimiser-baseline"]}.
       </p>
 
       <h2 className="cg" style={sectionHeading}>What the panel measures and why</h2>
@@ -76,7 +77,7 @@ export default function OptimiserBaselinePage() {
           {
             category: "Longevity and growth axis",
             markers: "IGF-1 (Insulin-like Growth Factor 1)",
-            detail: "One of the most sensitive biomarkers of biological ageing. Low IGF-1 is associated with reduced muscle mass, cognitive decline and accelerated ageing. Elevated IGF-1 is associated with increased cancer risk. Optimal IGF-1, not just normal, is a core longevity target. Almost never tested in standard NHS or private GP care.",
+            detail: "A hormone linked to growth and muscle. Low and high levels can both have medical causes, so an unusual result is something to discuss rather than a target to chase. It does not measure how fast you are ageing.",
           },
           {
             category: "Cardiovascular risk: the real picture",
@@ -145,25 +146,26 @@ export default function OptimiserBaselinePage() {
         Dr Tosin reviews every result against both population norms and optimal longevity ranges, which are not the same thing. The written report covers: where each marker sits on the optimal-to-risk spectrum, the pattern across your metabolic, hormonal, cardiovascular and body-composition results, a prioritised list of what to address first, and specific next steps including whether any follow-up testing or clinical intervention is indicated.
       </p>
       <p style={paragraph}>
-        A GP-led 30-minute consultation is included in the price. It is booked once your results are back, and it is a working session rather than a summary read aloud: Dr Tosin takes you through the report, explains what the pattern across your markers means for your training, recovery and long-term risk, answers your questions, and agrees with you which two or three things are worth acting on first. You are not buying the consultation separately and you are not being sold it afterwards. It is part of the £549, along with the panel and the written report.
+        A GP-led 30-minute consultation is included in the price. It is booked once your results are back, and it is a working session rather than a summary read aloud: Dr Tosin takes you through the report, explains what the pattern across your markers means for your training, recovery and long-term risk, answers your questions, and agrees with you which two or three things are worth acting on first. It is part of the {TOTAL["optimiser-baseline"]}, along with the panel and the written report.
       </p>
       <div style={callout}>
-        <p style={{ fontWeight: 700, color: "var(--fo)", marginBottom: 6 }}>The Optimiser's Baseline · £549</p>
+        <p style={{ fontWeight: 700, color: "var(--fo)", marginBottom: 6 }}>The Optimiser's Baseline · {TOTAL["optimiser-baseline"]}</p>
         <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.75 }}>
           IGF-1 · ApoB · Lp(a) · sdLDL · ApoA-I · Full lipid profile · Adiponectin · Fasting insulin · HbA1c · Morning cortisol (single serum sample) · DHEA-S · Total testosterone · Free testosterone (calculated) · SHBG · LH · Cystatin C · Magnesium · Uric Acid · Full blood count · Liver function (ALT/AST/GGT) · Kidney function + eGFR · CRP<br />
-          GP-reviewed written baseline report · GP-led 30-minute consultation included · Prioritised optimisation plan · No GP referral needed · Results in 3 to 5 working days · £30 Randox phlebotomy fee paid on the day
+          GP-reviewed written baseline report · GP-led 30-minute consultation included · Prioritised optimisation plan · No GP referral needed · Results in 3 to 5 working days
         </p>
       </div>
+      <PanelCost slug="optimiser-baseline" />
 
       {/* Related tests */}
       <div style={{ borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 24, marginTop: 8 }}>
         <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
         <div style={{ display: "grid", gap: 10 }}>
           {[
-            { href: "/blood-tests/cardiovascular-risk", label: "Advanced Cardiovascular Risk Panel", note: "£349" },
-            { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: "£375" },
-            { href: "/blood-tests/biological-age", label: "Biological Age Blood Test", note: "£795" },
-            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
+            { href: "/blood-tests/cardiovascular-risk", label: "Advanced Cardiovascular Risk Panel", note: TOTAL["cardiovascular-risk"] },
+            { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: TOTAL["mens-testosterone"] },
+            { href: "/blood-tests/biological-age", label: "Longevity Panel", note: TOTAL["longevity-panel"] },
+            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
             { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
           ].map((t) => (
             <Link key={t.href} href={t.href} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>

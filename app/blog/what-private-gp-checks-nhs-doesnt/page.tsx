@@ -56,9 +56,9 @@ export default function WhatPrivateGpChecksPage() {
         title="What a private GP checks that your NHS panel does not"
         intro="&ldquo;Your bloods are normal&rdquo; is one of the most frustrating sentences in medicine, because it is usually true and unhelpful at the same time. Normal means above the threshold at which disease is diagnosed. It does not mean optimal, and it does not mean nothing is changing. Here is precisely what a standard NHS panel covers, what it leaves out, and why the gap exists."
         ctas={[
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →" },
           { href: "/blood-tests", label: "See all advanced blood test panels →", variant: "secondary" },
-          { href: "/discovery-call", label: "Book a GP discovery call, £127 →", variant: "tertiary" },
+          { href: "/discovery-call", label: "Book a Personal Health Review, £127 →", variant: "tertiary" },
         ]}
       >
         <h2 className="cg" style={sectionHeading}>Why the NHS panel is built the way it is</h2>
@@ -101,7 +101,7 @@ export default function WhatPrivateGpChecksPage() {
 
         <h2 className="cg" style={sectionHeading}>How we work</h2>
         <p style={paragraph}>
-          Every panel at Veridian is doctor-ordered rather than picked off a shelf, and every result comes back with a written GP interpretation and a plan. Blood draws are arranged at a Randox clinic or through a home kit posted to you. Consultations are by secure video across the UK, with a face-to-face consulting location opening soon in{" "}
+          Every panel at Veridian is doctor-ordered rather than picked off a shelf, and every result comes back with a written GP interpretation and a plan. Blood is taken from a vein at a Randox clinic, and you may need to travel. Consultations are by secure video across the UK, with a face-to-face consulting location opening soon in{" "}
           <Link href="/private-gp-cambridge" style={{ color: "var(--fo)", fontWeight: 600 }}>Cambridge</Link>.
         </p>
         <p style={{ ...paragraph, fontSize: ".84rem", color: "var(--sl3)", marginTop: 28 }}>

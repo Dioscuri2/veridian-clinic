@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
 import { visiblePartner, toPartnerMedium } from "@/data/partners";
 import { sendPartnerEvent } from "@/lib/partnerEvent";
+import { sendSiteEvent } from "@/lib/siteEvent";
 
 type Answers = {
   age: string;
@@ -25,7 +26,7 @@ const QUESTIONS = [
     id: "age",
     type: "number" as const,
     label: "How old are you?",
-    helper: "We use this as the baseline for your metabolic drift estimate.",
+    helper: "Your age helps the GP put your answers in context.",
     placeholder: "e.g. 42",
     min: 18,
     max: 90,
@@ -34,7 +35,7 @@ const QUESTIONS = [
     id: "sex",
     type: "choice" as const,
     label: "What is your biological sex?",
-    helper: "Used for waist-to-height interpretation thresholds.",
+    helper: "Healthy waist measurements differ between men and women.",
     options: [
       { label: "Male", value: "male" },
       { label: "Female", value: "female" },
@@ -44,7 +45,7 @@ const QUESTIONS = [
     id: "heightCm",
     type: "number" as const,
     label: "What is your height in cm?",
-    helper: "Used to calculate your waist-to-height ratio a stronger metabolic predictor than BMI.",
+    helper: "We compare your waist with your height.",
     placeholder: "e.g. 175",
     min: 100,
     max: 250,
@@ -53,7 +54,7 @@ const QUESTIONS = [
     id: "waistCm",
     type: "number" as const,
     label: "What is your waist circumference in cm?",
-    helper: "Measure at navel height, relaxed. This is your most clinically significant single input.",
+    helper: "Measure at navel height, relaxed.",
     placeholder: "e.g. 92",
     min: 40,
     max: 220,
@@ -62,7 +63,6 @@ const QUESTIONS = [
     id: "energy",
     type: "choice" as const,
     label: "How would you describe your energy levels through the day?",
-    helper: "Post-meal energy crashes and persistent afternoon fatigue are early markers of hyperinsulinaemia often years before fasting glucose moves.",
     options: [
       { label: "Consistently strong I rarely feel a significant energy dip", value: "high" },
       { label: "Noticeable afternoon dip, but I recover without much difficulty", value: "mid" },
@@ -73,7 +73,6 @@ const QUESTIONS = [
     id: "sleep",
     type: "choice" as const,
     label: "How would you describe your sleep?",
-    helper: "Poor sleep quality disrupts insulin sensitivity, cortisol rhythm, and appetite signalling independently of how many hours you log.",
     options: [
       { label: "7-9 hours, mostly restorative I wake feeling refreshed", value: "optimal" },
       { label: "6-7 hours, or I sleep enough but rarely feel fully recovered", value: "mid" },
@@ -84,7 +83,6 @@ const QUESTIONS = [
     id: "stress",
     type: "choice" as const,
     label: "How would you describe your stress load over the past 3 months?",
-    helper: "Chronic cortisol elevation is directly causal for visceral fat accumulation and insulin resistance independent of diet and exercise.",
     options: [
       { label: "Manageable I have good recovery between demanding periods", value: "low" },
       { label: "Elevated but functional I push through, though it's building", value: "mid" },
@@ -95,7 +93,6 @@ const QUESTIONS = [
     id: "activity",
     type: "choice" as const,
     label: "How active are you each week?",
-    helper: "Skeletal muscle is the primary site of glucose disposal. Regular resistance training is one of the most direct levers for improving insulin sensitivity.",
     options: [
       { label: "Strength and cardio, 4 or more sessions per week", value: "high" },
       { label: "2-3 sessions per week, mixed types", value: "mid" },
@@ -106,7 +103,6 @@ const QUESTIONS = [
     id: "diet",
     type: "choice" as const,
     label: "How would you rate your diet quality?",
-    helper: "Dietary insulin load, fibre intake, and ultra-processed food frequency are the three strongest dietary predictors of metabolic age drift.",
     options: [
       { label: "Mostly whole foods, protein-forward, low in processed intake", value: "high" },
       { label: "Mixed some processed foods and sugar, but not every day", value: "mid" },
@@ -117,7 +113,6 @@ const QUESTIONS = [
     id: "gut",
     type: "choice" as const,
     label: "How is your digestive health?",
-    helper: "Gut dysbiosis increases intestinal permeability, triggering systemic low-grade inflammation that directly impairs insulin sensitivity and accelerates metabolic ageing.",
     options: [
       { label: "Good regular, comfortable, no persistent bloating or discomfort", value: "good" },
       { label: "Occasional bloating or irregularity a few times per week", value: "mid" },
@@ -226,6 +221,7 @@ export default function MetabolicQuizPage() {
   function handleStart() {
     const visit = partnerVisit();
     if (visit) sendPartnerEvent(visit.partner.slug, "quiz_start", visit.medium);
+    else sendSiteEvent("quiz_start");
     setStarted(true);
   }
 
@@ -240,6 +236,7 @@ export default function MetabolicQuizPage() {
     const s = scores;
     const visit = partnerVisit();
     if (visit) sendPartnerEvent(visit.partner.slug, "quiz_complete", visit.medium);
+    else sendSiteEvent("quiz_complete");
     const partnerParams = visit ? `&partner=${visit.partner.slug}&m=${visit.medium}` : "";
     // Results are health inferences: keep them out of the URL, which analytics records.
     sessionStorage.setItem("vc_quiz_result", `mAge=${mAge}&chrono=${chrono}&delta=${delta}&band=${band}&weakest=${weakest}&fw=${s.waist}&fe=${s.energy}&fs=${s.sleep}&fst=${s.stress}&fa=${s.activity}&fd=${s.diet}&fg=${s.gut}${partnerParams}`);
@@ -262,7 +259,7 @@ export default function MetabolicQuizPage() {
             style={{ minHeight: "calc(100svh - var(--nav-h))", display: "flex", alignItems: "center" }}
           >
             <div className="wrap" style={{ maxWidth: 820, textAlign: "center" }}>
-              <p className="lbl a1">Free Clinical Tool</p>
+              <p className="lbl a1">Free questionnaire</p>
               <div className="rule rule-c a1" />
               <h1
                 className="cg a2"
@@ -274,11 +271,7 @@ export default function MetabolicQuizPage() {
                   marginBottom: 18,
                 }}
               >
-                {isMember ? "Your health and lifestyle questionnaire" : (<>
-                Get Your Metabolic Age
-                <br />
-                <em style={{ fontStyle: "italic", color: "var(--fo)" }}>in 60 Seconds</em>
-                </>)}
+                Your health and lifestyle questionnaire
               </h1>
               <p
                 className="a3"
@@ -290,13 +283,11 @@ export default function MetabolicQuizPage() {
                   margin: "0 auto 30px",
                 }}
               >
-                {isMember
-                  ? "Ten short questions about your sleep, energy, activity and eating. You will see the areas that may be worth talking through with a GP. It is a guide, not a diagnosis."
-                  : "A free 10-question tool that estimates how your metabolism is tracking and where the early warning signs are showing up before they become bigger problems."}
+                Ten short questions about your sleep, energy, activity and eating. You will see the areas that may be worth talking through with a GP. It is a guide, not a diagnosis.{!isMember && " Everyone who completes it can book the Personal Health Review for £97 instead of £127."}
               </p>
               <div className="badge-row a4" style={{ justifyContent: "center", marginBottom: 36 }}>
-                <span className="badge">10 Questions</span>
-                <span className="badge">Clinical Framework</span>
+                <span className="badge">10 questions</span>
+                <span className="badge">About two minutes</span>
                 <span className="badge">Free</span>
               </div>
               <button
@@ -304,10 +295,10 @@ export default function MetabolicQuizPage() {
                 className="btn btn-fo a4"
                 style={{ fontSize: ".92rem", padding: "15px 40px" }}
               >
-                Start the Quiz →
+                Start the questionnaire →
               </button>
               <p style={{ fontSize: ".78rem", color: "var(--sl3)", marginTop: 18, lineHeight: 1.7 }}>
-                No account required. Your data is used only to generate your result.
+                No account needed. You need to enter an email address to see your result. We store your answers securely and never pass them to advertisers. See our <a href="/privacy" style={{ textDecoration: "underline" }}>privacy policy</a>.
               </p>
             </div>
           </section>

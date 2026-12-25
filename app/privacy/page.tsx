@@ -94,7 +94,9 @@ const sections = [
   {
     title: "11. Cookies and analytics",
     body: [
-      "Our website may use cookies and similar technologies to enable core functionality, understand site usage, improve performance and support relevant marketing activity. For detailed information about the cookies we use and how to manage them, please read our Cookie Policy.",
+      "Our website may use cookies and similar technologies to enable core functionality, understand site usage, and improve performance. For detailed information about the cookies we use and how to manage them, please read our Cookie Policy.",
+      "We do not use advertising pixels, and we do not send your answers, results or bookings to advertising platforms. If you accept analytics cookies, Google Analytics is still switched off on our questionnaires, health history form and weight management pages.",
+      "We also keep simple daily counts of steps such as questionnaire starts and booking clicks, with the type of site the visit came from. These use no cookies and cannot be linked to you.",
     ],
   },
   {

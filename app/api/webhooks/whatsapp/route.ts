@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     // 2. Discord alert
     if (DISCORD_WEBHOOK) {
       try {
-        await notifyDiscord({ from, senderName, type, text, timestamp, msgId });
+        await notifyDiscord();
       } catch (err) {
         console.error("whatsapp: discord alert failed", err);
       }
@@ -114,16 +114,12 @@ async function sendWhatsAppReply(to: string, replyToId: string, bodyText: string
   }).catch(() => null);
 }
 
-async function notifyDiscord({ from, senderName, type, text, timestamp }: {
-  from: string; senderName: string; type: string; text?: string; timestamp: string; msgId: string;
-}) {
-  const preview = text ? `\n> "${text.slice(0, 200)}"` : "";
+// Says only that a message arrived: names, numbers and message text never go to Discord.
+async function notifyDiscord() {
   await fetch(DISCORD_WEBHOOK, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      content: `📱 **WhatsApp message, Veridian Clinic**\n**From:** ${senderName} (+${from})\n**Type:** ${type}\n**Time:** ${timestamp}${preview}\n\nReply via Meta Business Suite or the admin inbox at veridianclinic.com/admin`,
-    }),
+    body: JSON.stringify({ content: "A new WhatsApp message has arrived. Read it at veridianclinic.com/admin." }),
   }).catch(() => null);
 }
 
