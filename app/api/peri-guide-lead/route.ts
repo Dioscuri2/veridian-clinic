@@ -59,12 +59,12 @@ export async function POST(request: NextRequest) {
       email: cleanEmail,
       firstName: cleanName,
       source: cleanSource,
-      metadata: metadata ?? null,
       ip: request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "",
       ua: request.headers.get("user-agent") || "",
     };
 
-    // Save to Brevo
+    // Save to Brevo. Questionnaire answers and scores stay in our own encrypted store:
+    // the person has not agreed to their result being held in a marketing tool.
     const listId = await ensureBrevoList();
     if (listId && BREVO_API_KEY) {
       await fetch(`${BREVO_BASE_URL}/contacts`, {
@@ -77,9 +77,6 @@ export async function POST(request: NextRequest) {
           attributes: {
             FIRSTNAME: cleanName,
             SOURCE: cleanSource,
-            RESULTBAND: String(metadata?.band ?? ""),
-            QUIZSCORE: String(metadata?.score ?? ""),
-            METADATA: metadata ? JSON.stringify(metadata) : "",
           },
         }),
       });

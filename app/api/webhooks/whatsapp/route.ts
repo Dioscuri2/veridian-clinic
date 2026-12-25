@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
 
     console.log(JSON.stringify({
       event: "whatsapp_message",
-      from, senderName, type, text: text?.slice(0, 200), timestamp, msgId,
+      type, timestamp, msgId, // no sender or message text: host logs are not a clinical record
     }));
   }
 
