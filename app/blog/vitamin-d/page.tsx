@@ -85,7 +85,7 @@ const faqSchema = {
       name: "Can I get a vitamin D test privately in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `Yes. Vitamin D (25-OH) is included in Veridian Clinic's Fatigue and Energy Panel (${TOTAL["fatigue-energy"]}) alongside thyroid, ferritin, fasting insulin, and B12, and in the Longevity Panel (${TOTAL["longevity-panel"]}) too. Those prices are totals, including the clinic blood draw fee. Blood is taken from a vein at a Randox clinic. Results are reviewed by a GP and returned with a written clinical interpretation.`,
+        text: `Yes. Vitamin D (25-OH) is included in Veridian Clinic's Fatigue and Energy Panel (${TOTAL["fatigue-energy"]}) alongside thyroid, ferritin, fasting insulin, and B12, and in Veridian Longevity Plus (${TOTAL["longevity-panel"]}) too. Those prices are totals, including the clinic blood draw fee. Blood is taken from a vein at a Randox clinic. Results are reviewed by a GP and returned with a written clinical interpretation.`,
       },
     },
     {
@@ -112,7 +112,7 @@ export default function VitaminDPage() {
         intro="Most people think of vitamin D as a supplement you take in winter. It is, in fact, a steroid hormone that enters the nucleus of your cells and regulates around 1,000 genes, roughly 5% of the entire human genome. Around 70% of UK adults are below optimal. The damage is slow, invisible, and cumulative. Here is what that means for long-term health, and what private testing reveals that a standard NHS panel won't."
         ctas={[
           { href: bookUrl("fatigue-energy"), label: `Book Fatigue and Energy Panel ${TOTAL["fatigue-energy"]}, includes vitamin D →` },
-          { href: bookUrl("longevity-panel"), label: `Book Longevity Panel ${TOTAL["longevity-panel"]}`, variant: "secondary" },
+          { href: bookUrl("longevity-panel"), label: `Book Veridian Longevity Plus ${TOTAL["longevity-panel"]}`, variant: "secondary" },
           { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
@@ -192,7 +192,7 @@ export default function VitaminDPage() {
 
         <div style={callout}>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> vitamin D is included in the Fatigue and Energy Panel ({TOTAL["fatigue-energy"]}) alongside thyroid function, ferritin, fasting insulin, and vitamin B12, and in the Longevity Panel ({TOTAL["longevity-panel"]}) too. Both panels include a GP-written interpretation of where your level sits relative to optimal ranges rather than just the standard lab reference range.
+            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> vitamin D is included in the Fatigue and Energy Panel ({TOTAL["fatigue-energy"]}) alongside thyroid function, ferritin, fasting insulin, and vitamin B12, and in Veridian Longevity Plus ({TOTAL["longevity-panel"]}) too. Both panels include a GP-written interpretation of where your level sits relative to optimal ranges rather than just the standard lab reference range.
           </p>
         </div>
 
@@ -239,7 +239,7 @@ export default function VitaminDPage() {
           {" · "}
           <Link href="/blood-tests/fatigue-energy" style={{ color: "var(--go)", textDecoration: "underline" }}>Private Fatigue and Energy Blood Test UK</Link>
           {" · "}
-          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Longevity Panel</Link>
+          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Veridian Longevity Plus</Link>
         </p>
       </ClinicalArticleLayout>
     </>

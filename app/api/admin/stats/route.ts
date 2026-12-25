@@ -55,8 +55,8 @@ export async function GET(request: NextRequest) {
     discovery: "Personal Health Review",
     "discovery-quiz": "Personal Health Review (Quiz)",
     "metabolic-screen": "Energy Screen",
-    baseline: "Metabolic Baseline",
-    "longevity-panel": "Longevity Panel",
+    baseline: "Veridian Complete",
+    "longevity-panel": "Veridian Longevity Plus",
     programme: "12-Week Programme",
   };
 

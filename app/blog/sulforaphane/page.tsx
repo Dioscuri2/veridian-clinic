@@ -112,7 +112,7 @@ export default function SulforaphanePage() {
         title="The compound in broccoli sprouts that helps your body clean up after city living"
         intro="Sulforaphane does not act as a conventional antioxidant. It activates NRF2, a master genetic switch that prompts your own cells to upregulate glutathione production and phase-2 detoxification enzymes. Human trials show it can reduce oxidative DNA damage by up to 40% and clear environmental carcinogens faster. The catch: cooking destroys the enzyme that makes it. Here is the evidence, the mechanism, and what actually works as a source."
         ctas={[
-          { href: bookUrl("longevity-panel"), label: `Book Longevity Panel ${TOTAL["longevity-panel"]}, oxidative stress markers included →` },
+          { href: bookUrl("longevity-panel"), label: `Book Veridian Longevity Plus ${TOTAL["longevity-panel"]}, oxidative stress markers included →` },
           { href: "/assessments", label: "View all assessment pathways", variant: "secondary" },
           { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
@@ -224,7 +224,7 @@ export default function SulforaphanePage() {
           {" · "}
           <Link href="/blog/omega-3" style={{ color: "var(--go)", textDecoration: "underline" }}>Omega-3 index and cardiovascular risk</Link>
           {" · "}
-          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Longevity Panel</Link>
+          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Veridian Longevity Plus</Link>
         </p>
       </ClinicalArticleLayout>
     </>

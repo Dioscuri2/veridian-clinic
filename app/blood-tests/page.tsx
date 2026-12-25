@@ -60,7 +60,7 @@ const tests: {
       "Apolipoprotein B measures the number of atherogenic lipoprotein particles in your bloodstream, a more direct indicator of cardiovascular risk than LDL cholesterol, especially in insulin resistance and metabolic syndrome.",
     tag: "Cardiovascular Risk",
     price: `From ${TOTAL["metabolic-weight"]}`,
-    includedIn: "Weight & Metabolism, Cardiovascular, Metabolic Baseline & Longevity Panel",
+    includedIn: "Weight & Metabolism, Cardiovascular, Veridian Complete & Veridian Longevity Plus",
   },
   {
     slug: "fasting-insulin",
@@ -69,7 +69,7 @@ const tests: {
       "Fasting insulin reveals early insulin resistance years before HbA1c or fasting glucose become abnormal. The NHS does not routinely test it, yet it is one of the most clinically actionable markers in preventive metabolic medicine.",
     tag: "Metabolic Health",
     price: `From ${TOTAL["metabolic-weight"]}`,
-    includedIn: "Weight & Metabolism, Energy & Fatigue and Metabolic Baseline",
+    includedIn: "Weight & Metabolism, Energy & Fatigue and Veridian Complete",
   },
   {
     slug: "lipoprotein-a",
@@ -78,16 +78,16 @@ const tests: {
       "Lp(a) is a genetically determined cardiovascular risk marker that is largely independent of lifestyle. NHS screening does not include it, yet it affects 1 in 5 people and carries significant implications for lifetime heart disease risk.",
     tag: "Cardiovascular Risk",
     price: `From ${TOTAL["metabolic-weight"]}`,
-    includedIn: "Weight & Metabolism, Cardiovascular, Women's & Men's Health and Longevity Panel",
+    includedIn: "Weight & Metabolism, Cardiovascular, Women's & Men's Health and Veridian Longevity Plus",
   },
   {
     slug: "biological-age",
-    title: "Longevity Panel",
+    title: "Veridian Longevity Plus",
     excerpt:
       "Our broadest panel, covering organ function, inflammation, hormones, the Omega-3 Index and metabolic health, read together by a GP.",
     tag: "Longevity",
     price: TOTAL["longevity-panel"],
-    includedIn: "Longevity Panel",
+    includedIn: "Veridian Longevity Plus",
   },
   {
     slug: "womens-hormones",

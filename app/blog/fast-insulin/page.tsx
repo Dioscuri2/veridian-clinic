@@ -87,7 +87,7 @@ export default function FastInsulinPage() {
           Fasting insulin is one of the most underused markers in preventive metabolic medicine. Many patients are told they are fine because their fasting glucose or HbA1c sits inside the laboratory reference range. But glucose is often the last thing to move. The body works hard to keep blood sugar stable, and it does that by producing more insulin. By the time glucose becomes obviously abnormal, the compensatory process may have been running for years, quietly driving visceral fat accumulation, cardiovascular risk, fatigue, and metabolic decline.
         </p>
         <p style={paragraph}>
-          Fasting insulin is not offered on the NHS as part of routine metabolic screening. It is available through private blood testing, and it is a standard component of Veridian's Energy & Fatigue panel and Metabolic Baseline. If glucose looks normal but insulin is already elevated, the system is under strain, and the best time to act is now, while the pattern still responds well to change.
+          Fasting insulin is not offered on the NHS as part of routine metabolic screening. It is available through private blood testing, and it is a standard component of Veridian's Energy & Fatigue panel and Veridian Complete. If glucose looks normal but insulin is already elevated, the system is under strain, and the best time to act is now, while the pattern still responds well to change.
         </p>
 
         <div style={callout}>

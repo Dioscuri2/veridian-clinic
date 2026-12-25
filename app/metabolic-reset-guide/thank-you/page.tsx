@@ -84,7 +84,7 @@ export default function GuideThankyouPage() {
               <div className="card">
                 <p className="lbl" style={{ marginBottom: 8 }}>Blood tests</p>
                 <h3 className="cg" style={{ fontSize: "1.3rem", fontWeight: 500, color: "var(--sl)", lineHeight: 1.3, marginBottom: 10 }}>
-                  Metabolic Baseline
+                  Veridian Complete
                 </h3>
                 <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 20 }}>
                   A broad blood panel with a written GP interpretation and action plan. Blood is taken from a vein at a Randox clinic.
@@ -94,7 +94,7 @@ export default function GuideThankyouPage() {
                   <span style={{ fontSize: ".8rem", color: "var(--sl3)" }}>total, including the clinic blood draw fee</span>
                 </div>
                 <Link href={bookUrl("baseline")} className="btn btn-fo" style={{ display: "block", textAlign: "center" }}>
-                  Book the Baseline →
+                  Book Veridian Complete →
                 </Link>
               </div>
             </div>

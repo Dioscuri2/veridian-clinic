@@ -64,6 +64,8 @@ const banned = [
   [/Discovery Core|Discovery Call\b/, "the service is called Personal Health Review"],
   [/Holland (&|&amp;|and) Barrett|Superdrug/i, "not a confirmed blood collection partner"],
   [/connect\.facebook\.net|\bfbq\(/, "health information must never reach an advertising platform"],
+  [/Metabolic Baseline/, "renamed Veridian Complete on 2026-12-25"],
+  [/(?<!Performance (&|&amp;|and) )Longevity Panel/, "renamed Veridian Longevity Plus on 2026-12-25"],
 ];
 for (const dir of ["app", "components", "data", "lib", "public"]) {
   for (const file of readdirSync(join(root, dir), { recursive: true })) {

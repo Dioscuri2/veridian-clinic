@@ -40,8 +40,8 @@ const schema = {
  availableService: [
   { "@type": "MedicalProcedure", name: "Personal Health Review", offers: offer("metabolic-discovery") },
  { "@type": "MedicalProcedure", name: "Energy & Fatigue", offers: offer("fatigue-energy") },
- { "@type": "MedicalProcedure", name: "Metabolic Baseline", offers: offer("metabolic-baseline") },
- { "@type": "MedicalProcedure", name: "Longevity Panel", offers: offer("longevity-panel") },
+ { "@type": "MedicalProcedure", name: "Veridian Complete", offers: offer("metabolic-baseline") },
+ { "@type": "MedicalProcedure", name: "Veridian Longevity Plus", offers: offer("longevity-panel") },
  { "@type": "MedicalProcedure", name: "12-Week Metabolic Reset", offers: offer("twelve-week-reset") },
  ],
 };

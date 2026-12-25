@@ -33,7 +33,7 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
   const faqs = [
     { q: "How do I get the member rate?", a: `Book from this page and you pay ${rate}. There is no code to enter. The rate is for members of ${partner.clubName}, and our standard price is ${publicPrice}.` },
     ...reviewFaqs("There is no Randox clinic in Suffolk at the moment, so you would need to travel."),
-    { q: `Does my ${rate} count towards a blood test?`, a: `Yes. If you book a Metabolic Baseline or Longevity Panel within 30 days of your review, the ${rate} you paid comes off its price. The clinic's blood draw fee is not reduced.` },
+    { q: `Does my ${rate} count towards a blood test?`, a: `Yes. If you book Veridian Complete or Veridian Longevity Plus within 30 days of your review, the ${rate} you paid comes off its price. The clinic's blood draw fee is not reduced.` },
     { q: "Will the club see anything about my health?", a: "No. The club is not told who books, and nothing you tell us is shared with it." },
   ];
 
@@ -82,7 +82,7 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
                 <p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Member rate</p>
                 <p className="cg" style={{ fontSize: "3rem", fontWeight: 500, color: "var(--go)", lineHeight: 1 }}>{rate}</p>
                 <p style={{ fontSize: ".9rem", color: "rgba(246,241,232,.8)", lineHeight: 1.8, margin: "12px 0 20px" }}>
-                  For {partner.clubName} members. Our standard price is {publicPrice}. Includes your written Personal Health Blueprint. One payment, no obligation to continue. Your {rate} comes off a Baseline or Longevity package booked within 30 days.
+                  For {partner.clubName} members. Our standard price is {publicPrice}. Includes your written Personal Health Blueprint. One payment, no obligation to continue. Your {rate} comes off a Veridian Complete or Veridian Longevity Plus package booked within 30 days.
                 </p>
                 <PartnerBookButton partner={partner.slug} medium={medium} href={bookHref} full />
                 <p style={{ fontSize: ".82rem", color: "rgba(246,241,232,.8)", lineHeight: 1.7, marginTop: 16 }}>

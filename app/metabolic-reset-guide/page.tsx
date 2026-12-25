@@ -203,7 +203,7 @@ export default function MetabolicResetGuidePage() {
               If you want to look further
             </h2>
             <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.95, marginBottom: 28, maxWidth: 560, margin: "0 auto 28px" }}>
-              The Baseline Assessment is a broad blood panel with a written GP interpretation and an action plan, for people who want to look further. You may not need it.
+              Veridian Complete is a broad blood panel with a written GP interpretation and an action plan, for people who want to look further. You may not need it.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <a href="/discovery-call" className="btn btn-fo">Book a Personal Health Review →</a>

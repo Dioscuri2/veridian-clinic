@@ -79,7 +79,7 @@ export default function ReversingMetabolicSyndromePage() {
         heroAlt="Mitochondrial cellular regeneration visualization metabolic health transformation"
         ctas={[
           { href: "/metabolic-turnaround", label: "Explore the 90-Day Metabolic Turnaround programme →" },
-          { href: bookUrl("baseline"), label: `Start with the Metabolic Baseline ${TOTAL["metabolic-baseline"]}`, variant: "secondary" },
+          { href: bookUrl("baseline"), label: `Start with Veridian Complete ${TOTAL["metabolic-baseline"]}`, variant: "secondary" },
           { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >

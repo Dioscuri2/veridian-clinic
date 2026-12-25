@@ -86,7 +86,7 @@ const faqSchema = {
       name: "Can I get an omega-3 index test privately in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: `Yes. The omega-3 index is included in Veridian Clinic's Longevity Panel (${TOTAL["longevity-panel"]} in total, including the clinic blood draw fee), alongside ApoB, Lp(a) and homocysteine. Blood is taken from a vein at a Randox clinic. Results are reviewed by a GP and returned with a written clinical interpretation.`,
+        text: `Yes. The omega-3 index is included in Veridian Longevity Plus (${TOTAL["longevity-panel"]} in total, including the clinic blood draw fee), alongside ApoB, Lp(a) and homocysteine. Blood is taken from a vein at a Randox clinic. Results are reviewed by a GP and returned with a written clinical interpretation.`,
       },
     },
     {
@@ -112,7 +112,7 @@ export default function Omega3Page() {
         title="The blood marker that predicts your heart risk better than cholesterol gets all the attention"
         intro="Most people have had a cholesterol test. Almost no one has had their omega-3 index measured. A high index of around 8% is linked to roughly 90% lower sudden cardiac death risk compared to a low index of 4%. A low index has been associated with a mortality signal comparable to smoking. It is not on any standard NHS panel. Here is what the evidence says and why it belongs in any serious cardiovascular workup."
         ctas={[
-          { href: "/blood-tests/biological-age", label: `See the Longevity Panel, ${TOTAL["longevity-panel"]} total, includes the omega-3 index →` },
+          { href: "/blood-tests/biological-age", label: `See Veridian Longevity Plus, ${TOTAL["longevity-panel"]} total, includes the omega-3 index →` },
           { href: "/blood-tests/cardiovascular-risk", label: "View all cardiovascular markers →", variant: "tertiary" },
         ]}
       >
@@ -159,7 +159,7 @@ export default function Omega3Page() {
 
         <div style={callout}>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> the omega-3 index is included in our Longevity Panel ({TOTAL["longevity-panel"]} in total, including the clinic blood draw fee). It is not part of our other panels. The Longevity Panel includes a GP-written interpretation.
+            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> the omega-3 index is included in Veridian Longevity Plus ({TOTAL["longevity-panel"]} in total, including the clinic blood draw fee). It is not part of our other panels. Veridian Longevity Plus includes a GP-written interpretation.
           </p>
         </div>
 

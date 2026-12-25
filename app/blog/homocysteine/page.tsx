@@ -106,7 +106,7 @@ const faqSchema = {
       name: "Can I get a homocysteine blood test privately in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Veridian Clinic includes homocysteine in our Metabolic Baseline and Longevity Panel blood tests. Blood is taken from a vein at a Randox clinic. Results are reviewed by a UK GP and returned with a clinical interpretation report.",
+        text: "Yes. Veridian Clinic includes homocysteine in our Veridian Complete and Veridian Longevity Plus blood tests. Blood is taken from a vein at a Randox clinic. Results are reviewed by a UK GP and returned with a clinical interpretation report.",
       },
     },
     {
@@ -139,7 +139,7 @@ export default function HomocysteinePage() {
         heroImage="/blog/homocysteine.jpg"
         heroAlt="Homocysteine molecular structure and cardiovascular risk visualization"
         ctas={[
-          { href: bookUrl("baseline"), label: "Book Metabolic Baseline homocysteine included →" },
+          { href: bookUrl("baseline"), label: "Book Veridian Complete homocysteine included →" },
           { href: "/metabolic-turnaround", label: "Explore the 90-Day Metabolic Turnaround programme →", variant: "secondary" },
           { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
@@ -225,7 +225,7 @@ export default function HomocysteinePage() {
 
         <div style={{ padding: "18px 20px", background: "var(--iv)", borderLeft: "3px solid var(--go)" }}>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> homocysteine is included in both the Metabolic Baseline ({TOTAL["metabolic-baseline"]}) and Longevity Panel ({TOTAL["longevity-panel"]}), alongside ApoB, fasting insulin, Lp(a), and a full lipid fractionation. The combination provides a substantially more complete cardiovascular and metabolic picture than any single marker alone.
+            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> homocysteine is included in both Veridian Complete ({TOTAL["metabolic-baseline"]}) and Veridian Longevity Plus ({TOTAL["longevity-panel"]}), alongside ApoB, fasting insulin, Lp(a), and a full lipid fractionation. The combination provides a substantially more complete cardiovascular and metabolic picture than any single marker alone.
           </p>
         </div>
 
@@ -245,7 +245,7 @@ export default function HomocysteinePage() {
           In the patients Veridian sees most often, high-performing adults in their 30s, 40s, and 50s who want to act early on metabolic and cardiovascular risk, homocysteine rarely sits in isolation. Elevated homocysteine often accompanies insulin resistance, because the metabolic stress of hyperinsulinaemia affects multiple methylation pathways. It is associated with lower HDL, higher triglycerides, and central adiposity in ways that overlap substantially with the metabolic syndrome phenotype.
         </p>
         <p style={paragraph}>
-          When we review a patient's Metabolic Baseline results, homocysteine is one of several markers we read in combination: alongside fasting insulin (to assess metabolic health), ApoB (to quantify atherogenic particle burden), Lp(a) (to assess genetic cardiovascular risk), and hsCRP (to assess systemic inflammation). None of these markers is sufficient on its own. Together, they give a coherent picture of where the patient's cardiometabolic trajectory is heading, and whether early action through nutrition, exercise, supplementation, or medication can alter that trajectory before symptoms appear.
+          When we review a patient's Veridian Complete results, homocysteine is one of several markers we read in combination: alongside fasting insulin (to assess metabolic health), ApoB (to quantify atherogenic particle burden), Lp(a) (to assess genetic cardiovascular risk), and hsCRP (to assess systemic inflammation). None of these markers is sufficient on its own. Together, they give a coherent picture of where the patient's cardiometabolic trajectory is heading, and whether early action through nutrition, exercise, supplementation, or medication can alter that trajectory before symptoms appear.
         </p>
         <p style={paragraph}>
           This is the practical value of measuring homocysteine privately in the UK: not as a single diagnostic test, but as one piece of evidence in a comprehensive, GP-reviewed clinical workup that genuinely extends beyond what standard NHS screening offers.
@@ -265,7 +265,7 @@ export default function HomocysteinePage() {
             },
             {
               q: "Can I get a homocysteine blood test privately in the UK?",
-              a: "Yes. Veridian Clinic includes homocysteine in the Metabolic Baseline and Longevity Panel. Blood is taken from a vein at a Randox clinic. Results are reviewed by a UK GP and returned with a clinical interpretation.",
+              a: "Yes. Veridian Clinic includes homocysteine in Veridian Complete and Veridian Longevity Plus. Blood is taken from a vein at a Randox clinic. Results are reviewed by a UK GP and returned with a clinical interpretation.",
             },
             {
               q: "Does lowering homocysteine reduce cardiovascular risk?",
@@ -284,7 +284,7 @@ export default function HomocysteinePage() {
           <li>Elevated levels are most commonly caused by low folate, B12, or B6, correctable with appropriate supplementation.</li>
           <li>The MTHFR C677T polymorphism increases susceptibility to elevated homocysteine when B-vitamin status is suboptimal.</li>
           <li>Best interpreted alongside ApoB, fasting insulin, Lp(a), hsCRP, and full lipid fractionation, not in isolation.</li>
-          <li>Veridian's Metabolic Baseline and Longevity Panel both include homocysteine as part of a comprehensive cardiovascular workup.</li>
+          <li>Veridian Complete and Veridian Longevity Plus both include homocysteine as part of a comprehensive cardiovascular workup.</li>
         </ul>
 
         <p style={{ fontSize: ".9rem", color: "var(--sl3)", lineHeight: 1.8, borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 16 }}>
