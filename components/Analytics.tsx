@@ -57,6 +57,8 @@ function loadGA4() {
 
 export default function Analytics() {
   useEffect(() => {
+    // Admin pages show patient details, and the Blueprint puts the patient's name in the page title.
+    if (window.location.pathname.startsWith("/admin")) return;
     const stored = localStorage.getItem("vc_cookie_consent");
     if (stored === "granted") {
       loadMetaPixel();
