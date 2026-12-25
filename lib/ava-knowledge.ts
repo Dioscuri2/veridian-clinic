@@ -49,6 +49,11 @@ METABOLIC AND LONGEVITY PACKAGES
    Book: online from the page below
    Page: veridianclinic.com/discovery-call
 
+1b. Veridian Essential, ${TOTAL["veridian-essential"]} total
+   Includes: the core metabolic and cardiovascular blood panel (blood sugar, fasting insulin, ApoB, lipoprotein(a), full lipids, liver, kidney, thyroid, iron studies, vitamin D), a GP-written interpretation and a 15-minute results consultation. It does not include homocysteine, a glucose monitor or a consultation before the tests.
+   Best for: people who want the core panel read by a GP without the fuller Veridian Complete assessment
+   Page: veridianclinic.com/assessments
+
 2. Veridian Complete, ${TOTAL["metabolic-baseline"]} total
    Includes: initial clinical consultation, advanced metabolic blood panel, 14-day CGM glucose monitor, follow-up consultation, personalised written action plan
    Best for: a comprehensive health baseline covering blood sugar, cholesterol, inflammation, liver, kidney and thyroid

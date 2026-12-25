@@ -97,6 +97,29 @@ const comparisonRows = [
 
 const bloodPanels = [
   {
+    name: "Veridian Essential",
+    subtitle: "The core metabolic and heart panel",
+    price: TOTAL["veridian-essential"],
+    tag: "Core",
+    tagColor: "var(--go)",
+    description: "The blood panel at the centre of Veridian Complete, on its own. It covers blood sugar, insulin, cholesterol quality, inflammation, liver, kidney and thyroid.",
+    markers: [
+      "HbA1c, fasting glucose, fasting insulin and C-peptide",
+      "Thyroid with antibodies, ferritin with iron studies, and vitamin D",
+      "ApoB + full lipid profile",
+      "Apolipoprotein A-I + Apolipoprotein E",
+      "Lipoprotein(a) + Small dense LDL",
+      "Adiponectin: the fat-cell hormone that tracks insulin sensitivity",
+      "CRP, a marker of inflammation",
+      "Liver health: ALT, AST, GGT",
+      "Uric acid + advanced kidney markers",
+    ],
+    youGet: "GP-written interpretation of your results and a 15-minute results consultation. Veridian Complete adds homocysteine, a 14-day glucose monitor and a first consultation before your tests.",
+    slug: "veridian-essential",
+    href: bookUrl("veridian-essential"),
+    featured: false,
+  },
+  {
     name: "Veridian Complete",
     subtitle: "The Cardiovascular & Metabolic Work-Up",
     price: TOTAL["metabolic-baseline"],
