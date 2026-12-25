@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "Vigorous Exercise and Longevity UK Four Minutes a Day and the Evidence Behind It | Veridian Clinic" },
@@ -109,12 +109,12 @@ export default function VigorousExercisePage() {
         datePublished="2026-06-23"
         dateModified="2026-06-23"
         eyebrow="Longevity Medicine · Physical Activity"
-        title="Four minutes a day: the most powerful longevity intervention is also the cheapest"
+        title="Four minutes a day: what short bursts of vigorous exercise can do"
         intro="Around four cumulative minutes of vigorous exercise per day is linked to roughly 36% lower all-cause and cancer mortality in large population studies. One vigorous minute carries approximately the cancer-risk benefit of two and a half hours of gentle walking. It does not require a gym, a class, or an hour of dedicated time. This guide explains what the evidence shows, what vigorous actually means, and why the body responds to the physiological effort regardless of context."
         ctas={[
-          { href: bookUrl("fatigue-energy"), label: "Book the Energy & Fatigue Panel £249, includes thyroid, iron and metabolic markers →" },
+          { href: bookUrl("fatigue-energy"), label: `Book the Energy & Fatigue Panel ${TOTAL["fatigue-energy"]}, includes thyroid, iron and metabolic markers →` },
           { href: "/assessments", label: "View all assessment pathways", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <div style={callout}>
@@ -244,7 +244,7 @@ export default function VigorousExercisePage() {
           {" · "}
           <Link href="/blog/reversing-metabolic-syndrome" style={{ color: "var(--go)", textDecoration: "underline" }}>Metabolic syndrome remission</Link>
           {" · "}
-          <Link href="/blood-tests/fatigue-energy" style={{ color: "var(--go)", textDecoration: "underline" }}>Energy &amp; Fatigue blood test £249</Link>
+          <Link href="/blood-tests/fatigue-energy" style={{ color: "var(--go)", textDecoration: "underline" }}>Energy &amp; Fatigue blood test {TOTAL["fatigue-energy"]}</Link>
         </p>
       </ClinicalArticleLayout>
     </>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
 import Image from "next/image";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "Lipoprotein(a), ApoB and Triglycerides The Cardiovascular Triple Threat | Veridian Clinic" },
@@ -88,8 +88,8 @@ export default function LpaApoBTriglyceridesPage() {
         heroAlt="Arterial cross-section showing Lp(a), ApoB, and triglyceride cardiovascular risk"
         ctas={[
           { href: bookUrl("baseline"), label: "Book the Metabolic Baseline, which includes ApoB and Lp(a) →" },
-          { href: bookUrl("longevity-panel"), label: "Book the Longevity Panel £795", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: bookUrl("longevity-panel"), label: `Book the Longevity Panel ${TOTAL["longevity-panel"]}`, variant: "secondary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <p style={paragraph}>
@@ -329,10 +329,10 @@ export default function LpaApoBTriglyceridesPage() {
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <Link href={bookUrl("baseline")} className="btn btn-go" style={{ fontSize: ".88rem" }}>
-              Book the Metabolic Baseline £595 →
+              Book the Metabolic Baseline {TOTAL["metabolic-baseline"]} →
             </Link>
             <Link href={bookUrl("longevity-panel")} className="btn" style={{ fontSize: ".88rem", background: "transparent", border: "1px solid rgba(246,241,232,.25)", color: "rgba(246,241,232,.8)" }}>
-              Longevity Panel £795
+              Longevity Panel {TOTAL["longevity-panel"]}
             </Link>
           </div>
         </div>

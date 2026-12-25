@@ -1,4 +1,4 @@
-import { bookUrl } from "@/data/panels";
+import { COLLECTION_METHOD, COLLECTION_PAYMENT } from "@/data/panels";
 const BREVO_API_KEY = process.env.BREVO_API_KEY || "";
 const BREVO_BASE = "https://api.brevo.com/v3";
 
@@ -144,33 +144,12 @@ function buildPatientEmail(firstName: string, panel: PanelInfo): string {
             ${markerRows}
           </table>
 
-          <!-- Collection options -->
+          <!-- Sample collection -->
           <table cellpadding="0" cellspacing="0" width="100%" style="background:#f6f1e8;margin-bottom:28px;">
             <tr><td style="padding:20px 24px;">
-              <p style="margin:0 0 14px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2c2a26;">Your collection options</p>
-              <table cellpadding="0" cellspacing="0" width="100%">
-                <tr>
-                  <td style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:.86rem;color:#5a534a;line-height:1.6;">
-                    <strong style="color:#2c2a26;">📦 Home collection kit</strong><br>
-                    We post a fingerprick collection kit to your door. Take your sample at your convenience and return it by pre-paid post.
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:.86rem;color:#5a534a;line-height:1.6;">
-                    <strong style="color:#2c2a26;">📍 Walk-in near you</strong><br>
-                    Book a venous draw at a collection centre near you, including Holland &amp; Barrett and Superdrug locations nationwide.
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:8px 0;font-size:.86rem;color:#5a534a;line-height:1.6;">
-                    <strong style="color:#2c2a26;">🩺 Nurse home visit</strong><br>
-                    A trained phlebotomist visits your home for a venous draw. Ideal if you prefer not to travel.
-                  </td>
-                </tr>
-              </table>
-              <p style="margin:12px 0 0;font-size:.78rem;color:#8a8278;line-height:1.6;">
-                Dr Tosin will confirm your preferred collection method and send full instructions within 24 hours.
-              </p>
+              <p style="margin:0 0 14px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2c2a26;">How your sample is taken</p>
+              <p style="margin:0 0 10px;font-size:.86rem;color:#5a534a;line-height:1.7;">${COLLECTION_METHOD}</p>
+              <p style="margin:0;font-size:.86rem;color:#5a534a;line-height:1.7;">${COLLECTION_PAYMENT}</p>
             </td></tr>
           </table>
 
@@ -192,8 +171,8 @@ function buildPatientEmail(firstName: string, panel: PanelInfo): string {
               <p style="margin:0 0 14px;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c8a84b;">What happens next</p>
               <table cellpadding="0" cellspacing="0" width="100%">
                 ${[
-                  ["Within 24 hours", "Dr Tosin will email you to confirm your collection method and send your kit or booking details."],
-                  ["Sample collection", "Take your sample using your chosen method. Return or drop off as instructed."],
+                  ["Within 24 hours", "Dr Tosin will email you to arrange your Randox clinic appointment."],
+                  ["Sample collection", "A trained professional takes blood from a vein at the clinic."],
                   ["Lab processing", "Your sample is processed by our nationally accredited UK pathology laboratory. Results typically available within 3 to 5 working days of receipt."],
                   ["Your GP report", "Dr Tosin prepares a written clinical interpretation of every marker, not just reference ranges, and sends it directly to you with a personalised next-step recommendation."],
                 ].map(([step, detail]) => `
@@ -272,7 +251,7 @@ function buildDrTosinNotification(patientName: string, patientEmail: string, pan
       </div>
       <div style="margin-top:12px;padding:14px 18px;background:#f6f1e8;border-left:3px solid #c8a84b;">
         <p style="margin:0;font-size:13px;color:#5a534a;line-height:1.7;">
-          <strong>Action needed:</strong> contact ${patientName || "the patient"} at <a href="mailto:${patientEmail}" style="color:#c8a84b;">${patientEmail}</a> within 24 hours to confirm their preferred collection method (home kit / walk-in / nurse visit) and place the Randox order.
+          <strong>Action needed:</strong> contact ${patientName || "the patient"} at <a href="mailto:${patientEmail}" style="color:#c8a84b;">${patientEmail}</a> within 24 hours to arrange the Randox clinic appointment and place the Randox order.
         </p>
       </div>
     </div>

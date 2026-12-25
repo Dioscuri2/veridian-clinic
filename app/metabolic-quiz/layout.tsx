@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "Free Metabolic Age Quiz | Veridian Clinic" },
-  description: "Find out your metabolic age in 10 questions. Free quiz built by a private GP. Discover how your energy, weight, sleep and glucose balance compare to your chronological age.",
+  title: { absolute: "Free Health Questionnaire | Veridian Clinic" },
+  description: "Ten short questions about sleep, energy, activity and eating, from a private GP clinic. See the areas that may be worth talking through with a GP. Takes about two minutes.",
   alternates: { canonical: "https://veridianclinic.com/metabolic-quiz" },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
-    title: "Free Metabolic Age Quiz | Veridian Clinic",
-    description: "10 questions. Your metabolic age. Free from a private GP clinic.",
+    title: "Free Health Questionnaire | Veridian Clinic",
+    description: "Ten short questions from a private GP clinic. See the areas worth talking through with a GP.",
     url: "https://veridianclinic.com/metabolic-quiz",
     type: "website",
   },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "Do Multivitamins Work UK What the COSMOS Trials Actually Found | Veridian Clinic" },
@@ -86,7 +86,7 @@ const faqSchema = {
       name: "How do I find out which nutrients I am actually short on?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A blood test is the most reliable way to identify specific nutrient deficiencies. Veridian Clinic's Fatigue and Energy Panel includes vitamin D, vitamin B12, folate, ferritin, and iron studies, which are among the most clinically significant nutrients commonly found to be suboptimal in UK adults. The Longevity Panel (150+ markers) provides a more comprehensive picture. Both panels include a GP-written interpretation that distinguishes between lab normal and genuinely optimal for your specific situation.",
+        text: "A blood test is the most reliable way to identify specific nutrient deficiencies. Veridian Clinic's Fatigue and Energy Panel includes vitamin D, vitamin B12, folate, ferritin, and iron studies, which are among the most clinically significant nutrients commonly found to be suboptimal in UK adults. The Longevity Panel provides a more comprehensive picture. Both panels include a GP-written interpretation that distinguishes between lab normal and genuinely optimal for your specific situation.",
       },
     },
   ],
@@ -104,9 +104,9 @@ export default function MultivitaminsPage() {
         title='"Multivitamins are useless" is officially outdated'
         intro="Three large randomised controlled trials in adults 65 and over found that a standard off-the-shelf multivitamin slowed global cognitive ageing by roughly two years and episodic memory ageing by roughly five years compared to placebo. This is not the finding medicine expected. Here is what the COSMOS trials actually showed, why widespread micronutrient shortfalls are more common than most people assume, and why testing beats guessing."
         ctas={[
-          { href: bookUrl("fatigue-energy"), label: "Book Fatigue and Energy Panel £249, includes key micronutrients →" },
-          { href: bookUrl("longevity-panel"), label: "Book Longevity Panel 150+ markers £795", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: bookUrl("fatigue-energy"), label: `Book Fatigue and Energy Panel ${TOTAL["fatigue-energy"]}, includes key micronutrients →` },
+          { href: bookUrl("longevity-panel"), label: `Book Longevity Panel ${TOTAL["longevity-panel"]}`, variant: "secondary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <div style={callout}>
@@ -184,7 +184,7 @@ export default function MultivitaminsPage() {
             },
             {
               q: "How do I find out which nutrients I am actually short on?",
-              a: "A blood test is the most reliable approach. Veridian Clinic's Fatigue and Energy Panel includes vitamin D, B12, folate, ferritin, and iron studies. The Longevity Panel provides a more comprehensive picture across 150+ markers. Both include a GP-written interpretation that distinguishes lab normal from optimal.",
+              a: "A blood test is the most reliable approach. Veridian Clinic's Fatigue and Energy Panel includes vitamin D, B12, folate, ferritin, and iron studies. The Longevity Panel provides a more comprehensive picture. Both include a GP-written interpretation that distinguishes lab normal from optimal.",
             },
           ].map(({ q, a }) => (
             <div key={q} style={{ borderTop: "1px solid rgba(44,42,38,.08)", paddingTop: 16 }}>
@@ -210,7 +210,7 @@ export default function MultivitaminsPage() {
           {" · "}
           <Link href="/blood-tests/fatigue-energy" style={{ color: "var(--go)", textDecoration: "underline" }}>Private Fatigue and Energy Blood Test UK</Link>
           {" · "}
-          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Longevity Panel 150+ markers</Link>
+          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Longevity Panel</Link>
         </p>
       </ClinicalArticleLayout>
     </>

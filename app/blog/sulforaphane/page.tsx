@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "Sulforaphane UK Benefits Evidence and How to Get It From Food | Veridian Clinic" },
@@ -112,9 +112,9 @@ export default function SulforaphanePage() {
         title="The compound in broccoli sprouts that helps your body clean up after city living"
         intro="Sulforaphane does not act as a conventional antioxidant. It activates NRF2, a master genetic switch that prompts your own cells to upregulate glutathione production and phase-2 detoxification enzymes. Human trials show it can reduce oxidative DNA damage by up to 40% and clear environmental carcinogens faster. The catch: cooking destroys the enzyme that makes it. Here is the evidence, the mechanism, and what actually works as a source."
         ctas={[
-          { href: bookUrl("longevity-panel"), label: "Book Longevity Panel £795, oxidative stress markers included →" },
+          { href: bookUrl("longevity-panel"), label: `Book Longevity Panel ${TOTAL["longevity-panel"]}, oxidative stress markers included →` },
           { href: "/assessments", label: "View all assessment pathways", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <div style={callout}>
@@ -213,7 +213,7 @@ export default function SulforaphanePage() {
           <li>Broccoli sprouts contain roughly 100 times more glucoraphanin than mature broccoli.</li>
           <li>Cooking destroys myrosinase, the enzyme required for conversion. Cooked broccoli delivers minimal sulforaphane without a myrosinase source.</li>
           <li>Adding half a teaspoon of ground mustard seed to cooked broccoli restores around four times the bioavailability of cooked broccoli alone.</li>
-          <li>DNA damage is upstream of both cancer and biological ageing; consistent reductions across multiple human trials are clinically meaningful.</li>
+          <li>Small human trials report lower markers of DNA damage. That does not show that sulforaphane prevents cancer or slows ageing.</li>
         </ul>
 
         <p style={{ fontSize: ".9rem", color: "var(--sl3)", lineHeight: 1.8, borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 16 }}>
@@ -224,7 +224,7 @@ export default function SulforaphanePage() {
           {" · "}
           <Link href="/blog/omega-3" style={{ color: "var(--go)", textDecoration: "underline" }}>Omega-3 index and cardiovascular risk</Link>
           {" · "}
-          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Longevity Panel 150+ markers</Link>
+          <Link href="/blood-tests/biological-age" style={{ color: "var(--go)", textDecoration: "underline" }}>Longevity Panel</Link>
         </p>
       </ClinicalArticleLayout>
     </>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "Omega-3 Index Test UK The Cardiovascular Marker Your Blood Panel Doesn't Include | Veridian Clinic" },
@@ -86,7 +86,7 @@ const faqSchema = {
       name: "Can I get an omega-3 index test privately in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. The omega-3 index is included in Veridian Clinic's Cardiovascular Risk Panel (£349) and Longevity Panel (£795), both of which also include ApoB, Lp(a), homocysteine, and other markers not included on standard NHS cardiovascular panels. Results are reviewed by a GP and returned with a written clinical interpretation.",
+        text: `Yes. The omega-3 index is included in Veridian Clinic's Longevity Panel (${TOTAL["longevity-panel"]} in total, including the clinic blood draw fee), alongside ApoB, Lp(a) and homocysteine. Blood is taken from a vein at a Randox clinic. Results are reviewed by a GP and returned with a written clinical interpretation.`,
       },
     },
     {
@@ -112,8 +112,7 @@ export default function Omega3Page() {
         title="The blood marker that predicts your heart risk better than cholesterol gets all the attention"
         intro="Most people have had a cholesterol test. Almost no one has had their omega-3 index measured. A high index of around 8% is linked to roughly 90% lower sudden cardiac death risk compared to a low index of 4%. A low index has been associated with a mortality signal comparable to smoking. It is not on any standard NHS panel. Here is what the evidence says and why it belongs in any serious cardiovascular workup."
         ctas={[
-          { href: bookUrl("cardiovascular-risk"), label: "Book Cardiovascular Risk Panel £349, includes omega-3 index →" },
-          { href: bookUrl("longevity-panel"), label: "Book Longevity Panel 150+ markers £795", variant: "secondary" },
+          { href: "/blood-tests/biological-age", label: `See the Longevity Panel, ${TOTAL["longevity-panel"]} total, includes the omega-3 index →` },
           { href: "/blood-tests/cardiovascular-risk", label: "View all cardiovascular markers →", variant: "tertiary" },
         ]}
       >
@@ -155,12 +154,12 @@ export default function Omega3Page() {
           Two large randomised controlled trials have directly examined whether omega-3 supplementation reduces cardiovascular events. REDUCE-IT enrolled approximately 8,000 patients with elevated triglycerides and either established cardiovascular disease or diabetes with risk factors, and randomised them to high-dose prescription EPA (icosapentaenoic acid, 4 g per day) versus placebo. It found a 25% reduction in major adverse cardiovascular events, including a significant reduction in cardiovascular death. VITAL enrolled over 25,000 adults from the general US population in a factorial design testing vitamin D and omega-3. The omega-3 arm (1 g combined EPA and DHA per day) found a significant reduction in cardiovascular death, non-fatal heart attack, and total mortality in analyses of the full trial and subgroups with low baseline fish consumption.
         </p>
         <p style={paragraph}>
-          Separately, research on the relationship between omega-3 status and epigenetic ageing found that approximately 1.1 g per day of combined EPA and DHA appears to be a threshold above which a meaningful slowing of biological ageing can be detected. The mechanism here likely involves the anti-inflammatory and membrane effects described above, operating across long time periods rather than on any single acute event.
+          Claims that omega-3 slows biological ageing go further than the evidence. Laboratory measures of ageing are still being validated, and a change in one does not show that anyone lives longer or stays healthier.
         </p>
 
         <div style={callout}>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> the omega-3 index is included in the Cardiovascular Risk Panel (£349) alongside ApoB, Lp(a), homocysteine, hsCRP, small dense LDL, and fasting insulin. It is also part of the Longevity Panel (£795). Both panels include a GP-written interpretation of results against optimal ranges rather than standard lab reference ranges.
+            <strong style={{ color: "var(--fo)" }}>Veridian Clinic note:</strong> the omega-3 index is included in our Longevity Panel ({TOTAL["longevity-panel"]} in total, including the clinic blood draw fee). It is not part of our other panels. The Longevity Panel includes a GP-written interpretation.
           </p>
         </div>
 

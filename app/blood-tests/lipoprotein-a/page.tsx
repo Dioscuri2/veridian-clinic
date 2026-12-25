@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
+import { TotalsNote } from "@/components/PanelCost";
 
 export const metadata: Metadata = {
   title: { absolute: "Lipoprotein(a) Blood Test UK: Private Lp(a) Testing | Veridian Clinic" },
   description:
-    "A private Lp(a) blood test in the UK measures your lipoprotein(a) level, a genetically determined cardiovascular risk marker that the NHS doesn't routinely test. Affects 1 in 5 people. Included in Veridian panels from £199, including the Cardiovascular panel (£349) and the Longevity Panel (£795), interpreted by a GP with a personalised action plan.",
+    `A private Lp(a) blood test in the UK measures your lipoprotein(a) level, a genetically determined cardiovascular risk marker that the NHS doesn't routinely test. Affects 1 in 5 people. Included in Veridian panels from ${TOTAL["metabolic-weight"]}, including the Cardiovascular panel (${TOTAL["cardiovascular-risk"]}) and the Longevity Panel (${TOTAL["longevity-panel"]}), interpreted by a GP with a personalised action plan.`,
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/lipoprotein-a",
   },
@@ -68,8 +69,8 @@ export default function LipoproteinATestPage() {
         title="Lipoprotein(a) blood test UK: the genetically inherited cardiovascular risk the NHS doesn&apos;t routinely check"
         intro="Lipoprotein(a), written Lp(a) and pronounced &apos;LP little a&apos;, is one of the most significant independent cardiovascular risk factors in the population. It is largely determined by genetics, barely changed by lifestyle, and invisible on any standard NHS lipid panel. Approximately 1 in 5 UK adults carries levels that meaningfully elevate their lifetime risk of heart attack, stroke, and aortic valve disease."
         ctas={[
-          { href: bookUrl("longevity-panel"), label: "Book Longevity Panel (Lp(a) included) £795 →" },
-          { href: bookUrl("baseline"), label: "Book Metabolic Baseline £595", variant: "secondary" },
+          { href: bookUrl("longevity-panel"), label: `Book Longevity Panel (Lp(a) included) ${TOTAL["longevity-panel"]} →` },
+          { href: bookUrl("baseline"), label: `Book Metabolic Baseline ${TOTAL["metabolic-baseline"]}`, variant: "secondary" },
         ]}
       >
         <p style={paragraph}>
@@ -150,18 +151,19 @@ export default function LipoproteinATestPage() {
 
         <h2 className="cg" style={sectionHeading}>Which Veridian panels include Lp(a)?</h2>
         <p style={paragraph}>
-          Lp(a) is included in the Weight &amp; Metabolism panel (£199), the Cardiovascular panel (£349), the Women&apos;s Health and Men&apos;s Health panels (£375 each), the Metabolic Baseline (£595) and the Longevity Panel (£795). The Longevity Panel is the widest of these and includes 150+ markers covering cardiovascular risk, metabolic function, organ health, hormones, inflammation, and a biological age estimate. Lp(a) is interpreted alongside ApoB, fasting insulin, triglycerides, HbA1c and inflammatory markers, the full cardiovascular context that makes a single Lp(a) number clinically meaningful.
+          Lp(a) is included in the Weight &amp; Metabolism panel ({TOTAL["metabolic-weight"]}), the Cardiovascular panel ({TOTAL["cardiovascular-risk"]}), the Women&apos;s Health and Men&apos;s Health panels ({TOTAL["womens-hormones"]} each), the Metabolic Baseline ({TOTAL["metabolic-baseline"]}) and the Longevity Panel ({TOTAL["longevity-panel"]}). The Longevity Panel is the widest of these and covers cardiovascular risk, metabolic function, organ health, hormones and inflammation. Lp(a) is interpreted alongside ApoB, fasting insulin, triglycerides, HbA1c and inflammatory markers, the full cardiovascular context that makes a single Lp(a) number clinically meaningful.
         </p>
         <p style={paragraph}>
           Every Longevity Panel result is accompanied by a GP-written report that explains what your Lp(a) level means for your lifetime cardiovascular risk, how it should influence your approach to ApoB management, and whether any specialist review or further investigation is indicated.
         </p>
 
         <ul className="chk">
-          <li>Lp(a) included in Weight &amp; Metabolism (£199), Cardiovascular (£349) and the Longevity Panel (£795).</li>
+          <li>Lp(a) included in Weight &amp; Metabolism ({TOTAL["metabolic-weight"]}), Cardiovascular ({TOTAL["cardiovascular-risk"]}) and the Longevity Panel ({TOTAL["longevity-panel"]}).</li>
           <li>Interpreted alongside ApoB, fasting insulin and the full cardiovascular risk picture.</li>
           <li>Nationally accredited UK laboratory processing.</li>
           <li>GP-written results report with personalised action plan.</li>
         </ul>
+        <TotalsNote />
 
         <p style={{ fontSize: ".9rem", color: "var(--sl3)", lineHeight: 1.8, borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 16 }}>
           Related reading:{" "}
@@ -183,11 +185,11 @@ export default function LipoproteinATestPage() {
           <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
           <div style={{ display: "grid", gap: 10 }}>
             {[
-              { href: "/blood-tests/apob", label: "ApoB Blood Test", note: "From £199 (Weight & Metabolism)" },
-              { href: "/blood-tests/biological-age", label: "Biological Age Test", note: "£795 (Longevity Panel)" },
-              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
-              { href: "/blood-tests/fatigue-energy", label: "Energy & Fatigue Panel", note: "£249" },
-              { href: "/blood-tests/cardiovascular-risk", label: "Cardiovascular Risk Panel", note: "£349" },
+              { href: "/blood-tests/apob", label: "ApoB Blood Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
+              { href: "/blood-tests/biological-age", label: "Longevity Panel", note: TOTAL["longevity-panel"] },
+              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
+              { href: "/blood-tests/fatigue-energy", label: "Energy & Fatigue Panel", note: TOTAL["fatigue-energy"] },
+              { href: "/blood-tests/cardiovascular-risk", label: "Cardiovascular Risk Panel", note: TOTAL["cardiovascular-risk"] },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>

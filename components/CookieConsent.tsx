@@ -53,7 +53,7 @@ export default function CookieConsent() {
         maxWidth: 700,
         flex: 1,
       }}>
-        We use essential cookies to make this site work. With your consent, we also use Google Analytics and Meta Pixel to understand how visitors use the site.{" "}
+        We use essential cookies to make this site work. With your consent, we also use Google Analytics to understand how visitors use the site. We do not use advertising cookies.{" "}
         <Link href="/cookies" style={{ color: "rgba(200,168,75,.9)", textDecoration: "underline" }}>
           Cookie policy
         </Link>

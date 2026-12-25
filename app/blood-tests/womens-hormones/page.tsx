@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
 import PanelComparison from "@/components/PanelComparison";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
 
 export const metadata: Metadata = {
   title: { absolute: "Perimenopause Blood Test UK: Private Women's Hormone Panel | Veridian Clinic" },
   description:
-    "A private perimenopause and women's hormone blood test in the UK. Oestradiol, FSH, LH, progesterone, testosterone, thyroid, Lp(a) and fasting insulin. GP-reviewed written interpretation. Is It My Hormones? Panel, £375.",
+    `A private perimenopause and women's hormone blood test in the UK. Oestradiol, FSH, LH, progesterone, testosterone, thyroid, Lp(a) and fasting insulin. GP-reviewed written interpretation. Is It My Hormones? Panel, ${TOTAL["womens-hormones"]}.`,
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/womens-hormones",
   },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Perimenopause Blood Test UK: Private Women's Hormone Panel | Veridian Clinic",
     description:
-      "Private perimenopause and female hormone testing in the UK. Oestradiol, FSH, progesterone, testosterone, thyroid, Lp(a) and fasting insulin, interpreted by a GP. £375.",
+      `Private perimenopause and female hormone testing in the UK. Oestradiol, FSH, progesterone, testosterone, thyroid, Lp(a) and fasting insulin, interpreted by a GP. ${TOTAL["womens-hormones"]}.`,
     url: "https://veridianclinic.com/blood-tests/womens-hormones",
     type: "article",
   },
@@ -71,7 +72,7 @@ export default function WomensHormonesPage() {
         title="Is it my hormones? Private perimenopause &amp; women&apos;s hormone blood test UK"
         intro="You are exhausted. Your mood has shifted. You wake at 3am and can't get back to sleep. You've gained weight around your middle and nothing is moving it. Your GP has done a blood test and told you everything looks fine. This panel measures what that test didn't."
         ctas={[
-          { href: bookUrl("womens-hormones"), label: "Book Is It My Hormones? Panel £375 →" },
+          { href: bookUrl("womens-hormones"), label: `Book Is It My Hormones? Panel ${TOTAL["womens-hormones"]} →` },
           { href: "/perimenopause-guide", label: "Download the Free Perimenopause Guide", variant: "secondary" },
         ]}
       >
@@ -114,7 +115,7 @@ export default function WomensHormonesPage() {
         </p>
         <PanelComparison
           ourLabel="Is It My Hormones?"
-          ourPrice="£375"
+          ourPrice={TOTAL["womens-hormones"]}
           rows={[
             { feature: "Markers measured from one blood draw", ours: "42", theirs: "Varies" },
             { feature: "A named GMC-registered GP reviews every result", ours: true, theirs: "Often automated" },
@@ -149,22 +150,23 @@ export default function WomensHormonesPage() {
         </ul>
 
         <div style={callout}>
-          <p style={{ fontWeight: 700, color: "var(--fo)", marginBottom: 6 }}>Is It My Hormones? Panel · £375</p>
+          <p style={{ fontWeight: 700, color: "var(--fo)", marginBottom: 6 }}>Is It My Hormones? Panel · {TOTAL["womens-hormones"]}</p>
           <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.75 }}>
             Oestradiol, FSH, LH, Progesterone, Prolactin, Testosterone (total, with free testosterone calculated from SHBG), SHBG, Thyroid (TSH, FT3, FT4 + TPO antibodies), Lp(a), Fasting Insulin, HbA1c, Vitamin D<br />
-            GP-reviewed written report with personalised clinical interpretation, plus a 15 minute results consultation. No GP referral needed. Results in 3 to 5 working days. A £30 Randox phlebotomy fee is paid on the day.
+            GP-reviewed written report with personalised clinical interpretation, plus a 15 minute results consultation. No GP referral needed. Results in 3 to 5 working days.
           </p>
         </div>
+        <PanelCost slug="womens-hormones" />
 
         {/* Related tests */}
         <div style={{ borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 24, marginTop: 8 }}>
           <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
           <div style={{ display: "grid", gap: 10 }}>
             {[
-              { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: "£375" },
-              { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: "£249" },
+              { href: "/blood-tests/mens-testosterone", label: "Men's Testosterone & Hormone Panel", note: TOTAL["mens-testosterone"] },
+              { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: TOTAL["fatigue-energy"] },
               { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Blood Test", note: "Included in this panel" },
-              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
+              { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>

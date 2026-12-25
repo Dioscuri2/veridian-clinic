@@ -52,8 +52,8 @@ export async function GET(request: NextRequest) {
 
   const tierLabels: Record<string, string> = {
     guide: "Metabolic Reset Guide",
-    discovery: "Discovery Call",
-    "discovery-quiz": "Discovery Call (Quiz)",
+    discovery: "Personal Health Review",
+    "discovery-quiz": "Personal Health Review (Quiz)",
     "metabolic-screen": "Energy Screen",
     baseline: "Metabolic Baseline",
     "longevity-panel": "Longevity Panel",

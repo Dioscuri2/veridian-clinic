@@ -3,19 +3,20 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl } from "@/data/panels";
+import { getPanel, priceBreakdown, bookUrl, TOTAL } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
 
 const PAGE_URL = "https://veridianclinic.com/tired-all-the-time-blood-tests-normal";
 
 export const metadata: Metadata = {
   title: { absolute: "Tired All The Time But Blood Tests Normal? What Standard Panels Miss | Veridian Clinic" },
   description:
-    "Still exhausted after being told your blood tests are normal? A standard fatigue panel rarely includes free T3, thyroid antibodies, fasting insulin, C-peptide, transferrin saturation or vitamin D. Our GP-reviewed Energy & Fatigue panel measures all of them. £249.",
+    `Still exhausted after being told your blood tests are normal? A standard fatigue panel rarely includes free T3, thyroid antibodies, fasting insulin, C-peptide, transferrin saturation or vitamin D. Our GP-reviewed Energy & Fatigue panel measures all of them. ${TOTAL["fatigue-energy"]}.`,
   alternates: { canonical: PAGE_URL },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Tired All The Time But Blood Tests Normal? What Standard Panels Miss",
     description:
-      "Normal bloods and persistent exhaustion are not a contradiction. See which fatigue markers a standard panel leaves out, and what a fuller GP-reviewed panel measures instead. £249.",
+      `Normal bloods and persistent exhaustion are not a contradiction. See which fatigue markers a standard panel leaves out, and what a fuller GP-reviewed panel measures instead. ${TOTAL["fatigue-energy"]}.`,
     url: PAGE_URL,
     type: "article",
     locale: "en_GB",
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
   ],
 };
 
-const PRICE = "£249";
+const PRICE = TOTAL["fatigue-energy"];
 
 const paragraph = { fontSize: "clamp(.92rem,2vw,1rem)", color: "var(--sl2)", lineHeight: 1.95, maxWidth: 720 } as const;
 const h2Style = { fontSize: "clamp(1.5rem,3.4vw,2.1rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.25, marginBottom: 14 } as const;
@@ -93,7 +94,7 @@ const included = [
   "Kidney function including creatinine, urea, eGFR and cystatin C.",
   "A GP-reviewed written report interpreting every marker against your symptoms, with a prioritised action plan.",
   "A 15 minute results consultation with Dr Taiwo, included in the price.",
-  "Nationally accredited UK laboratory. Home collection kit, walk-in centre or nurse home visit.",
+  "Nationally accredited UK laboratory.",
 ];
 
 const faqs = [
@@ -111,7 +112,7 @@ const faqs = [
   },
   {
     q: "How much is it and what do I get?",
-    a: `The Energy & Fatigue panel is ${PRICE}. That includes the blood draw arrangement, the full analyte list, a written report reviewed by a GP that works through each marker in the context of your symptoms and tells you what to address first, and a 15 minute results consultation with Dr Taiwo. You do not need to buy anything else to understand your results.`,
+    a: `The Energy & Fatigue panel is ${PRICE} in total: ${priceBreakdown(getPanel("fatigue-energy")!)}. That includes the full analyte list, a written report reviewed by a GP that works through each marker in the context of your symptoms and tells you what to address first, and a 15 minute results consultation with Dr Taiwo. You do not need to buy anything else to understand your results.`,
   },
   {
     q: "Can I speak to a doctor about my results?",
@@ -119,7 +120,7 @@ const faqs = [
   },
   {
     q: "Can I speak to a doctor before I book?",
-    a: "Yes, separately. Discovery Core is a 30-minute live consultation with Dr Taiwo at £127, and it can be booked before or after testing. It is entirely optional and sits on top of the results consultation already included in the panel. If your symptom picture points somewhere this panel cannot look, we would rather tell you that on a call than sell you the wrong test.",
+    a: "Yes, separately. The Personal Health Review is a 30-minute live consultation with Dr Taiwo at £127, and it can be booked before or after testing. It is entirely optional and sits on top of the results consultation already included in the panel. If your symptom picture points somewhere this panel cannot look, we would rather tell you that on a call than sell you the wrong test.",
   },
   {
     q: "How quickly do results come back?",
@@ -177,7 +178,7 @@ export default function TiredAllTheTimeBloodTestsNormalPage() {
               Both of those things can be true at once. A normal result covers only the tests that were run. This page sets out which fatigue markers a standard panel usually leaves out, why each one changes the picture, and what to do next.
             </p>
             <div className="a3" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <a href={bookUrl("fatigue-energy")} className="btn btn-fo">Book the Energy &amp; Fatigue Panel {PRICE} →</a>
+              <a href={bookUrl("fatigue-energy")} className="btn btn-fo">Book the Energy &amp; Fatigue Panel, {PRICE} total →</a>
               <Link href="/blood-tests/fatigue-energy" className="btn btn-ol">See the full panel detail</Link>
             </div>
           </div>
@@ -311,15 +312,16 @@ export default function TiredAllTheTimeBloodTestsNormalPage() {
                   <li key={i}>{i}</li>
                 ))}
               </ul>
+              <div style={{ marginTop: 22 }}><PanelCost slug="fatigue-energy" /></div>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 26 }}>
-                <a href={bookUrl("fatigue-energy")} className="btn btn-fo">Book the Energy &amp; Fatigue Panel {PRICE} →</a>
+                <a href={bookUrl("fatigue-energy")} className="btn btn-fo">Book the Energy &amp; Fatigue Panel, {PRICE} total →</a>
                 <Link href="/blood-tests/fatigue-energy" className="btn btn-ol">Read the full panel detail</Link>
               </div>
             </article>
 
             <div style={{ display: "grid", gap: 10, marginTop: 20 }}>
               <Link href="/discovery-call" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>
-                <span style={{ fontSize: ".9rem", color: "var(--sl)", fontWeight: 500 }}>Would rather talk it through first? Discovery Core, 30 minutes with Dr Taiwo</span>
+                <span style={{ fontSize: ".9rem", color: "var(--sl)", fontWeight: 500 }}>Would rather talk it through first? A Personal Health Review is 30 minutes with Dr Taiwo</span>
                 <span style={{ fontSize: ".8rem", color: "var(--sl3)" }}>£127 →</span>
               </Link>
             </div>

@@ -82,7 +82,6 @@ export default function MarkersGuidePage() {
                 <div className="badge-row" style={{ marginBottom: 18 }}>
                   <span className="badge">Free GP-Led Guide</span>
                   <span className="badge">Built for prevention</span>
-                  <span className="badge">FB / IG ready</span>
                 </div>
                 <p className="lbl" style={{ marginBottom: 10 }}>
                   The GP-Led Guide to Longevity Biomarkers
@@ -182,23 +181,6 @@ export default function MarkersGuidePage() {
                   </div>
                 </div>
 
-                <div
-                  style={{
-                    display: "grid",
-                    gap: 10,
-                    background: "rgba(200,168,75,.08)",
-                    borderLeft: "3px solid var(--go)",
-                    padding: "16px 18px",
-                  }}
-                >
-                  <p style={{ fontSize: ".78rem", letterSpacing: ".14em", textTransform: "uppercase", color: "var(--fo)" }}>
-                    Why it converts well from social
-                  </p>
-                  <p style={{ fontSize: ".84rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-                    This is built as a single-focus lead magnet with a strong curiosity gap: not generic wellness advice,
-                    but seven clinically meaningful markers most people have never had properly explained.
-                  </p>
-                </div>
               </div>
 
               <div>

@@ -4,32 +4,33 @@ import { FONTS, CSS } from "@/components/globalStyles";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { DRAW_FEE, bookUrl, TOTAL } from "@/data/panels";
+import PanelCost, { TotalsNote } from "@/components/PanelCost";
 
 const plans = [
  {
- name: "Discovery Core",
+ name: "Personal Health Review",
  price: "£127",
  cadence: "Focused starting point",
  tier: "discovery",
- blurb: "A focused clinical discovery consultation to understand your symptoms, goals, family history and likely metabolic blind spots, then recommend the right next diagnostic step.",
+ blurb: "A GP consultation covering four areas of your health, with a written plan that is yours to use. This is a clinical assessment, not a blood test.",
  feats: [
- "30-minute clinical discovery consultation",
- "Review of symptoms, weight, energy, sleep and family history",
- "Early risk direction on likely missing-link markers",
- "Written next-step recommendation",
- "Nationwide virtual delivery",
+ "Health questionnaire before you meet",
+ "30-minute video consultation with a GP",
+ "Review of relevant blood results you already have",
+ "Written Personal Health Blueprint and 90-day action roadmap",
+ "Advice on further tests and follow-up, if any are needed",
  ],
- cta: "Book Your Appointment",
- feat: false,
- right_for: "Right for you if you want expert metabolic direction before choosing a full assessment.",
+ cta: "Book your review",
+ feat: true,
+ right_for: "Right for you if you want a GP's view before deciding whether you need any tests.",
  },
  {
  name: "Metabolic Baseline",
- price: "£595",
+ price: TOTAL["metabolic-baseline"],
  cadence: "Core assessment",
  tier: "baseline",
- blurb: "A longevity-focused baseline audit revealing the most actionable metabolic drivers of decline, with two clinical consultations, advanced biomarker testing and a 14-day CGM to capture what blood tests alone can't show.",
+ blurb: "A metabolic and cardiovascular blood panel with two GP consultations and a 14-day continuous glucose monitor (CGM), so your results are read alongside your history.",
  feats: [
  "Consultation 1 (initial clinical session): full history, goal-mapping and metabolic risk review",
  "Advanced panel: HbA1c, fasting insulin, ApoB, Lp(a), liver, kidney, inflammation and more",
@@ -38,8 +39,8 @@ const plans = [
  "Personalised written clinical action plan with prioritised next steps",
  ],
  cta: "Book Metabolic Baseline",
- feat: true,
- right_for: "Right for you if you want high-clarity answers on the markers most likely to explain drifting energy, weight and vascular risk, with two dedicated clinical sessions to act on them.",
+ feat: false,
+ right_for: "Right for you if you and a GP agree that a fuller set of metabolic and cardiovascular tests would be useful.",
  },
  {
  name: "12-Week Metabolic Reset",
@@ -50,14 +51,14 @@ const plans = [
  feats: [
  "Everything in the Metabolic Baseline",
  "Second CGM cycle: extended glucose monitoring over a further 14 days",
- "Fortnightly coaching support",
+ "Fortnightly check-ins",
  "Clinical review via partner providers where indicated",
  "Personalised nutrition, movement and recovery protocol",
  "End-of-programme review and forward plan",
  ],
  cta: "Apply for Reset",
  feat: false,
- right_for: "Right for you if metabolic dysfunction is already affecting how you feel and you want a supervised path back to control.",
+ right_for: "Right for you if you want structured support over twelve weeks and a GP agrees it is suitable for you.",
  },
  {
  name: "Executive Healthspan",
@@ -98,13 +99,15 @@ const bloodPanels = [
   {
     name: "Metabolic Baseline",
     subtitle: "The Cardiovascular & Metabolic Work-Up",
-    price: "£595",
-    tag: "Most Popular",
+    price: TOTAL["metabolic-baseline"],
+    tag: "Metabolic",
     tagColor: "var(--go)",
-    description: "A comprehensive audit revealing cardiovascular risk, insulin load and the liver/hormonal drivers of weight gain and metabolic ageing, most of which routine NHS panels miss entirely.",
+    description: "A broad look at blood sugar, insulin, cholesterol quality, inflammation, liver, kidney and thyroid, including several markers that routine checks do not usually cover.",
     markers: [
-      "Everything in the Energy & Fatigue panel",
-      "ApoB + full cardiovascular risk scoring",
+      "HbA1c, fasting glucose, fasting insulin and C-peptide",
+      "Thyroid with antibodies, ferritin with iron studies, and vitamin D",
+      "Homocysteine and hs-CRP",
+      "ApoB + full lipid profile",
       "Apolipoprotein A-I + Apolipoprotein E",
       "Lipoprotein(a) + Small dense LDL",
       "Adiponectin: the fat-cell hormone that tracks insulin sensitivity",
@@ -114,26 +117,27 @@ const bloodPanels = [
       "60+ data points in total",
     ],
     youGet: "Full metabolic blood panel + 14-day Lingo CGM + two GP consultations (initial clinical session and blood results review) + personalised written action plan with prioritised next steps.",
+    slug: "metabolic-baseline",
     href: bookUrl("baseline"),
     featured: true,
   },
   {
     name: "Longevity Panel",
-    subtitle: "The Biological Age Audit",
-    price: "£795",
+    subtitle: "Our broadest panel",
+    price: TOTAL["longevity-panel"],
     tag: "Premium",
     tagColor: "var(--fo)",
-    description: "The most complete picture of your biological age trajectory: 150+ data points spanning hormonal health, cardiovascular risk, gut integrity, Omega-3 status and pancreatic function.",
+    description: "Our widest set of blood tests, spanning hormones, cardiovascular risk, digestive health, Omega-3 status and pancreatic function.",
     markers: [
-      "Everything in the Metabolic Baseline",
+      "Blood sugar, insulin, ApoB, Lp(a), homocysteine, inflammation, liver, kidney and thyroid",
       "Full hormonal profile: Testosterone, SHBG, Oestradiol, FSH, LH, Progesterone",
       "Omega-3 index + Omega-6:3 ratio",
-      "Gut integrity: H. pylori, Anti-TTG antibodies",
+      "Digestive health: H. pylori, Anti-TTG antibodies",
       "Pancreatic health: Amylase, Lipase",
       "Total Antioxidant Status",
-      "150+ data points in total",
     ],
-    youGet: "Premium longevity blood panel + two GP consultations (initial assessment + results deep-dive) + comprehensive longevity report with biological age assessment and a personalised optimisation strategy.",
+    youGet: "GP-written report explaining the results that matter for you, a prioritised action plan and a 15-minute results consultation. It does not produce a 'biological age' figure.",
+    slug: "longevity-panel",
     href: bookUrl("longevity-panel"),
     featured: false,
   },
@@ -143,26 +147,27 @@ const targetedPanels = [
   {
     name: "Is It My Hormones?",
     subtitle: "Women's Hormonal Deep Dive",
-    price: "£375",
+    price: TOTAL["womens-hormones"],
     tag: "Women's Health",
     tagColor: "#9d5c8a",
-    guideBonus: "Perimenopause Reset Guide (worth £19.99, included free)",
+    guideBonus: "Perimenopause Reset Guide",
     description: "You're exhausted, your mood has shifted, you're not sleeping, and you've been told your blood tests are normal. This panel measures what standard GP panels don't: the full hormonal picture behind perimenopause, thyroid dysfunction, and the metabolic changes that make these symptoms worse.",
     markers: [
       "Full female hormones across the cycle: Oestradiol, FSH, LH, Progesterone, Prolactin, SHBG",
       "Testosterone (total + free) for energy, mood and drive; rarely tested in women",
       "Thyroid: TSH, FT3, FT4 + TPO antibodies, including autoimmune thyroid disease",
-      "Lipoprotein(a): rises in 60% of women during hormonal transition, missed by standard cholesterol tests",
+      "Lipoprotein(a): an inherited risk factor not covered by standard cholesterol tests",
       "Fasting insulin + HbA1c: the metabolic driver of perimenopausal weight gain",
       "Vitamin D",
     ],
     youGet: "GP-reviewed written interpretation of your full hormonal picture, with a clear explanation of what your results mean for your specific symptoms, not just reference ranges.",
+    slug: "womens-hormones",
     href: bookUrl("womens-hormones"),
   },
   {
     name: "Running on Empty",
     subtitle: "Men's Energy & Hormone Panel",
-    price: "£375",
+    price: TOTAL["womens-hormones"],
     tag: "Men's Health",
     tagColor: "#3d7ab5",
     description: "Low drive, poor recovery, foggy thinking, a body that won't respond the way it used to. This panel tests the hormonal and metabolic drivers that most GPs don't screen for together.",
@@ -175,15 +180,16 @@ const targetedPanels = [
       "Full Blood Count + CRP",
     ],
     youGet: "GP-reviewed interpretation of your hormonal and metabolic markers, with a written clinical summary and a clear next-step recommendation tailored to your results.",
+    slug: "mens-testosterone",
     href: bookUrl("mens-testosterone"),
   },
   {
     name: "What Your Cholesterol Test Missed",
     subtitle: "Advanced Cardiovascular Risk Panel",
-    price: "£349",
+    price: TOTAL["cardiovascular-risk"],
     tag: "Cardiovascular",
     tagColor: "#b04040",
-    description: "A normal cholesterol result does not mean a normal cardiovascular risk. This panel reveals the markers your GP rarely checks and that research shows matter far more than total cholesterol.",
+    description: "A normal cholesterol result does not mean a normal cardiovascular risk. This panel adds markers that a routine cholesterol test does not include, and a GP reads them alongside your history.",
     markers: [
       "ApoB: the most predictive cardiovascular risk marker",
       "Lipoprotein(a): genetic risk factor missed by standard cholesterol tests",
@@ -194,35 +200,37 @@ const targetedPanels = [
       "Fasting insulin + HbA1c: metabolic driver of vascular risk",
     ],
     youGet: "GP-reviewed cardiovascular risk summary with a written interpretation of your ApoB, Lp(a) and inflammatory markers, and a clear recommendation on what to do next.",
+    slug: "cardiovascular-risk",
     href: bookUrl("cardiovascular-risk"),
   },
   {
     name: "Tired of Being Told You're Fine",
     subtitle: "Energy & Fatigue Deep Screen",
-    price: "£249",
+    price: TOTAL["fatigue-energy"],
     tag: "Energy & Fatigue",
     tagColor: "#8a6a25",
-    guideBonus: "Metabolic Reset Guide (worth £19.99, included free)",
+    guideBonus: "Metabolic Reset Guide",
     description: "Persistent fatigue, brain fog and low energy, with a normal GP blood test result every time. This panel goes beyond standard screening to find what those tests miss.",
     markers: [
       "Full Blood Count: anaemia, immune load",
       "Thyroid: TSH, FT3, FT4 + TPO antibodies, including subclinical dysfunction",
       "Ferritin + full iron studies",
       "Vitamin B12, Folate, Vitamin D",
-      "Fasting insulin: the commonest missed energy driver",
-      "Uric acid: linked to mitochondrial fatigue",
+      "Fasting insulin",
+      "Uric acid",
       "CRP + kidney function",
     ],
-    youGet: "GP-reviewed written report identifying which markers are likely driving your fatigue, with clinical interpretation and actionable next steps.",
+    youGet: "GP-reviewed written report on which results may be relevant to your fatigue, with next steps.",
+    slug: "fatigue-energy",
     href: bookUrl("fatigue-energy"),
   },
   {
     name: "Why Won't The Weight Budge?",
     subtitle: "Metabolic Weight Resistance Panel",
-    price: "£199",
+    price: TOTAL["metabolic-weight"],
     tag: "Weight & Metabolism",
     tagColor: "#4a7a40",
-    guideBonus: "Metabolic Reset Guide (worth £19.99, included free)",
+    guideBonus: "Metabolic Reset Guide",
     description: "You're eating well. You're moving. But the weight won't shift. This panel identifies the metabolic blockers (insulin resistance, hormonal imbalance and hidden inflammation) that make fat loss physiologically difficult.",
     markers: [
       "Fasting insulin + HbA1c + HOMA-IR (insulin resistance index)",
@@ -232,18 +240,19 @@ const targetedPanels = [
       "TSH: thyroid contribution to weight regulation",
       "Fasting lipid profile",
     ],
-    youGet: "GP-reviewed metabolic interpretation identifying why your body is resisting fat loss, with a written, prioritised recommendation for what to address first.",
+    youGet: "GP-reviewed interpretation of what your results may say about weight, with a written, prioritised recommendation for what to address first.",
+    slug: "metabolic-weight",
     href: bookUrl("metabolic-weight"),
   },
   {
     name: "The Optimiser's Baseline",
     subtitle: "Performance & Longevity Panel",
-    price: "£549",
+    price: TOTAL["optimiser-baseline"],
     tag: "Performance",
     tagColor: "var(--fo)",
     description: "You track your training, your sleep, your HRV. But if you don't know your IGF-1, your ApoB, your morning cortisol, your Lp(a) or whether your insulin is quietly driving inflammation, you're optimising blind. This panel gives you the full picture across longevity, cardiovascular risk, hormones, body composition and organ safety.",
     markers: [
-      "IGF-1: growth hormone and biological ageing axis, almost never tested in standard care",
+      "IGF-1: a marker of growth hormone activity, not usually part of routine testing",
       "ApoB + Lp(a) + sdLDL + ApoA-I: the cardiovascular markers that matter more than total cholesterol",
       "Adiponectin: fat-cell signalling and insulin sensitivity",
       "Fasting insulin + HbA1c: metabolic foundation of performance and recovery",
@@ -254,14 +263,9 @@ const targetedPanels = [
       "CRP: systemic inflammation load",
     ],
     youGet: "GP-reviewed baseline report across longevity, cardiovascular risk, hormonal, body composition and organ-safety markers, plus a GP-led 30-minute consultation to go through the results and agree your priorities. Both included in the price. A documented clinical benchmark to return to each year.",
+    slug: "optimiser-baseline",
     href: bookUrl("optimiser-baseline"),
   },
-];
-
-const collectionMethods = [
-  { icon: "📦", label: "Post to your door", desc: "We send a home collection kit. Fingerprick sample taken at your convenience, returned by pre-paid post." },
-  { icon: "📍", label: "Walk-in near you", desc: "Book at a collection centre near you, including Holland & Barrett and Superdrug locations nationwide." },
-  { icon: "🩺", label: "Nurse home visit", desc: "A trained phlebotomist visits your home for a venous draw. Ideal for larger panels." },
 ];
 
 function BloodPanelAccordion() {
@@ -298,11 +302,6 @@ function BloodPanelAccordion() {
                     background: panel.featured ? "rgba(200,168,75,.18)" : "rgba(0,0,0,.06)",
                     padding: "2px 8px",
                   }}>{panel.tag}</span>
-                  {panel.featured && (
-                    <span style={{ fontSize: ".62rem", fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", background: "var(--go)", color: "var(--fo)", padding: "2px 8px" }}>
-                      RECOMMENDED
-                    </span>
-                  )}
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 12, flexWrap: "wrap" }}>
                   <span className="cg" style={{
@@ -320,7 +319,7 @@ function BloodPanelAccordion() {
                 <span className="cg" style={{
                   fontSize: "1.5rem", fontWeight: 600,
                   color: panel.featured ? "var(--go)" : "var(--fo)",
-                }}>{panel.price}</span>
+                }}>{panel.price}<small style={{ fontFamily: "'DM Sans', sans-serif", fontSize: ".72rem", fontWeight: 500 }}> total</small></span>
                 <span style={{
                   fontSize: "1rem",
                   color: panel.featured ? "var(--go)" : "var(--sl3)",
@@ -366,35 +365,16 @@ function BloodPanelAccordion() {
                       </p>
                     </div>
 
-                    {/* Collection options */}
-                    <div>
-                      <p style={{ fontSize: ".68rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--go)", marginBottom: 10 }}>
-                        How your sample is collected
-                      </p>
-                      <div style={{ display: "grid", gap: 8 }}>
-                        {collectionMethods.map((method, mi) => (
-                          <div key={mi} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 12px", background: panel.featured ? "rgba(246,241,232,.07)" : "var(--wh)", border: panel.featured ? "1px solid rgba(246,241,232,.1)" : "1px solid rgba(0,0,0,.07)" }}>
-                            <span style={{ fontSize: "1rem", flexShrink: 0, lineHeight: 1.4 }}>{method.icon}</span>
-                            <div>
-                              <p style={{ fontSize: ".78rem", fontWeight: 600, color: panel.featured ? "rgba(246,241,232,.9)" : "var(--sl)", marginBottom: 2 }}>{method.label}</p>
-                              <p style={{ fontSize: ".76rem", color: panel.featured ? "rgba(246,241,232,.55)" : "var(--sl3)", lineHeight: 1.6 }}>{method.desc}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      <p style={{ fontSize: ".72rem", color: panel.featured ? "rgba(246,241,232,.4)" : "var(--sl3)", lineHeight: 1.6, marginTop: 10 }}>
-                        Processed by a nationally accredited UK pathology laboratory with centres across the country. Results typically within 3 to 5 working days.
-                      </p>
-                    </div>
+                    <PanelCost slug={panel.slug} dark={panel.featured} />
                   </div>
                 </div>
 
                 {/* CTAs */}
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                   <Link href={panel.href} className={`btn ${panel.featured ? "btn-go" : "btn-fo"}`} style={{ flex: "1 1 200px" }}>
-                    Book {panel.name} {panel.price} →
+                    Book {panel.name}, {panel.price} total →
                   </Link>
-                  <Link href={bookUrl("discovery")} className={`btn ${panel.featured ? "btn-ol-lt" : "btn-ol"}`} style={{ flex: "1 1 200px" }}>
+                  <Link href="/discovery-call" className={`btn ${panel.featured ? "btn-ol-lt" : "btn-ol"}`} style={{ flex: "1 1 200px" }}>
                     Speak to a GP first →
                   </Link>
                 </div>
@@ -447,7 +427,7 @@ function TargetedPanelAccordion() {
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
-                <span className="cg" style={{ fontSize: "1.5rem", fontWeight: 600, color: "var(--fo)" }}>{panel.price}</span>
+                <span className="cg" style={{ fontSize: "1.5rem", fontWeight: 600, color: "var(--fo)" }}>{panel.price}<small style={{ fontFamily: "'DM Sans', sans-serif", fontSize: ".72rem", fontWeight: 500 }}> total</small></span>
                 <span style={{
                   fontSize: "1rem", color: "var(--sl3)", transition: "transform .2s",
                   display: "inline-block", transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
@@ -483,25 +463,7 @@ function TargetedPanelAccordion() {
                         {panel.youGet}
                       </p>
                     </div>
-                    <div>
-                      <p style={{ fontSize: ".68rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--go)", marginBottom: 10 }}>
-                        How your sample is collected
-                      </p>
-                      <div style={{ display: "grid", gap: 8 }}>
-                        {collectionMethods.map((method, mi) => (
-                          <div key={mi} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 12px", background: "var(--wh)", border: "1px solid rgba(0,0,0,.07)" }}>
-                            <span style={{ fontSize: "1rem", flexShrink: 0, lineHeight: 1.4 }}>{method.icon}</span>
-                            <div>
-                              <p style={{ fontSize: ".78rem", fontWeight: 600, color: "var(--sl)", marginBottom: 2 }}>{method.label}</p>
-                              <p style={{ fontSize: ".76rem", color: "var(--sl3)", lineHeight: 1.6 }}>{method.desc}</p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      <p style={{ fontSize: ".72rem", color: "var(--sl3)", lineHeight: 1.6, marginTop: 10 }}>
-                        Processed by a nationally accredited UK pathology laboratory. Results typically within 3 to 5 working days.
-                      </p>
-                    </div>
+                    <PanelCost slug={panel.slug} />
                   </div>
                 </div>
                 {(panel as { guideBonus?: string }).guideBonus && (
@@ -512,9 +474,9 @@ function TargetedPanelAccordion() {
                 )}
                 <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                   <Link href={panel.href} className="btn btn-fo" style={{ flex: "1 1 200px" }}>
-                    Book {panel.name} {panel.price} →
+                    Book {panel.name}, {panel.price} total →
                   </Link>
-                  <Link href={bookUrl("discovery")} className="btn btn-ol" style={{ flex: "1 1 200px" }}>
+                  <Link href="/discovery-call" className="btn btn-ol" style={{ flex: "1 1 200px" }}>
                     Speak to a GP first →
                   </Link>
                 </div>
@@ -546,10 +508,10 @@ export default function AssessmentsPage() {
  <div className="rule rule-c a1" />
  <h1 className="cg a2" style={{ fontSize: "clamp(2.4rem,5vw,3.8rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.15 }}>
  Choose the right level of insight.
- <br /><em style={{ fontStyle: "italic", color: "var(--fo)" }}>From first clarity to full metabolic reset.</em>
+ <br /><em style={{ fontStyle: "italic", color: "var(--fo)" }}>From a GP consultation to a full panel.</em>
  </h1>
  <p className="a3" style={{ fontSize: "clamp(1rem,2.4vw,1.12rem)", color: "var(--sl2)", lineHeight: 1.95, maxWidth: 700, margin: "20px auto 0" }}>
- Every pathway is clinically structured and designed to surface the markers that standard screening often misses: the hidden drivers behind low energy, weight gain, poor sleep and early vascular risk.
+ Start with a GP consultation, or book a blood panel if you already know what you need. What suits you is a clinical decision, and sometimes the answer is that you need no tests.
  </p>
  <div className="badge-row a4" style={{ justifyContent: "center", marginTop: 24 }}>
  <span className="badge"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1L2 3.8v3.2c0 2.4 1.9 4.5 4.5 5.2 2.6-.7 4.5-2.8 4.5-5.2V3.8z" fill="var(--fo)" stroke="var(--go)" strokeWidth=".6"/><path d="M4.5 6.5l1.5 1.5 2.5-2.5" stroke="var(--go)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/></svg>GP-Led · Registered via ThanksDoc</span>
@@ -590,7 +552,7 @@ export default function AssessmentsPage() {
      </div>
      <TargetedPanelAccordion />
      <p style={{ fontSize: ".76rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.7, marginTop: 20 }}>
-       Every panel includes a GP-reviewed written report and a results consultation with a Veridian GP by video. A £30 phlebotomy fee is paid to Randox on the day of your blood draw.
+       Every panel includes a GP-reviewed written report and a results consultation with a Veridian GP by video. Prices shown are totals and include the {DRAW_FEE} you pay to Randox at your blood draw.
      </p>
      <p style={{ fontSize: ".76rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.7, marginTop: 10, maxWidth: 680, marginLeft: "auto", marginRight: "auto" }}>
        Veridian complements, rather than replaces, your NHS or regular GP care. If you live with an existing condition, including heart conditions, you&apos;re very welcome. We&apos;ll review your history and medication and offer guidance, and any changes to your established treatment stay with your GP and specialists, with whom we&apos;re happy to share a summary.
@@ -598,11 +560,11 @@ export default function AssessmentsPage() {
    </div>
  </section>
 
- <section className="sec bg-wh" style={{ paddingTop: 20 }}><div className="wrap"><div className="g4">{plans.map(p => (<div key={p.name} className={`card${p.feat ? " card-featured" : ""}`} style={{ position: "relative", display: "flex", flexDirection: "column" }}>{p.feat && <span className="plan-pill">Recommended</span>}<p className="plan-cadence">{p.cadence}</p><h2 className="cg" style={{ fontSize: "1.45rem", fontWeight: 500, lineHeight: 1.2, color: p.feat ? "var(--iv)" : "var(--sl)", marginBottom: 16 }}>{p.name}</h2><span className="plan-price">{p.price}</span><p style={{ fontSize: ".9rem", lineHeight: 1.9, color: p.feat ? "rgba(246,241,232,.72)" : "var(--sl2)", margin: "16px 0 20px" }}>{p.blurb}</p><div style={{ padding: "14px 16px", background: p.feat ? "rgba(246,241,232,.07)" : "var(--iv)", borderLeft: `3px solid ${p.feat ? "var(--go)" : "var(--fo)"}`, marginBottom: 20 }}><p style={{ fontSize: ".8rem", fontStyle: "italic", color: p.feat ? "rgba(246,241,232,.75)" : "var(--sl2)", lineHeight: 1.75 }}>{p.right_for}</p></div><ul className="chk" style={{ marginBottom: 28, flexGrow: 1 }}>{p.feats.map(f => <li key={f}>{f}</li>)}</ul>{p.comingSoon ? <Link href="/executive-waitlist" className={`btn btn-full ${p.feat ? "btn-go" : "btn-ol"}`}>{p.cta} →</Link> : <Link href={bookUrl(p.tier)} className={`btn btn-full ${p.feat ? "btn-go" : "btn-fo"}`}>{p.cta} →</Link>}</div>))}</div></div></section>
- <section className="sec bg-iv"><div className="wrap" style={{ maxWidth: 980 }}><div className="sh text-center"><p className="lbl">Baseline Marker List</p><div className="rule rule-c" /><h2 className="sh-title">What the Metabolic Baseline is designed to surface</h2><p className="sh-body" style={{ fontSize: "1rem", maxWidth: 760 }}>This is the core value proposition: we focus on the markers most likely to reveal early metabolic decline and future vascular risk, not just whether a routine panel says you are &quot;normal&quot;.</p></div><div className="g2"><div className="card"><p className="lbl" style={{ marginBottom: 14 }}>Exact markers visible</p><ul className="chk"><li>HbA1c</li><li>Fasting glucose</li><li>Fasting insulin</li><li>ApoB</li><li>Homocysteine</li><li>Full lipid profile</li><li>ALT</li><li>AST</li><li>hs-CRP</li></ul></div><div className="card"><p className="lbl" style={{ marginBottom: 14 }}>What you get back</p><ul className="chk"><li>Clinical interpretation of what matters now</li><li>Explanation of how your markers connect to weight, energy and cardiovascular risk</li><li>Clear written action plan</li><li>Advice on whether you need further testing, CGM or structured follow-up</li><li>A practical next-step pathway rather than isolated lab numbers</li></ul></div></div></div></section>
- <section className="sec bg-wh"><div className="wrap"><div className="sh text-center"><p className="lbl">Side by Side</p><div className="rule rule-c" /><h2 className="sh-title">What&apos;s included in each pathway</h2></div><div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", minWidth: 760 }}><thead><tr><th style={{ textAlign: "left", padding: "12px 16px", fontSize: ".74rem", fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--sl3)", borderBottom: "2px solid var(--iv3)" }}>Feature</th>{["Discovery Core\n£127", "Baseline\n£595", "Reset\n£1,895", "Executive\nComing Soon"].map((h, i) => (<th key={i} style={{ textAlign: "center", padding: "12px 16px", fontSize: ".74rem", fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: i === 1 ? "var(--fo)" : "var(--sl3)", borderBottom: `2px solid ${i === 1 ? "var(--go)" : "var(--iv3)"}`, whiteSpace: "pre-line" }}>{h}</th>))}</tr></thead><tbody>{comparisonRows.map((row, idx) => (<tr key={row.feature} style={{ background: idx % 2 === 0 ? "var(--wh)" : "var(--iv)" }}><td style={{ padding: "13px 16px", fontSize: ".88rem", color: "var(--sl2)" }}>{row.feature}</td>{[row.discovery, row.baseline, row.programme, row.executive].map((v, i) => (<td key={i} style={{ padding: "13px 16px", textAlign: "center" }}><Check val={v as boolean | string} /></td>))}</tr>))}</tbody></table></div></div></section>
- <section className="bg-fo" style={{ padding: "60px 24px" }}><div className="wrap" style={{ maxWidth: 860, textAlign: "center" }}><p className="lbl" style={{ color: "var(--go2)" }}>The structured intervention pathway</p><div className="rule rule-c" style={{ background: "var(--go)" }} /><h2 className="cg" style={{ fontSize: "clamp(1.9rem,4vw,2.9rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.25, marginBottom: 16 }}>12-Week Metabolic Reset £1,895</h2><p style={{ fontSize: ".97rem", color: "rgba(246,241,232,.68)", lineHeight: 1.95, marginBottom: 28, maxWidth: 640, margin: "0 auto 28px" }}>For people who already know something is off and want accountability, structured follow-through and integrated clinical support, not just another information pack.</p><div className="g3" style={{ textAlign: "left" }}><div className="card-fo"><p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Includes</p><ul className="chk"><li>Everything in the Metabolic Baseline</li><li>Second CGM cycle: extended glucose monitoring</li><li>Fortnightly coaching touchpoints</li></ul></div><div className="card-fo"><p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Clinical oversight</p><ul className="chk"><li>Clinical review via partner providers where indicated</li><li>Programme adaptation based on response</li><li>Medication or therapy review where clinically appropriate</li></ul></div><div className="card-fo"><p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Outcome focus</p><ul className="chk"><li>Better glucose stability and energy control</li><li>More consistent adherence and behaviour change</li><li>Clear next-stage forward plan</li></ul></div></div><div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 28 }}><Link href="/metabolic-turnaround" className="btn btn-go">Explore the 90-Day Metabolic Turnaround →</Link><Link href={bookUrl("baseline")} className="btn btn-ol-lt">Book Baseline Audit</Link></div></div></section>
- <section className="sec bg-wh"><div className="wrap" style={{ maxWidth: 800, textAlign: "center" }}><p className="lbl">Need help choosing?</p><div className="rule rule-c" /><h2 className="cg" style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.25, marginBottom: 16 }}>If you want the highest-value entry point, start with the Baseline.</h2><p style={{ fontSize: ".97rem", color: "var(--sl2)", lineHeight: 1.95, marginBottom: 32, maxWidth: 620, margin: "0 auto 32px" }}>It gives you the clearest early read on metabolic risk and the markers most often missed in routine care, with a straightforward clinical plan for what to do next.</p><div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}><Link href={bookUrl("baseline")} className="btn btn-fo">Book Baseline Audit →</Link><Link href={bookUrl("discovery")} className="btn btn-ol">Start with Discovery Core</Link></div></div></section>
+ <section className="sec bg-wh" style={{ paddingTop: 20 }}><div className="wrap"><div className="g4">{plans.map(p => (<div key={p.name} className={`card${p.feat ? " card-featured" : ""}`} style={{ position: "relative", display: "flex", flexDirection: "column" }}>{p.feat && <span className="plan-pill">Start here</span>}<p className="plan-cadence">{p.cadence}</p><h2 className="cg" style={{ fontSize: "1.45rem", fontWeight: 500, lineHeight: 1.2, color: p.feat ? "var(--iv)" : "var(--sl)", marginBottom: 16 }}>{p.name}</h2><span className="plan-price">{p.price}</span>{p.tier === "baseline" && <span style={{ fontSize: ".82rem", color: "var(--sl2)" }}>Total, including the {DRAW_FEE} clinic blood draw</span>}<p style={{ fontSize: ".9rem", lineHeight: 1.9, color: p.feat ? "rgba(246,241,232,.72)" : "var(--sl2)", margin: "16px 0 20px" }}>{p.blurb}</p><div style={{ padding: "14px 16px", background: p.feat ? "rgba(246,241,232,.07)" : "var(--iv)", borderLeft: `3px solid ${p.feat ? "var(--go)" : "var(--fo)"}`, marginBottom: 20 }}><p style={{ fontSize: ".8rem", fontStyle: "italic", color: p.feat ? "rgba(246,241,232,.75)" : "var(--sl2)", lineHeight: 1.75 }}>{p.right_for}</p></div><ul className="chk" style={{ marginBottom: 28, flexGrow: 1 }}>{p.feats.map(f => <li key={f}>{f}</li>)}</ul>{p.comingSoon ? <Link href="/executive-waitlist" className={`btn btn-full ${p.feat ? "btn-go" : "btn-ol"}`}>{p.cta} →</Link> : <Link href={bookUrl(p.tier)} className={`btn btn-full ${p.feat ? "btn-go" : "btn-fo"}`}>{p.cta} →</Link>}</div>))}</div></div></section>
+ <section className="sec bg-iv"><div className="wrap" style={{ maxWidth: 980 }}><div className="sh text-center"><p className="lbl">Baseline Marker List</p><div className="rule rule-c" /><h2 className="sh-title">What the Metabolic Baseline measures</h2><p className="sh-body" style={{ fontSize: "1rem", maxWidth: 760 }}>The main results in the panel, and what we do with them.</p></div><div className="g2"><div className="card"><p className="lbl" style={{ marginBottom: 14 }}>Main markers</p><ul className="chk"><li>HbA1c</li><li>Fasting glucose</li><li>Fasting insulin</li><li>ApoB</li><li>Homocysteine</li><li>Full lipid profile</li><li>ALT</li><li>AST</li><li>hs-CRP</li></ul></div><div className="card"><p className="lbl" style={{ marginBottom: 14 }}>What you get back</p><ul className="chk"><li>Clinical interpretation of what matters now</li><li>Explanation of how your markers connect to weight, energy and cardiovascular risk</li><li>Clear written action plan</li><li>Advice on whether you need further testing, CGM or structured follow-up</li><li>A practical next-step pathway rather than isolated lab numbers</li></ul></div></div></div></section>
+ <section className="sec bg-wh"><div className="wrap"><div className="sh text-center"><p className="lbl">Side by Side</p><div className="rule rule-c" /><h2 className="sh-title">What&apos;s included in each pathway</h2></div><div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse", minWidth: 760 }}><thead><tr><th style={{ textAlign: "left", padding: "12px 16px", fontSize: ".74rem", fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--sl3)", borderBottom: "2px solid var(--iv3)" }}>Feature</th>{["Personal Health Review\n£127", `Baseline\n${TOTAL["metabolic-baseline"]} total`, "Reset\n£1,895", "Executive\nComing Soon"].map((h, i) => (<th key={i} style={{ textAlign: "center", padding: "12px 16px", fontSize: ".74rem", fontWeight: 600, letterSpacing: ".1em", textTransform: "uppercase", color: i === 1 ? "var(--fo)" : "var(--sl3)", borderBottom: `2px solid ${i === 1 ? "var(--go)" : "var(--iv3)"}`, whiteSpace: "pre-line" }}>{h}</th>))}</tr></thead><tbody>{comparisonRows.map((row, idx) => (<tr key={row.feature} style={{ background: idx % 2 === 0 ? "var(--wh)" : "var(--iv)" }}><td style={{ padding: "13px 16px", fontSize: ".88rem", color: "var(--sl2)" }}>{row.feature}</td>{[row.discovery, row.baseline, row.programme, row.executive].map((v, i) => (<td key={i} style={{ padding: "13px 16px", textAlign: "center" }}><Check val={v as boolean | string} /></td>))}</tr>))}</tbody></table></div></div></section>
+ <section className="bg-fo" style={{ padding: "60px 24px" }}><div className="wrap" style={{ maxWidth: 860, textAlign: "center" }}><p className="lbl" style={{ color: "var(--go2)" }}>The structured intervention pathway</p><div className="rule rule-c" style={{ background: "var(--go)" }} /><h2 className="cg" style={{ fontSize: "clamp(1.9rem,4vw,2.9rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.25, marginBottom: 16 }}>12-Week Metabolic Reset £1,895</h2><p style={{ fontSize: ".97rem", color: "rgba(246,241,232,.68)", lineHeight: 1.95, marginBottom: 28, maxWidth: 640, margin: "0 auto 28px" }}>For people who already know something is off and want accountability, structured follow-through and integrated clinical support, not just another information pack.</p><div className="g3" style={{ textAlign: "left" }}><div className="card-fo"><p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Includes</p><ul className="chk"><li>Everything in the Metabolic Baseline</li><li>Second CGM cycle: extended glucose monitoring</li><li>Fortnightly check-ins</li></ul></div><div className="card-fo"><p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Clinical oversight</p><ul className="chk"><li>Clinical review via partner providers where indicated</li><li>Programme adaptation based on response</li><li>Review of your existing treatment where appropriate</li></ul></div><div className="card-fo"><p className="lbl" style={{ color: "var(--go2)", marginBottom: 12 }}>Outcome focus</p><ul className="chk"><li>Your own agreed goals, reviewed as you go</li><li>Changes you can keep up</li><li>Clear next-stage forward plan</li></ul></div></div><div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap", marginTop: 28 }}><Link href="/metabolic-turnaround" className="btn btn-go">Read about the programme →</Link><Link href={bookUrl("baseline")} className="btn btn-ol-lt">Book the Metabolic Baseline</Link></div></div></section>
+ <section className="sec bg-wh"><div className="wrap" style={{ maxWidth: 800, textAlign: "center" }}><p className="lbl">Need help choosing?</p><div className="rule rule-c" /><h2 className="cg" style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.25, marginBottom: 16 }}>Start with a conversation, not a test.</h2><p style={{ fontSize: ".97rem", color: "var(--sl2)", lineHeight: 1.95, marginBottom: 32, maxWidth: 620, margin: "0 auto 32px" }}>A Personal Health Review is £127, with a GP. If tests would help, we tell you which and why, with the full cost. If they would not, we say so.</p><div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}><Link href="/discovery-call" className="btn btn-fo">Book your Personal Health Review →</Link><Link href={bookUrl("baseline")} className="btn btn-ol">Book the Metabolic Baseline, {TOTAL["metabolic-baseline"]} total</Link></div></div></section>
  </main>
  <Footer />
  </>

@@ -92,7 +92,7 @@ export default function ShouldITakeAStatinPage() {
         heroAlt="Cholesterol blood test results cardiovascular risk assessment"
         ctas={[
           { href: "/blood-tests/cardiovascular-risk", label: "See our cardiovascular blood tests →" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "secondary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "secondary" },
         ]}
       >
 

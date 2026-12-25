@@ -17,31 +17,10 @@ const bookingUrlForTier = (tier: string) =>
 const REVIEW_TIERS = ["discovery", "discovery-quiz", "wl-consultation", "wl-consultation-quiz"];
 const BLOOD_TEST_TIERS = ["metabolic-screen", "womens-hormones", "mens-testosterone", "cardiovascular-risk", "fatigue-energy", "metabolic-weight", "optimiser-baseline"];
 
-function PixelPurchase() {
+function BookingAlert() {
   const params = useSearchParams();
   const tier = params.get("tier") || "";
   useEffect(() => {
-    const tierMap: Record<string, number> = {
-      discovery: 127,
-      "discovery-quiz": 97,
-      "metabolic-screen": 195,
-      baseline: 595,
-      "longevity-panel": 795,
-      programme: 1895,
-      "womens-hormones": 375,
-      "mens-testosterone": 325,
-      "cardiovascular-risk": 349,
-      "fatigue-energy": 249,
-      "metabolic-weight": 199,
-      "optimiser-baseline": 549,
-      "wl-consultation": 60,
-      "wl-consultation-quiz": 48,
-    };
-    const value = tierMap[tier] ?? 0;
-    if (value > 0 && typeof window !== "undefined") {
-      (window as Window & { fbq?: Function }).fbq?.("track", "Purchase", { value, currency: "GBP", content_name: "Veridian " + tier });
-    }
-
     // ThanksDoc only records a booking inside its own portal, so this redirect
     // is the one moment we can see it from our side. Ping Discord so a booking
     // cannot sit unnoticed until someone happens to log in. Best effort: a
@@ -66,7 +45,7 @@ function ThankYouContent() {
     <>
       <style>{FONTS + CSS}</style>
       <Navigation />
-      <Suspense fallback={null}><PixelPurchase /></Suspense>
+      <Suspense fallback={null}><BookingAlert /></Suspense>
       <main style={{ paddingTop: "var(--nav-h)" }}>
 
         {/* ── Confirmation header ── */}
@@ -89,7 +68,7 @@ function ThankYouContent() {
               {isReviewTier
                 ? "Your payment is confirmed. Select a date and time on ThanksDoc to schedule your virtual consultation with Dr Tosin. You will receive a video call link by email before your appointment."
                 : isBloodTestTier
-                ? "Payment confirmed. A confirmation email is on its way with everything you need what's being tested, how your sample is collected, and what to expect. Dr Tosin will contact you within 24 hours to arrange your kit or walk-in booking."
+                ? "Payment confirmed. A confirmation email is on its way with what is being tested, how your sample is taken and what to expect. We will contact you within 2 working days to arrange your Randox clinic appointment."
                 : "Your booking request has been submitted successfully. We'll be in touch within 24 hours to confirm next steps."}
             </p>
           </div>
@@ -140,7 +119,7 @@ function ThankYouContent() {
                     : isBloodTestTier
                     ? [
                         "A confirmation email is on its way check your inbox (and spam folder) now.",
-                        "Dr Tosin will contact you within 24 hours to confirm your preferred sample collection method.",
+                        "We will contact you within 2 working days to arrange your Randox clinic appointment, where blood is taken from a vein.",
                         "Your sample is processed by our nationally accredited UK laboratory results within 3 to 5 working days of receipt.",
                         "Dr Tosin's written clinical interpretation and personalised next-step plan is sent directly to your email.",
                       ]

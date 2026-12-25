@@ -58,9 +58,9 @@ export default function NhsWaitingListRecordPage() {
         title="The NHS waiting list hit a record 7.75 million. Here is what you can actually do while you wait"
         intro="The waiting list for planned NHS treatment in England has risen to a record 7.75 million, up more than 100,000 in a single month. Just under 397,000 people have now been waiting over a year. As a GP, the question I am asked most often is not political. It is practical: what do I do in the meantime? Here is an honest answer, including the parts where waiting is genuinely the right call."
         ctas={[
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →" },
           { href: "/blood-tests", label: "See what advanced blood testing covers →", variant: "secondary" },
-          { href: "/discovery-call", label: "Book a GP discovery call, £127 →", variant: "tertiary" },
+          { href: "/discovery-call", label: "Book a Personal Health Review, £127 →", variant: "tertiary" },
         ]}
       >
         <h2 className="cg" style={sectionHeading}>What the numbers actually say</h2>
@@ -108,7 +108,7 @@ export default function NhsWaitingListRecordPage() {
 
         <h2 className="cg" style={sectionHeading}>What we do</h2>
         <p style={paragraph}>
-          Veridian Clinic is a GP-led metabolic and longevity practice. Consultations are unhurried, testing is doctor-ordered rather than sold as a panel off a shelf, and every result comes back with a written interpretation and a plan rather than a PDF of numbers. Blood draws are arranged at a Randox clinic or through a home kit posted to you. We see patients across the UK by secure video, with a face-to-face consulting location opening soon in{" "}
+          Veridian Clinic is a GP-led metabolic and longevity practice. Consultations are unhurried, testing is doctor-ordered rather than sold as a panel off a shelf, and every result comes back with a written interpretation and a plan rather than a PDF of numbers. Blood is taken from a vein at a Randox clinic, and you may need to travel. We see patients across the UK by secure video, with a face-to-face consulting location opening soon in{" "}
           <Link href="/private-gp-cambridge" style={{ color: "var(--fo)", fontWeight: 600 }}>Cambridge</Link>.
         </p>
         <p style={{ ...paragraph, fontSize: ".84rem", color: "var(--sl3)", marginTop: 28 }}>

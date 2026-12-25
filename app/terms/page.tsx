@@ -79,7 +79,7 @@ export default function TermsPage() {
 
               <Section title="2. Services">
                 <p>Veridian Clinic provides health optimisation and longevity services, including metabolic assessments, GP-led consultations, and digital health tools. Our services complement, but do not replace, NHS care.</p>
-                <p style={{ marginTop: 10 }}>The free metabolic age quiz, guides, and digital content provided on this website are for informational purposes only and do not constitute medical advice or a clinical diagnosis.</p>
+                <p style={{ marginTop: 10 }}>The free health questionnaire, guides, and digital content provided on this website are for informational purposes only and do not constitute medical advice or a clinical diagnosis.</p>
               </Section>
 
               <Section title="3. Not an Emergency Service">

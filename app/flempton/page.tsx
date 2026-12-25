@@ -93,11 +93,11 @@ export default async function FlemptonPage({ searchParams }: { searchParams: Pro
           </div>
         </section>
 
-        <ReviewPillars />
+        <ReviewInclusions rate={rate} />
         <ReviewBlueprint />
+        <ReviewPillars />
         <ReviewUses />
         <ReviewSteps />
-        <ReviewInclusions rate={rate} />
         <ReviewDoctor />
         <ReviewQuestions faqs={faqs} />
         {/* Closing */}
