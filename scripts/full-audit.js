@@ -24,8 +24,6 @@ const PAGES = [
   ["/", 200, "home"],
   ["/metabolic-quiz", 200, "quiz"],
   ["/metabolic-quiz/result?mAge=42&chrono=38&delta=4&band=drifting&weakest=insulin", 200, "quiz-result"],
-  ["/metabolic-quiz/thank-you", 200, "quiz-thankyou"],
-  ["/metabolic-quiz/scorecard", 200, "quiz-scorecard"],
   ["/metabolic-reset-guide", 200, "guide-sales"],
   ["/metabolic-reset-guide/thank-you", 200, "guide-thankyou"],
   // Perimenopause funnel

@@ -80,7 +80,7 @@ export default function FastInsulinPage() {
         ctas={[
           { href: bookUrl("fatigue-energy"), label: "Book the Energy & Fatigue Panel fasting insulin included →" },
           { href: "/metabolic-turnaround", label: "Explore the 90-Day Metabolic Turnaround programme →", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <p style={paragraph}>

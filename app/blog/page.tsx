@@ -42,7 +42,7 @@ const articles = [
   },
   {
     slug: "vigorous-exercise",
-    title: "Four minutes a day: the most powerful longevity intervention is also the cheapest",
+    title: "Four minutes a day: what short bursts of vigorous exercise can do",
     excerpt: "Around four cumulative minutes of vigorous exercise per day is linked to roughly 36% lower all-cause and cancer mortality. One vigorous minute carries the cancer-risk benefit of approximately 2.5 hours of gentle walking. It does not require a gym. Here is what the evidence shows and why cardiorespiratory fitness is one of the strongest longevity predictors available.",
     tag: "Longevity Medicine",
     readTime: "14 min read",
@@ -71,7 +71,7 @@ const articles = [
   {
     slug: "vitamin-d",
     title: "Vitamin D isn't really a vitamin, and that changes everything",
-    excerpt: "Vitamin D3 converts to a steroid hormone that regulates around 1,000 genes, roughly 5% of the human genome. Around 70% of UK adults are below optimal due to latitude, indoor work, and age, not diet. Low status is linked to higher all-cause mortality, roughly 50% higher dementia risk, and faster biological ageing.",
+    excerpt: "Vitamin D3 converts to a steroid hormone that regulates around 1,000 genes, roughly 5% of the human genome. Around 70% of UK adults are below optimal due to latitude, indoor work, and age, not diet. What low levels are linked to, and when testing helps.",
     tag: "Longevity Medicine",
     readTime: "12 min read",
   },
@@ -217,13 +217,13 @@ export default function BlogIndexPage() {
             <p className="lbl">Not sure where you stand?</p>
             <div className="rule rule-c" />
             <h2 className="cg" style={{ fontSize: "clamp(1.7rem,4vw,2.6rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.2, marginBottom: 14 }}>
-              Check your metabolic age in 60 seconds.
+              A free two-minute health questionnaire.
             </h2>
             <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.9, marginBottom: 28, maxWidth: 520, margin: "0 auto 28px" }}>
               A free clinical screening tool that estimates where your metabolism is tracking and points you to the most relevant next step.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/metabolic-quiz" className="btn btn-fo">Check My Metabolic Age Free →</Link>
+              <Link href="/metabolic-quiz" className="btn btn-fo">Take the questionnaire →</Link>
               <Link href="/assessments" className="btn btn-ol">View All Pathways</Link>
             </div>
           </div>

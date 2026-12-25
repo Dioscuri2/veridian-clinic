@@ -3,11 +3,10 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "The Metabolic Turnaround | 90-Day GP-Led Programme | Veridian Clinic" },
-  description: "In 90 days, go from guessing to knowing exactly what is happening inside your body. A doctor-built, data-led plan with a GP guiding you every fortnight. From £1,895.",
+  description: "A 90-day GP-led programme: blood tests, a GP results session, a written plan and fortnightly check-ins. £1,895 in full, or three payments of £695 (£2,085 in total).",
   alternates: { canonical: "https://veridianclinic.com/metabolic-turnaround" },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "The Metabolic Turnaround | Veridian Clinic",
@@ -25,7 +24,7 @@ const faqSchema = {
       name: "Is the Metabolic Turnaround available outside London?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. RANDOX blood collection centres are available nationally across the UK. GP sessions are delivered by video. You do not need to travel to London.",
+        text: "Yes. RANDOX blood collection centres are available nationally across the UK. GP sessions are delivered by video. You may need to travel to a Randox clinic for your blood draw.",
       },
     },
     {
@@ -57,13 +56,13 @@ const faqSchema = {
       name: "What is the investment?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The Metabolic Turnaround is £1,895 in full, or 3 monthly payments of £695. Laboratory testing costs are included in the programme fee.",
+        text: "The Metabolic Turnaround is £1,895 in full, or 3 monthly payments of £695, which is £2,085 in total. Laboratory testing costs are included. We confirm in writing, before you pay, whether the clinic blood draw fee is additional.",
       },
     },
   ],
 };
 
-const BOOKING_URL = bookUrl("discovery"); // Discovery Core, ThanksDoc service 136
+const BOOKING_URL = "/discovery-call";
 
 const callout: React.CSSProperties = {
   padding: "20px 24px",
@@ -87,25 +86,22 @@ export default function MetabolicTurnaroundPage() {
               <span style={{ fontSize: ".62rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--go)", padding: "3px 10px", border: "1px solid rgba(200,168,75,.3)", background: "rgba(200,168,75,.06)" }}>
                 Private GP Programme
               </span>
-              <span style={{ fontSize: ".62rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--sl3)", padding: "3px 10px", border: "1px solid rgba(0,0,0,.1)" }}>
-                Limited to 10 patients per month
-              </span>
             </div>
             <h1
               className="cg a1"
               style={{ fontSize: "clamp(2.4rem,5.5vw,4rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.1, marginBottom: 22 }}
             >
-              In 90 days, go from guessing to knowing exactly what is happening inside your body.
+              Ninety days of structured, GP-led support for your metabolic health.
             </h1>
             <p
               className="a2"
               style={{ fontSize: "clamp(1rem,2.2vw,1.15rem)", color: "var(--sl2)", lineHeight: 1.9, maxWidth: 660, marginBottom: 32 }}
             >
-              A doctor-built, data-led plan you actually understand, with a GP guiding you every fortnight.
+              Blood tests, a results session, a written plan you can follow, and a GP check-in every fortnight.
             </p>
             <div className="a3" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <Link href={BOOKING_URL} className="btn btn-fo" target="_blank" rel="noopener noreferrer">
-                Book Discovery Core, £127
+              <Link href={BOOKING_URL} className="btn btn-fo">
+                Start with a Personal Health Review, £127
               </Link>
               <a href="#what-is-included" className="btn btn-ol">See What is Included</a>
             </div>
@@ -123,20 +119,20 @@ export default function MetabolicTurnaroundPage() {
         {/* THE PROBLEM */}
         <section className="sec bg-wh">
           <div className="wrap" style={{ maxWidth: 720 }}>
-            <p className="lbl">The problem with standard testing</p>
+            <p className="lbl">What the tests add</p>
             <div className="rule" />
             <h2 className="cg" style={{ fontSize: "clamp(1.7rem,3.5vw,2.6rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.2, marginBottom: 20 }}>
-              A normal result is not the same as an optimal result.
+              More detail than a routine health check.
             </h2>
             <p style={{ fontSize: "1rem", color: "var(--sl2)", lineHeight: 1.95, marginBottom: 18 }}>
-              The NHS Health Check measures fasting glucose, total cholesterol, and blood pressure. It is designed to detect established disease. It catches diabetes after insulin resistance has been developing for years. It catches high cardiovascular risk after arteries have been accumulating damage.
+              The NHS Health Check measures fasting glucose, total cholesterol, and blood pressure. It is a good screening check and worth having. This programme is for people who want to look at their metabolic health in more depth, with time to act on what is found.
             </p>
             <p style={{ fontSize: "1rem", color: "var(--sl2)", lineHeight: 1.95, marginBottom: 18 }}>
-              The Metabolic Turnaround panel measures the upstream markers: fasting insulin, the earliest signal of metabolic dysfunction; ApoB, a stronger cardiovascular predictor than LDL; Lp(a), genetically elevated in 1 in 5 people and unknown without testing; homocysteine, full thyroid function including free T3, cortisol, DHEA, vitamin D, inflammatory markers, full sex hormones, and biological age indicators.
+              The programme uses our Metabolic Baseline blood panel. It adds fasting insulin, ApoB, lipoprotein(a), homocysteine, full thyroid function, vitamin D, inflammation, liver and kidney markers to the usual checks.
             </p>
             <div style={callout}>
               <p style={{ fontSize: ".92rem", color: "var(--sl2)", lineHeight: 1.85, margin: 0 }}>
-                <strong style={{ color: "var(--fo)" }}>The difference between a normal result and an optimal result</strong> is often where the real story is. Our panel is designed to find the gap.
+                <strong style={{ color: "var(--fo)" }}>What it cannot do:</strong> no blood panel finds or rules out every condition, and results need to be read alongside your history. That is what the GP sessions are for.
               </p>
             </div>
           </div>
@@ -155,7 +151,7 @@ export default function MetabolicTurnaroundPage() {
                 {
                   num: "01",
                   title: "Comprehensive Blood Panel",
-                  body: "A 70+ marker private panel covering metabolic function, cardiovascular risk, hormonal balance, thyroid, inflammation, and nutritional status. Collected at your chosen Randox clinic nationally. Results within 3 to 5 working days.",
+                  body: "The Metabolic Baseline panel, covering metabolic function, cardiovascular risk, thyroid, inflammation, liver and kidney. Blood is taken from a vein by a trained professional at a Randox clinic, and you may need to travel. Results are usually back within 3 to 5 working days.",
                 },
                 {
                   num: "02",
@@ -165,7 +161,7 @@ export default function MetabolicTurnaroundPage() {
                 {
                   num: "03",
                   title: "Your Personalised Metabolic Plan",
-                  body: "A written plan built from your results: dietary adjustments, activity modifications, supplements with clinical evidence, and any referrals or further investigations if warranted. Delivered within 24 hours of your interpretation session.",
+                  body: "A written plan built from your results: dietary adjustments, activity modifications, supplements with clinical evidence, and any referrals or further investigations that are needed. Delivered within 24 hours of your interpretation session.",
                 },
                 {
                   num: "04",
@@ -174,13 +170,8 @@ export default function MetabolicTurnaroundPage() {
                 },
                 {
                   num: "05",
-                  title: "Metabolic Reset Guide Included Free",
-                  body: "The Veridian Metabolic Reset Guide (usually £19.99) is included with every programme. A 21-day GP-authored practical guide covering nutrition, movement, fasting strategy, and the habits that support metabolic recovery.",
-                },
-                {
-                  num: "06",
-                  title: "Eligibility Assessment for Prescription Treatment (if relevant)",
-                  body: "For patients who meet the clinical criteria, an assessment for prescription weight management treatment is included within the programme structure. It is an assessment, not a guarantee of a prescription.",
+                  title: "Metabolic Reset Guide",
+                  body: "Our free guide, which anyone can download, is used alongside your plan. A 21-day GP-authored practical guide covering nutrition, movement, fasting strategy, and the habits that support metabolic recovery.",
                 },
               ].map((item, i, arr) => (
                 <div
@@ -217,35 +208,6 @@ export default function MetabolicTurnaroundPage() {
           </div>
         </section>
 
-        {/* GUARANTEES */}
-        <section className="sec bg-wh">
-          <div className="wrap" style={{ maxWidth: 860 }}>
-            <p className="lbl">Our commitment</p>
-            <div className="rule" />
-            <h2 className="cg" style={{ fontSize: "clamp(1.7rem,3.5vw,2.6rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.2, marginBottom: 40 }}>
-              Two guarantees. No small print.
-            </h2>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-              <div style={{ padding: "32px", border: "1.5px solid rgba(200,168,75,.3)", background: "rgba(200,168,75,.04)" }}>
-                <p style={{ fontSize: ".68rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--go)", marginBottom: 14, fontFamily: "var(--ff-sans)" }}>
-                  Complete Picture Guarantee
-                </p>
-                <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.85 }}>
-                  If your panel does not uncover at least three findings that your previous NHS or private testing missed, we will extend your programme by one month at no charge. We are confident in what this testing finds.
-                </p>
-              </div>
-              <div style={{ padding: "32px", border: "1.5px solid rgba(200,168,75,.3)", background: "rgba(200,168,75,.04)" }}>
-                <p style={{ fontSize: ".68rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--go)", marginBottom: 14, fontFamily: "var(--ff-sans)" }}>
-                  Engagement Guarantee
-                </p>
-                <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.85 }}>
-                  If you follow the plan as agreed and do not feel the programme has given you a materially clearer understanding of your metabolic health within 90 days, we will refund the programme component. This has never been claimed.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* WHO IT IS FOR */}
         <section className="sec bg-iv">
           <div className="wrap" style={{ maxWidth: 860 }}>
@@ -255,7 +217,7 @@ export default function MetabolicTurnaroundPage() {
                 <div className="rule" />
                 <ul className="chk">
                   <li>You have had normal blood tests but still feel that something is off</li>
-                  <li>You want to understand your cardiovascular and metabolic risk before it becomes a problem</li>
+                  <li>You want to understand your cardiovascular and metabolic risk factors</li>
                   <li>You have struggled with energy, weight, mood, or cognition and want a data-led explanation</li>
                   <li>You are approaching midlife and want a clear baseline to track against</li>
                   <li>You want a GP, not a wellness brand, in your corner</li>
@@ -291,20 +253,23 @@ export default function MetabolicTurnaroundPage() {
               <div style={{ padding: "36px 40px", border: "2px solid var(--fo)", flex: "1", minWidth: 240 }}>
                 <p style={{ fontSize: ".7rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--sl3)", marginBottom: 12, fontFamily: "var(--ff-sans)" }}>Full payment</p>
                 <p className="cg" style={{ fontSize: "2.8rem", fontWeight: 500, color: "var(--fo)", lineHeight: 1, marginBottom: 8 }}>£1,895</p>
-                <p style={{ fontSize: ".82rem", color: "var(--sl3)" }}>Blood panel included</p>
+                <p style={{ fontSize: ".82rem", color: "var(--sl2)" }}>Laboratory costs included</p>
               </div>
               <div style={{ padding: "36px 40px", border: "1.5px solid rgba(0,0,0,.12)", flex: "1", minWidth: 240 }}>
                 <p style={{ fontSize: ".7rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--sl3)", marginBottom: 12, fontFamily: "var(--ff-sans)" }}>Spread the cost</p>
                 <p className="cg" style={{ fontSize: "2.8rem", fontWeight: 500, color: "var(--sl)", lineHeight: 1, marginBottom: 8 }}>3 x £695</p>
-                <p style={{ fontSize: ".82rem", color: "var(--sl3)" }}>Monthly payments over 90 days</p>
+                <p style={{ fontSize: ".82rem", color: "var(--sl2)" }}>£2,085 in total, £190 more than paying in full</p>
               </div>
             </div>
 
-            <Link href={BOOKING_URL} className="btn btn-fo" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginBottom: 18 }}>
-              Book Your Discovery Core Consultation
+            <p style={{ fontSize: ".9rem", color: "var(--sl2)", lineHeight: 1.8, maxWidth: 520, margin: "0 auto 24px" }}>
+              We confirm in writing, before you pay, whether the clinic blood draw fee is additional.
+            </p>
+            <Link href={BOOKING_URL} className="btn btn-fo" style={{ display: "inline-block", marginBottom: 18 }}>
+              Book Your Personal Health Review
             </Link>
             <p style={{ fontSize: ".82rem", color: "var(--sl3)", lineHeight: 1.8, maxWidth: 500, margin: "0 auto" }}>
-              The Discovery Core consultation is 30 minutes with Dr Tosin. It is not a sales call. It is a clinical conversation to confirm the programme is the right fit and to answer your questions. There is no obligation.
+              The Personal Health Review is 30 minutes with Dr Tosin. You receive a written plan, and the GP will tell you if this programme is not right for you. There is no obligation.
             </p>
           </div>
         </section>
@@ -321,7 +286,7 @@ export default function MetabolicTurnaroundPage() {
               UK-qualified GP with a special interest in preventive medicine, metabolic health, and longevity medicine. Services run through ThanksDoc's CQC-registered framework. All clinical services are delivered in compliance with UK medical regulation.
             </p>
             <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.9, marginBottom: 24 }}>
-              The Metabolic Turnaround was designed because the gap between what standard testing measures and what meaningful health optimisation requires is too large to ignore. This programme is the bridge.
+              The Metabolic Turnaround is for people who want regular, structured GP support while they make changes, rather than a single set of results.
             </p>
             <Link href="/about" style={{ fontSize: ".88rem", color: "var(--fo)", textDecoration: "underline", fontFamily: "var(--ff-sans)" }}>
               Read more about Dr Tosin
@@ -338,7 +303,7 @@ export default function MetabolicTurnaroundPage() {
               {[
                 {
                   q: "Is this available outside London?",
-                  a: "Yes. Randox blood collection centres are available nationally. GP sessions are delivered by video. You do not need to travel.",
+                  a: "Yes. Randox blood collection centres are available nationally. GP sessions are delivered by video. You may need to travel to a Randox clinic for your blood draw.",
                 },
                 {
                   q: "What happens if results flag something serious?",
@@ -356,10 +321,6 @@ export default function MetabolicTurnaroundPage() {
                   q: "Can I use my private health insurance?",
                   a: "Most private health insurance policies do not cover preventive programmes of this kind. We can provide an itemised receipt for tax or accounting purposes if relevant.",
                 },
-                {
-                  q: "Is weight management medication included?",
-                  a: "An eligibility assessment is included for patients who meet clinical criteria. Prescribing decisions and any medication costs are separate and subject to clinical assessment.",
-                },
               ].map(({ q, a }) => (
                 <div key={q} style={{ padding: "24px 0", borderBottom: "1px solid rgba(0,0,0,.07)" }}>
                   <p className="cg" style={{ fontSize: "1rem", fontWeight: 500, color: "var(--sl)", marginBottom: 10 }}>{q}</p>
@@ -373,20 +334,20 @@ export default function MetabolicTurnaroundPage() {
         {/* FINAL CTA */}
         <section className="sec bg-fo" style={{ textAlign: "center" }}>
           <div className="wrap" style={{ maxWidth: 680 }}>
-            <p className="lbl" style={{ color: "rgba(200,168,75,.7)" }}>Ready to find out what is actually going on?</p>
+            <p className="lbl" style={{ color: "rgba(200,168,75,.7)" }}>Not sure if this is right for you?</p>
             <div className="rule rule-c" style={{ background: "rgba(200,168,75,.3)" }} />
             <h2 className="cg" style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 500, color: "var(--iv)", lineHeight: 1.15, marginBottom: 16 }}>
-              Ten places are available per month.
+              Start with a Personal Health Review.
             </h2>
             <p style={{ fontSize: "1rem", color: "rgba(246,241,232,.7)", lineHeight: 1.9, marginBottom: 36, maxWidth: 500, margin: "0 auto 36px" }}>
-              The Discovery Core consultation is £127 and takes 30 minutes.
+              It is £127, takes 30 minutes and includes a written plan. You may not need the full programme.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href={BOOKING_URL} className="btn btn-go" target="_blank" rel="noopener noreferrer">
-                Book Your Discovery Core Consultation
+              <Link href={BOOKING_URL} className="btn btn-go">
+                Book Your Personal Health Review
               </Link>
               <Link href="/metabolic-quiz" className="btn" style={{ background: "transparent", border: "1.5px solid rgba(246,241,232,.3)", color: "var(--iv)" }}>
-                Check Your Metabolic Age Free
+                Take the free health questionnaire
               </Link>
             </div>
             <p style={{ fontSize: ".8rem", color: "rgba(246,241,232,.4)", marginTop: 20, lineHeight: 1.6 }}>

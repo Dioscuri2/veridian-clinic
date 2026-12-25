@@ -1,36 +1,16 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
-const PIXEL_ID = "681542251506672";
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "";
 
-function loadMetaPixel() {
-  if (typeof window === "undefined") return;
-  const w = window as any;
-  if (w._fbqLoaded) return;
-  w._fbqLoaded = true;
-
-  const fbq: any = function (...args: any[]) {
-    fbq.callMethod ? fbq.callMethod(...args) : fbq.queue.push(args);
-  };
-  if (!w.fbq) w.fbq = fbq;
-  if (!w._fbq) w._fbq = fbq;
-  fbq.push = fbq;
-  fbq.loaded = true;
-  fbq.version = "2.0";
-  fbq.queue = [];
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://connect.facebook.net/en_US/fbevents.js";
-  document.head.appendChild(script);
-
-  w.fbq("init", PIXEL_ID);
-  w.fbq("track", "PageView");
-}
+// No advertising pixel, on purpose: health information must never reach an advertising
+// platform, and here even the page visited can suggest a health concern.
+// Google Analytics is also kept off pages that collect or show health information.
+const PRIVATE_PATHS = ["/admin", "/intake", "/metabolic-quiz", "/perimenopause-quiz", "/weight-loss", "/blood-tests/questionnaire"];
+const isPrivate = (path: string) => PRIVATE_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 
 function loadGA4() {
-  if (!GA4_ID || typeof window === "undefined") return;
   const w = window as any;
   if (w._ga4Loaded) return;
   w._ga4Loaded = true;
@@ -47,32 +27,29 @@ function loadGA4() {
   gtag("js", new Date());
   gtag("consent", "default", {
     ad_storage: "denied",
-    analytics_storage: "denied",
-    wait_for_update: 500,
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted", // only reached after the visitor accepted
   });
-  gtag("config", GA4_ID, { anonymize_ip: true });
-  // Update consent to granted (user has already accepted at this point)
-  gtag("consent", "update", { analytics_storage: "granted" });
+  gtag("config", GA4_ID, { anonymize_ip: true, allow_google_signals: false });
 }
 
 export default function Analytics() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const stored = localStorage.getItem("vc_cookie_consent");
-    if (stored === "granted") {
-      loadMetaPixel();
-      loadGA4();
-    }
+    if (!GA4_ID) return;
+    // Google's own off switch, for when a visitor moves on to a private page.
+    (window as any)[`ga-disable-${GA4_ID}`] = isPrivate(pathname);
+    if (isPrivate(pathname)) return;
 
+    if (localStorage.getItem("vc_cookie_consent") === "granted") loadGA4();
     function handleConsent(e: Event) {
-      if ((e as CustomEvent).detail === "granted") {
-        loadMetaPixel();
-        loadGA4();
-      }
+      if ((e as CustomEvent).detail === "granted") loadGA4();
     }
-
     window.addEventListener("consentUpdated", handleConsent);
     return () => window.removeEventListener("consentUpdated", handleConsent);
-  }, []);
+  }, [pathname]);
 
   return null;
 }

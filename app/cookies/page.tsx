@@ -17,7 +17,7 @@ const sections = [
   {
     title: "1. What are cookies?",
     paragraphs: [
-      "Cookies are small text files placed on your device when you visit a website. They help websites function properly, remember preferences, understand how visitors use the site, and support performance, security and marketing activities.",
+      "Cookies are small text files placed on your device when you visit a website. They help websites function properly, remember preferences, understand how visitors use the site, and support performance and security.",
       "Some cookies are set by Veridian Clinic directly. Others may be set by trusted third-party services we use to support website functionality, analytics, booking workflows or communications.",
     ],
   },
@@ -34,13 +34,13 @@ const sections = [
       "Strictly necessary cookies: these are required for core site functionality, navigation, form handling, security and fraud prevention. The website may not function properly without them.",
       "Performance and analytics cookies: these help us understand traffic sources, page usage, device types, and how visitors interact with the site, so we can improve content, journeys and technical performance.",
       "Functionality cookies: these remember settings or choices you make, such as form state, consent preferences or region/language-related behaviour where applicable.",
-      "Advertising and marketing cookies: these may be used to help measure campaigns, build audiences, or show more relevant content on other platforms. We only use these where appropriate and subject to consent requirements.",
+      "We do not use advertising or marketing cookies, and we do not send information about your visit to advertising platforms.",
     ],
   },
   {
     title: "4. Third-party technologies",
     paragraphs: [
-      "Our website may use third-party providers for analytics, forms, booking workflows, communications, hosting, content delivery, or advertising attribution. These providers may set cookies or use similar technologies in accordance with their own privacy documentation.",
+      "Our website may use third-party providers for analytics, forms, booking workflows, communications, hosting or content delivery. These providers may set cookies or use similar technologies in accordance with their own privacy documentation.",
       "Where required, we aim to configure these services in a privacy-conscious way and request consent before non-essential technologies are activated.",
     ],
   },
@@ -79,11 +79,6 @@ const cookieRows = [
   {
     category: "Functionality",
     purpose: "Remember preferences or choices to improve user experience across visits.",
-    required: "Optional",
-  },
-  {
-    category: "Advertising & marketing",
-    purpose: "Measure campaigns, attribution and audience performance across external platforms.",
     required: "Optional",
   },
 ];

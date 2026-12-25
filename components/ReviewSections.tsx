@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DRAW_FEE } from "@/data/panels";
 
 /**
  * The Personal Health Review, described once. The homepage, /discovery-call and the
@@ -47,15 +48,17 @@ const steps = [
   { time: "24 hours", title: "Your Personal Health Blueprint", body: "The GP writes and approves your plan, and you receive it within 24 hours of the consultation." },
 ];
 
+/** The nine things every patient receives, in the order they happen. */
 const included = [
-  "Health questionnaire before your appointment",
-  "30-minute private video consultation with a GP",
-  "Review of all four areas of your health",
+  "Health questionnaire before your consultation",
+  "30-minute virtual consultation with a GP",
+  "Review of four areas of your health",
   "Review of relevant blood results you already have",
-  "Your individual risk factors and health priorities",
-  "Your written Personal Health Blueprint",
-  "A 90-day action plan",
-  "Advice on further tests and follow-up, where appropriate",
+  "Personalised summary of your risk factors",
+  "Written Personal Health Blueprint",
+  "Recommendations in order of priority",
+  "90-day action roadmap",
+  "Advice on further investigations and follow-up",
 ];
 
 const notIncluded = [
@@ -72,7 +75,7 @@ export type Faq = { q: string; a: string };
 export const reviewFaqs = (travel: string): Faq[] => [
   { q: "Is this the same as a GP appointment?", a: "No. It is a planned review of your longer-term health, not an appointment for a new or urgent problem. It complements, rather than replaces, your NHS or regular GP care, and any changes to your established treatment stay with your GP and specialists. We are happy to share a summary with them if you wish." },
   { q: "Will I be asked to buy tests?", a: "You may not need any. If a test could change what you do next, the GP will explain why, what it costs and what else you could do, including asking your NHS GP or doing nothing for now. Veridian sells blood tests, so we want you to know that and to feel free to say no or go elsewhere." },
-  { q: "If I choose a blood test, how is it done?", a: `Our comprehensive panels need a sample from a vein, taken by a trained professional at a Randox clinic. They cannot be done with a finger-prick kit at home. ${travel} The test and the clinic's blood draw fee are both separate from this consultation, and you would see the full cost before deciding.` },
+  { q: "If I choose a blood test, how is it done?", a: `Our comprehensive panels need a sample from a vein, taken by a trained professional at a Randox clinic. They cannot be done with a finger-prick kit at home. ${travel} The test and the clinic's blood draw fee are both separate from this consultation. The panel prices on our website are totals that include that fee.` },
   { q: "What if I need to cancel?", a: "Bookings are handled by ThanksDoc and their terms apply. You can change your appointment with more than 48 hours' notice. With less than 48 hours' notice you are not entitled to a refund or exchange. If we have to cancel, you are refunded in full. Your statutory cancellation rights also apply and are set out in our terms of service." },
 ];
 
@@ -199,15 +202,15 @@ export function ReviewSteps() {
 
 export function ReviewInclusions({ rate }: { rate: string }) {
   return (
-    <section className="sec bg-wh">
+    <section id="included" className="sec bg-wh" style={{ scrollMarginTop: "var(--nav-h)" }}>
       <div className="wrap" style={{ maxWidth: 980 }}>
         <div className="g2">
           <div className="card-iv">
-            <h2 className="cg" style={{ fontSize: "1.5rem", fontWeight: 500, color: "var(--sl)", marginBottom: 14 }}>Included in your {rate}</h2>
+            <h2 className="cg" style={{ fontSize: "1.5rem", fontWeight: 500, color: "var(--sl)", marginBottom: 14 }}>What your {rate} includes</h2>
             <ul className="chk">{included.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
           <div className="card-iv">
-            <h2 className="cg" style={{ fontSize: "1.5rem", fontWeight: 500, color: "var(--sl)", marginBottom: 14 }}>Not included</h2>
+            <h2 className="cg" style={{ fontSize: "1.5rem", fontWeight: 500, color: "var(--sl)", marginBottom: 14 }}>What it does not include</h2>
             <ul style={{ paddingLeft: 18 }}>
               {notIncluded.map((x) => <li key={x} style={{ padding: "5px 0", fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.7 }}>{x}</li>)}
             </ul>
@@ -216,6 +219,35 @@ export function ReviewInclusions({ rate }: { rate: string }) {
         <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.8, marginTop: 28, textAlign: "center" }}>
           One payment. No subscription, and no obligation to buy anything else.
         </p>
+      </div>
+    </section>
+  );
+}
+
+const pathway = [
+  { title: "Personal Health Review", body: "A health questionnaire, 30 minutes with a GP on video, and your written Blueprint within 24 hours. For many people this is all they need." },
+  { title: "Tests, only if they would help", body: "If a test could change what you do next, the GP explains why, the total cost and the alternatives, including your NHS GP. You decide." },
+  { title: "Your blood sample", body: `We arrange an appointment at a Randox clinic, where a trained professional takes blood from a vein. You pay the ${DRAW_FEE} blood draw fee there, and you may need to travel. We do not use home kits.` },
+  { title: "Results and next steps", body: "A GP writes up what your results mean and goes through them with you in a 15-minute consultation. Anything that needs NHS or specialist care is explained." },
+];
+
+/** The whole route from first conversation to results, including where blood is taken. */
+export function AssessmentPathway() {
+  return (
+    <section className="sec bg-iv">
+      <div className="wrap" style={{ maxWidth: 1040 }}>
+        <div className="sh text-center">
+          <h2 className="sh-title">How your assessment works</h2>
+        </div>
+        <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%,200px),1fr))", gap: "32px 28px" }}>
+          {pathway.map((s, i) => (
+            <li key={s.title} style={{ borderTop: "2px solid var(--go)", paddingTop: 16 }}>
+              <p className="cg" style={{ fontSize: "1.6rem", fontWeight: 500, color: "var(--fo)", lineHeight: 1, marginBottom: 10 }}>{i + 1}</p>
+              <h3 className="cg" style={{ fontSize: "1.25rem", fontWeight: 500, color: "var(--sl)", lineHeight: 1.25, marginBottom: 8 }}>{s.title}</h3>
+              <p style={{ fontSize: ".9rem", color: "var(--sl2)", lineHeight: 1.8 }}>{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

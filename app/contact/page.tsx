@@ -83,7 +83,7 @@ export default function ContactPage() {
 
                 <div style={{ padding: "16px 18px", background: "var(--iv2)", borderLeft: "3px solid var(--go)" }}>
                   <p style={{ fontSize: ".8rem", color: "var(--sl2)", lineHeight: 1.8 }}>
-                    <strong style={{ color: "var(--fo)" }}>Not sure which pathway is right?</strong> Take the free metabolic quiz first it'll take 60 seconds and point you in the right direction.
+                    <strong style={{ color: "var(--fo)" }}>Not sure which pathway is right?</strong> Take our free health questionnaire first. It takes about two minutes and shows you what may be worth talking through.
                   </p>
                   <Link href="/metabolic-quiz" style={{ fontSize: ".82rem", color: "var(--fo)", fontWeight: 600, textDecoration: "underline", display: "inline-block", marginTop: 8 }}>
                     Take the free quiz →
@@ -137,7 +137,7 @@ export default function ContactPage() {
                         {status === "submitting" ? "Sending…" : "Send Message →"}
                       </button>
                       <p style={{ fontSize: ".74rem", color: "var(--sl3)", textAlign: "center", lineHeight: 1.6 }}>
-                        We respond within one working day. Your data is never shared.
+                        We respond within one working day. We only use your details to answer your enquiry.
                       </p>
                     </form>
                   </>

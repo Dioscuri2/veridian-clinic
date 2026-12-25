@@ -1,14 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyAdminRequest } from "@/lib/adminAuth";
 import { generateInterpretationDraft, QuestionnaireAnswers } from "@/lib/bloodTestInterpret";
-import { Redis } from "@upstash/redis";
-
-function r(): Redis {
-  return new Redis({
-    url: process.env.UPSTASH_REDIS_REST_URL!,
-    token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-  });
-}
+import { decryptRecord, r } from "@/lib/intakeStore";
 
 export async function POST(req: NextRequest) {
   if (!verifyAdminRequest(req)) {
@@ -25,7 +18,7 @@ export async function POST(req: NextRequest) {
     const key = `veridian:questionnaire:${email.toLowerCase().trim()}`;
     const raw = await r().get(key);
     const questionnaire: QuestionnaireAnswers = raw
-      ? (typeof raw === "string" ? JSON.parse(raw) : (raw as QuestionnaireAnswers))
+      ? (typeof raw === "string" ? decryptRecord<QuestionnaireAnswers>(raw) : (raw as QuestionnaireAnswers)) // records from before encryption arrive already parsed
       : {
           email,
           tier: "unknown",

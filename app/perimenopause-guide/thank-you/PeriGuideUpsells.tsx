@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import CalendlyPopupButton from "@/components/CalendlyPopupButton";
-import { bookUrl } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || "";
 
@@ -13,13 +14,13 @@ export default function PeriGuideUpsells() {
     <div className="wrap" style={{ maxWidth: 760 }}>
 
       <div style={{ textAlign: "center", marginBottom: 44 }}>
-        <p className="lbl">Recommended next step</p>
+        <p className="lbl">If you want to look further</p>
         <div className="rule rule-c" />
         <h2 className="cg" style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.2, marginBottom: 14 }}>
-          Know your numbers before you begin.
+          Optional next steps
         </h2>
         <p style={{ fontSize: "clamp(.95rem,2vw,1.05rem)", color: "var(--sl2)", lineHeight: 1.9, maxWidth: 580, margin: "0 auto" }}>
-          The guide explains what to test and why. The Advanced Health Panel gives you the actual numbers so you can reset with a complete picture of where your hormones, metabolism, and nutritional status sit right now.
+          You can follow the guide without either of these. If you are over 45, perimenopause is usually diagnosed from your symptoms and does not need a blood test. A GP can help you decide.
         </p>
       </div>
 
@@ -50,13 +51,13 @@ export default function PeriGuideUpsells() {
         ) : (
           <>
             <p style={{ fontSize: ".68rem", color: "var(--go)", letterSpacing: ".14em", textTransform: "uppercase", fontWeight: 600, marginBottom: 10 }}>
-              Veridian Women's Advanced Health Panel
+              Perimenopause Panel
             </p>
             <h3 className="cg" style={{ fontSize: "clamp(1.3rem,3vw,2rem)", fontWeight: 500, color: "rgba(246,241,232,.95)", lineHeight: 1.25, marginBottom: 12 }}>
-              150+ markers. GP-reviewed report. Know your baseline.
+              A broad blood panel with a GP-written report
             </h3>
             <p style={{ fontSize: ".88rem", color: "rgba(246,241,232,.68)", lineHeight: 1.9, marginBottom: 20 }}>
-              The most comprehensive female hormonal and metabolic panel available oestradiol, progesterone, FSH, LH, testosterone, full thyroid including antibodies, HbA1c, insulin, vitamin D, ferritin, B12, cardiovascular risk, inflammation, and more. GP-reviewed digital report with personalised next steps within 72 hours.
+              Hormones, thyroid, blood sugar and insulin, cholesterol, vitamins, iron and inflammation, with a GP-written report and a 15-minute results consultation. Hormone levels change from day to day, so results are read alongside your symptoms.
             </p>
 
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px 24px", marginBottom: 22 }}>
@@ -77,20 +78,13 @@ export default function PeriGuideUpsells() {
               ))}
             </div>
 
-            <div style={{ background: "rgba(200,168,75,.1)", border: "1px solid rgba(200,168,75,.22)", padding: "12px 16px", marginBottom: 22 }}>
-              <p style={{ fontSize: ".8rem", color: "rgba(246,241,232,.65)", lineHeight: 1.7, margin: 0 }}>
-                <strong style={{ color: "var(--go)" }}>Blood draw:</strong> Attend your nearest Randox Health clinic London, Manchester, Birmingham and nationwide. Phlebotomy fee: <strong style={{ color: "var(--go)" }}>£30</strong>, paid on the day at Randox. This is a clinic visit, not a home visit or postal kit.
-              </p>
-            </div>
+            <div style={{ marginBottom: 22 }}><PanelCost slug="perimenopause-panel" dark /></div>
 
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 16 }}>
               <div>
                 <Link href={bookUrl("perimenopause-panel")} className="btn btn-go" style={{ display: "inline-block" }}>
-                  Book the Advanced Health Panel £375 →
+                  Book the Perimenopause Panel, {TOTAL["perimenopause-panel"]} total →
                 </Link>
-                <p style={{ fontSize: ".72rem", color: "rgba(246,241,232,.35)", marginTop: 6, lineHeight: 1.5 }}>
-                  Panel: £375 · Blood draw: £30 at Randox (paid on the day)
-                </p>
               </div>
             </div>
 
@@ -120,34 +114,33 @@ export default function PeriGuideUpsells() {
         {panelDeclined && (
           <div style={{ marginBottom: 16, padding: "10px 14px", background: "rgba(20,82,38,.06)", border: "1px solid rgba(20,82,38,.2)" }}>
             <p style={{ fontSize: ".84rem", color: "var(--sl2)", lineHeight: 1.8, margin: 0 }}>
-              <strong style={{ color: "#145226" }}>Not ready for blood tests yet?</strong> A clinical review can still help you understand your symptoms, explore your options, and decide if and when testing makes sense for you.
+              <strong style={{ color: "#145226" }}>Not ready for blood tests yet?</strong> A Personal Health Review can still help you understand your symptoms, explore your options, and decide if and when testing makes sense for you.
             </p>
           </div>
         )}
 
         <p style={{ fontSize: ".68rem", color: "var(--sl3)", letterSpacing: ".14em", textTransform: "uppercase", fontWeight: 600, marginBottom: 10 }}>
-          Virtual Clinical Review Video Call
+          Video consultation
         </p>
         <h3 className="cg" style={{ fontSize: "clamp(1.2rem,2.8vw,1.7rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.3, marginBottom: 6 }}>
-          Book a Clinical Review with Dr Tosin
+          Personal Health Review with Dr Tosin
         </h3>
         <p style={{ fontSize: ".9rem", color: "var(--sl3)", marginBottom: 18 }}>
-          <strong style={{ color: "var(--sl)", fontSize: "1.1rem" }}>£97</strong>
-          <span style={{ marginLeft: 10, textDecoration: "line-through" }}>£127</span>
-          <span style={{ marginLeft: 10, fontSize: ".8rem" }}>  guide reader rate with code QUIZRATE</span>
+          <strong style={{ color: "var(--sl)", fontSize: "1.1rem" }}>£127</strong>
+          <span style={{ marginLeft: 10, fontSize: ".85rem" }}>or £97 if you <Link href="/metabolic-quiz" style={{ color: "var(--fo)", textDecoration: "underline" }}>complete our free health questionnaire</Link> first</span>
         </p>
 
         <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.9, marginBottom: 20 }}>
-          A 30-minute one-to-one video call with Dr Tosin. Review your symptoms, your blood results (if you have them), and your options including HRT. This is a <strong>virtual appointment via video call</strong>, not a face-to-face clinic visit.
+          A 30-minute one-to-one video call with Dr Tosin. Review your symptoms, your blood results (if you have them), and your options. This is a <strong>virtual appointment via video call</strong>, not a face-to-face clinic visit.
         </p>
 
         <ul style={{ margin: "0 0 24px 0", padding: 0, listStyle: "none", display: "grid", gap: 10 }}>
           {[
-            "Full hormonal & metabolic risk assessment",
+            "Review of your symptoms and four areas of your health",
             "30-minute 1:1 with Dr Tosin (video call)",
-            "Your treatment options explained including HRT",
-            "What to manage and live with now practical guidance",
-            "Personalised blood test recommendations",
+            "Your options explained, including what to raise with your own GP",
+            "A written Personal Health Blueprint with a 90-day plan",
+            "Advice on whether a blood test would help",
           ].map(item => (
             <li key={item} style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
               <span style={{ color: "var(--go)", fontWeight: 700, flexShrink: 0, marginTop: 2 }}>✓</span>
@@ -158,8 +151,8 @@ export default function PeriGuideUpsells() {
 
         {/* CTAs Stripe payment + Calendly option */}
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          <a href={bookUrl("discovery")} target="_blank" rel="noopener noreferrer" className="btn btn-fo" style={{ padding: "14px 32px", fontSize: ".92rem", display: "inline-block", textAlign: "center" }}>
-            Book, use QUIZRATE for £97 →
+          <a href="/discovery-call" className="btn btn-fo" style={{ padding: "14px 32px", fontSize: ".92rem", display: "inline-block", textAlign: "center" }}>
+            Book your review, £127 →
           </a>
 
           {CALENDLY_URL && (
@@ -181,7 +174,7 @@ export default function PeriGuideUpsells() {
         </div>
 
         <p style={{ marginTop: 14, fontSize: ".72rem", color: "var(--sl3)", lineHeight: 1.6 }}>
-          After payment you'll receive a booking link to schedule your video call at a time that suits you. Questions? <a href="mailto:support@veridianclinic.com" style={{ color: "var(--fo)" }}>support@veridianclinic.com</a>
+          You choose your appointment time and pay on the ThanksDoc booking page. Questions? <a href="mailto:support@veridianclinic.com" style={{ color: "var(--fo)" }}>support@veridianclinic.com</a>
         </p>
       </div>
 

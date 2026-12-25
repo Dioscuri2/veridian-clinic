@@ -43,7 +43,7 @@ const pillars = [
     href: "/blood-tests",
     tag: "Screening",
     title: "Advanced blood tests & screening",
-    body: "GP-ordered testing for the markers standard NHS panels leave out: ApoB, fasting insulin, Lp(a), biological age and full metabolic screening, interpreted by a doctor with a written action plan.",
+    body: "GP-ordered testing for the markers standard NHS panels leave out: ApoB, fasting insulin, Lp(a), hormones and full metabolic screening, interpreted by a doctor with a written action plan.",
   },
   {
     href: "/weight-loss",
@@ -70,7 +70,7 @@ const faqs = [
   },
   {
     q: "Where are the blood tests actually done?",
-    a: "Blood tests are carried out at a Randox clinic, or through a home phlebotomy kit posted to you; they are not taken at the consultation location. Your GP orders the right panel, and the results come back with a written interpretation and action plan.",
+    a: "A trained professional takes blood from a vein at a Randox clinic. Samples are not taken at the consultation location, and you may need to travel. Your GP orders the right panel, and the results come back with a written interpretation and action plan.",
   },
   {
     q: "Can I be seen by video instead of in person?",
@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: "How quickly can I be seen?",
-    a: "Far faster than the NHS wait. Discovery consultations are typically available within days, and blood test results are returned with a written GP interpretation, not just a PDF of numbers.",
+    a: "The booking page shows the appointments available now. Blood test results are returned with a written GP interpretation, not just a PDF of numbers.",
   },
 ];
 
@@ -168,7 +168,7 @@ export default function PrivateGpCambridgePage() {
                 Coming soon &middot; Cherry Hinton, Cambridge
               </p>
               <p style={{ fontSize: ".9rem", color: "var(--sl2)", lineHeight: 1.85 }}>
-                A face-to-face consulting location in Cherry Hinton is opening soon for in-person metabolic and longevity consultations. Secure video consultations with Dr Tosin are available across Cambridgeshire now, and blood testing is arranged either at a Randox clinic or through a home kit posted to you.
+                A face-to-face consulting location in Cherry Hinton is opening soon for in-person metabolic and longevity consultations. Secure video consultations with Dr Tosin are available across Cambridgeshire now, and blood samples are taken at a Randox clinic.
               </p>
             </div>
             <p className="lbl">Areas we serve from Cambridge</p>
@@ -252,11 +252,11 @@ export default function PrivateGpCambridgePage() {
               See where your health is really tracking.
             </h2>
             <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.9, marginBottom: 28, maxWidth: 520, margin: "0 auto 28px" }}>
-              Book a discovery call with Dr Tosin, or check your metabolic age free in 60 seconds to find the right starting point.
+              Book a Personal Health Review with Dr Tosin, or take our free two-minute questionnaire first.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/discovery-call" className="btn btn-fo">Book a Discovery Core →</Link>
-              <Link href="/metabolic-quiz" className="btn btn-ol">Check My Metabolic Age Free</Link>
+              <Link href="/discovery-call" className="btn btn-fo">Book a Personal Health Review →</Link>
+              <Link href="/metabolic-quiz" className="btn btn-ol">Take the free health questionnaire</Link>
             </div>
           </div>
         </section>

@@ -31,8 +31,8 @@ const RANDOX_CODES: Record<string, { code: string; notes: string }> = {
 };
 
 const TIER_LABELS: Record<string, string> = {
-  discovery: "Discovery Core (£127)",
-  "discovery-quiz": "Discovery Core, quiz rate (£97)",
+  discovery: "Personal Health Review (£127)",
+  "discovery-quiz": "Personal Health Review, quiz rate (£97)",
   "metabolic-screen": "Energy Screen (£195)",
   baseline: "Metabolic Baseline (£595)",
   "longevity-panel": "Longevity Panel (£795)",
@@ -187,15 +187,8 @@ export async function POST(req: NextRequest) {
   }
 
   // Discord ping
-  await pingDiscord(
-    `📋 **New booking enquiry, Veridian Clinic**\n` +
-    `**Product:** ${tierLabel}\n` +
-    `**Name:** ${name}\n` +
-    `**Email:** ${email}\n` +
-    `**Phone:** ${phone || "-"}\n` +
-    (message ? `**Message:** ${message.slice(0, 700)}\n` : "") +
-    `\nReply at support@veridianclinic.com`
-  );
+  // Patient details and health answers never go to Discord: the email above and /admin/leads carry them.
+  await pingDiscord("A new booking enquiry has arrived. Read it at veridianclinic.com/admin/leads.");
 
   return NextResponse.json({ ok: true });
 }

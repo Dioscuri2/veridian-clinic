@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
 import Image from "next/image";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "Metabolic Syndrome Remission: What the Evidence Actually Supports | Veridian Clinic" },
@@ -79,8 +79,8 @@ export default function ReversingMetabolicSyndromePage() {
         heroAlt="Mitochondrial cellular regeneration visualization metabolic health transformation"
         ctas={[
           { href: "/metabolic-turnaround", label: "Explore the 90-Day Metabolic Turnaround programme →" },
-          { href: bookUrl("baseline"), label: "Start with the Metabolic Baseline £595", variant: "secondary" },
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →", variant: "tertiary" },
+          { href: bookUrl("baseline"), label: `Start with the Metabolic Baseline ${TOTAL["metabolic-baseline"]}`, variant: "secondary" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "tertiary" },
         ]}
       >
         <p style={paragraph}>

@@ -5,7 +5,8 @@
 //   3. a panel's price disagrees with the Stripe amount for its tier
 //   4. a partner rate is approved but Discovery has no ThanksDoc booking slug,
 //      so members would have nowhere to enter their code
-import { readFileSync, existsSync } from "node:fs";
+//   5. patient-facing wording that has been ruled out comes back
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -56,6 +57,23 @@ const partnersSrc = readFileSync(join(root, "data/partners.ts"), "utf8");
 // An approved partner page must open the partner's own ThanksDoc service.
 for (const [entry] of partnersSrc.matchAll(/\{[^{}]*approvedOn:\s*"[^{}]*\}/g)) {
   if (!/bookingSlug:\s*"[a-z0-9-]+"/.test(entry)) errors.push(`partners.ts: approved partner has no bookingSlug: ${entry}`);
+}
+
+// Wording that is wrong for this clinic must not come back on patient-facing pages.
+const banned = [
+  [/Discovery Core|Discovery Call\b/, "the service is called Personal Health Review"],
+  [/Holland (&|&amp;|and) Barrett|Superdrug/i, "not a confirmed blood collection partner"],
+  [/connect\.facebook\.net|\bfbq\(/, "health information must never reach an advertising platform"],
+];
+for (const dir of ["app", "components", "data", "lib", "public"]) {
+  for (const file of readdirSync(join(root, dir), { recursive: true })) {
+    if (!/\.(tsx?|jsx?|txt)$/.test(file)) continue;
+    const text = readFileSync(join(root, dir, file), "utf8");
+    for (const [pattern, why] of banned) {
+      const hit = text.match(pattern);
+      if (hit) errors.push(`${dir}/${file}: "${hit[0]}": ${why}`);
+    }
+  }
 }
 
 if (errors.length) {

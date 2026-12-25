@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
 import PanelComparison from "@/components/PanelComparison";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
 
 export const metadata: Metadata = {
   title: { absolute: "Testosterone Blood Test UK: Private Men's Hormone Panel | Veridian Clinic" },
   description:
-    "A private testosterone and men's hormone blood test in the UK. Total testosterone, free testosterone (calculated), SHBG, LH, FSH, prolactin, DHEA-S, morning cortisol and Lp(a). GP-reviewed written interpretation. Running on Empty Panel, £375.",
+    `A private testosterone and men's hormone blood test in the UK. Total testosterone, free testosterone (calculated), SHBG, LH, FSH, prolactin, DHEA-S, morning cortisol and Lp(a). GP-reviewed written interpretation. Running on Empty Panel, ${TOTAL["mens-testosterone"]}.`,
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests/mens-testosterone",
   },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Testosterone Blood Test UK: Private Men's Hormone Panel | Veridian Clinic",
     description:
-      "Private testosterone and male hormone testing in the UK. Free testosterone (calculated), SHBG, LH, FSH, prolactin, DHEA-S, morning cortisol, Lp(a) and fasting insulin. GP-reviewed written report. £375.",
+      `Private testosterone and male hormone testing in the UK. Free testosterone (calculated), SHBG, LH, FSH, prolactin, DHEA-S, morning cortisol, Lp(a) and fasting insulin. GP-reviewed written report. ${TOTAL["mens-testosterone"]}.`,
     url: "https://veridianclinic.com/blood-tests/mens-testosterone",
     type: "article",
   },
@@ -71,8 +72,8 @@ export default function MensTestosteronePage() {
         title="Running on empty: Private testosterone &amp; men&apos;s hormone blood test UK"
         intro="Persistent fatigue, poor recovery, low drive, difficulty maintaining muscle, brain fog that won't clear: these are the symptoms men are most likely to dismiss as normal ageing, and most likely to have dismissed by a GP as well. In most cases, an NHS testosterone test, if ordered at all, measures total testosterone only. In the majority of men, that misses where the real problem actually lies."
         ctas={[
-          { href: bookUrl("mens-testosterone"), label: "Book Running on Empty Panel £375 →" },
-          { href: bookUrl("discovery"), label: "Speak to a GP First £127", variant: "secondary" },
+          { href: bookUrl("mens-testosterone"), label: `Book Running on Empty Panel ${TOTAL["mens-testosterone"]} →` },
+          { href: "/discovery-call", label: "Speak to a GP First £127", variant: "secondary" },
         ]}
       >
         <p style={paragraph}>
@@ -114,7 +115,7 @@ export default function MensTestosteronePage() {
         </p>
         <PanelComparison
           ourLabel="Running on Empty"
-          ourPrice="£375"
+          ourPrice={TOTAL["mens-testosterone"]}
           rows={[
             { feature: "Markers measured from one blood draw", ours: "45", theirs: "Varies" },
             { feature: "A named GMC-registered GP reviews every result", ours: true, theirs: "Often automated" },
@@ -136,7 +137,7 @@ export default function MensTestosteronePage() {
         <ul className="chk">
           <li><strong>Total testosterone above 18-20 nmol/L + free testosterone above 0.4 nmol/L:</strong> associated with maintained energy, muscle mass, libido and cognitive function in most men.</li>
           <li><strong>Total testosterone 12-17 nmol/L:</strong> a grey zone; clinical significance depends on free testosterone, SHBG and symptom burden. Many symptomatic men in this range benefit from intervention.</li>
-          <li><strong>Total testosterone below 12 nmol/L + symptoms:</strong> consistent with androgen deficiency warranting active management, regardless of whether it falls within the NHS &apos;normal&apos; range.</li>
+          <li><strong>Total testosterone below 12 nmol/L + symptoms:</strong> may be consistent with androgen deficiency and is worth discussing with a doctor, regardless of whether it falls within the NHS &apos;normal&apos; range.</li>
         </ul>
         <p style={paragraph}>
           These are working thresholds, not diagnostic absolutes. A man with a total testosterone of 11 nmol/L who is asymptomatic, lean and maintaining muscle is a different clinical picture from a man with the same value who is exhausted, gaining visceral fat and struggling with recovery. The panel provides the data; the GP report provides the interpretation in context.
@@ -167,16 +168,17 @@ export default function MensTestosteronePage() {
           <li>GP-reviewed written report with personalised clinical interpretation and next-step plan.</li>
           <li>Nationally accredited UK laboratory. Results typically within 3 to 5 working days.</li>
         </ul>
+        <PanelCost slug="mens-testosterone" />
 
         {/* Related tests */}
         <div style={{ borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 24, marginTop: 8 }}>
           <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
           <div style={{ display: "grid", gap: 10 }}>
             {[
-              { href: "/blood-tests/womens-hormones", label: "Women's Hormone & Perimenopause Panel", note: "£375" },
-              { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: "£249" },
+              { href: "/blood-tests/womens-hormones", label: "Women's Hormone & Perimenopause Panel", note: TOTAL["womens-hormones"] },
+              { href: "/blood-tests/fatigue-energy", label: "Fatigue & Energy Deep Screen", note: TOTAL["fatigue-energy"] },
               { href: "/blood-tests/lipoprotein-a", label: "Lipoprotein(a) Blood Test", note: "Included in this panel" },
-              { href: "/blood-tests/optimiser-baseline", label: "Optimiser's Baseline", note: "£549" },
+              { href: "/blood-tests/optimiser-baseline", label: "Optimiser's Baseline", note: TOTAL["optimiser-baseline"] },
               { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
             ].map((t) => (
               <Link key={t.href} href={t.href} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>

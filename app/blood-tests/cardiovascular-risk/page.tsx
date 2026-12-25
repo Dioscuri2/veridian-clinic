@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import ClinicalArticleLayout from "@/components/ClinicalArticleLayout";
 import Link from "next/link";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
 
 export const metadata: Metadata = {
   title: { absolute: "Private Cardiovascular Risk Blood Test UK: Beyond Cholesterol | Veridian Clinic" },
   description:
-    "Your cholesterol result misses the most important cardiovascular risk markers. ApoB, Lp(a), homocysteine, small dense LDL and fasting insulin: a private, GP-interpreted cardiovascular panel. £349.",
+    `Your cholesterol result misses the most important cardiovascular risk markers. ApoB, Lp(a), homocysteine, small dense LDL and fasting insulin: a private, GP-interpreted cardiovascular panel. ${TOTAL["cardiovascular-risk"]}.`,
   alternates: { canonical: "https://veridianclinic.com/blood-tests/cardiovascular-risk" },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Cardiovascular Risk Blood Test UK: Beyond Cholesterol | Veridian Clinic",
-    description: "ApoB, Lp(a), homocysteine, small dense LDL: the cardiovascular markers your NHS test didn't include. GP-reviewed written report. £349.",
+    description: `ApoB, Lp(a), homocysteine, small dense LDL: the cardiovascular markers your NHS test didn't include. GP-reviewed written report. ${TOTAL["cardiovascular-risk"]}.`,
     url: "https://veridianclinic.com/blood-tests/cardiovascular-risk",
     type: "article",
   },
@@ -54,12 +55,12 @@ export default function CardiovascularRiskPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <ClinicalArticleLayout
-      eyebrow="Cardiovascular risk panel · £349"
+      eyebrow={`Cardiovascular risk panel · ${TOTAL["cardiovascular-risk"]}`}
       title="Your cholesterol test didn't tell you the whole story."
       intro="Total cholesterol is one number. Cardiovascular risk is built from eight. The markers that actually predict a heart attack (ApoB, Lp(a), homocysteine, small dense LDL, fasting insulin) are almost never included in a standard NHS or GP cholesterol test."
       ctas={[
-        { label: "Book the Cardiovascular Risk Panel £349", href: bookUrl("cardiovascular-risk"), variant: "primary" },
-        { label: "Book a Discovery Core consultation first", href: bookUrl("discovery") },
+        { label: `Book the Cardiovascular Risk Panel ${TOTAL["cardiovascular-risk"]}`, href: bookUrl("cardiovascular-risk"), variant: "primary" },
+        { label: "Book a Personal Health Review first", href: "/discovery-call" },
       ]}
     >
       <h2 className="cg" style={sectionHeading}>Why cholesterol alone is not enough</h2>
@@ -139,24 +140,25 @@ export default function CardiovascularRiskPage() {
 
       <h2 className="cg" style={sectionHeading}>What you get back</h2>
       <p style={paragraph}>
-        Dr Tosin reviews every result personally and produces a written clinical report covering: your individual risk score across all eight markers, the interaction between your metabolic and cardiovascular findings, a prioritised list of what to act on first, and specific next steps including whether statin or non-statin treatment, dietary change, or specialist referral is warranted.
+        Dr Tosin reviews every result personally and produces a written clinical report covering: your individual risk score across all eight markers, the interaction between your metabolic and cardiovascular findings, a prioritised list of what to act on first, and specific next steps including whether statin or non-statin treatment, dietary change, or a specialist referral is worth discussing.
       </p>
       <div style={callout}>
-        <p style={{ fontWeight: 700, color: "var(--fo)", marginBottom: 6 }}>What Your Cholesterol Test Missed · £349</p>
+        <p style={{ fontWeight: 700, color: "var(--fo)", marginBottom: 6 }}>What Your Cholesterol Test Missed · {TOTAL["cardiovascular-risk"]}</p>
         <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.75 }}>
           ApoB · Lp(a) · Homocysteine · Small dense LDL · hs-CRP · Fasting insulin · HbA1c · Full lipid profile · ApoA-I<br />
-          GP-reviewed written interpretation · 15 minute results consultation included · No GP referral needed · Results in 3 to 5 working days · £30 Randox phlebotomy fee paid on the day
+          GP-reviewed written interpretation · 15 minute results consultation included · No GP referral needed · Results in 3 to 5 working days
         </p>
       </div>
+      <PanelCost slug="cardiovascular-risk" />
 
       {/* Related tests */}
       <div style={{ borderTop: "1px solid rgba(0,0,0,.08)", paddingTop: 24, marginTop: 8 }}>
         <p style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--go)", marginBottom: 16 }}>Related Tests</p>
         <div style={{ display: "grid", gap: 10 }}>
           {[
-            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: "From £199 (Weight & Metabolism)" },
-            { href: "/blood-tests/optimiser-baseline", label: "Optimiser's Baseline", note: "£549" },
-            { href: "/blood-tests/metabolic-weight", label: "Metabolic Weight Resistance Panel", note: "£199" },
+            { href: "/blood-tests/fasting-insulin", label: "Fasting Insulin Test", note: `From ${TOTAL["metabolic-weight"]} (Weight & Metabolism)` },
+            { href: "/blood-tests/optimiser-baseline", label: "Optimiser's Baseline", note: TOTAL["optimiser-baseline"] },
+            { href: "/blood-tests/metabolic-weight", label: "Metabolic Weight Resistance Panel", note: TOTAL["metabolic-weight"] },
             { href: "/assessments", label: "View All Panels & Pricing", note: "Assessments" },
           ].map((t) => (
             <Link key={t.href} href={t.href} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 14px", background: "var(--iv)", border: "1px solid rgba(0,0,0,.07)", textDecoration: "none" }}>

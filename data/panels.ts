@@ -19,7 +19,7 @@
  *   build-time price-drift check keeps old copy honest while it still exists.
  * - Prices are retail GBP. Stripe amounts in app/api/checkout/route.ts must
  *   match `price` here (checked by scripts/check-panels.mjs at build time).
- * - The £30 Randox phlebotomy fee is paid by the patient on the day and is
+ * - The Randox blood draw fee (DRAW_FEE_PENCE) is paid by the patient on the day and is
  *   not Veridian revenue. All GP3-based panels are In Clinic draw only.
  */
 
@@ -106,7 +106,7 @@ export const PANELS: Panel[] = [
   {
     slug: "longevity-panel",
     productName: "Longevity Panel",
-    positioningLine: "The Biological Age Audit",
+    positioningLine: "Our broadest blood panel",
     pricePence: GBP(795),
     landingPage: "/blood-tests/biological-age",
     checkoutTier: "longevity-panel",
@@ -396,8 +396,8 @@ export const PANELS: Panel[] = [
   // ── Programmes & consultations ───────────────────────────────────
   {
     slug: "metabolic-discovery",
-    productName: "Discovery Core",
-    positioningLine: "30-minute GP consultation",
+    productName: "Personal Health Review",
+    positioningLine: "30-minute GP consultation and written Personal Health Blueprint",
     pricePence: GBP(127),
     landingPage: "/discovery-call",
     checkoutTier: "discovery",
@@ -471,6 +471,43 @@ export const getPanel = (slug: string): Panel | undefined =>
 
 export const formatPrice = (p: Panel): string =>
   `£${(p.pricePence / 100).toLocaleString("en-GB")}`;
+
+/**
+ * CLINIC BLOOD DRAW (decision by Dr Tosin 2026-12-18: clinic draw only, no home or
+ * postal kits for now). The fee is unavoidable, so UK consumer law needs it in the
+ * total we show, next to every panel price.
+ *
+ * CONFIRM BEFORE GO-LIVE: £30 is from the November 2025 Randox trade schedule. Randox
+ * quoted £36.60 per clinic appointment on another account on 2026-11-05. Change it here only.
+ */
+export const DRAW_FEE_PENCE = GBP(30);
+const pounds = (pence: number) =>
+  `£${(pence / 100).toLocaleString("en-GB", { minimumFractionDigits: pence % 100 ? 2 : 0 })}`;
+export const DRAW_FEE = pounds(DRAW_FEE_PENCE);
+
+/** What the patient pays in all: the panel plus one clinic blood draw. */
+export const totalPrice = (p: Panel): string => pounds(p.pricePence + DRAW_FEE_PENCE);
+
+/** Panel slug -> total price, for running copy: the patient-facing price everywhere on the site. */
+export const TOTAL: Record<string, string> = Object.fromEntries(
+  PANELS.filter((p) => p.kind === "panel").map((p) => [p.slug, totalPrice(p)])
+);
+
+/** The price line shown wherever a panel can be booked. */
+export const priceBreakdown = (p: Panel): string =>
+  `${formatPrice(p)} when you book, plus ${DRAW_FEE} paid to Randox at your blood draw`;
+
+export const COLLECTION_METHOD =
+  "Blood taken from a vein by a trained professional at a Randox clinic. This panel cannot be done with a home kit.";
+/** Per-panel preparation. Only what is recorded for that panel; everything else is confirmed at arrangement. */
+export const collectionPrep = (slug: string): string =>
+  slug.startsWith("micronutrient")
+    ? "You need to fast before this sample. We confirm how long when we arrange it."
+    : slug === "mens-testosterone" || slug === "optimiser-baseline"
+      ? "This needs a morning appointment. We will also confirm whether you need to fast."
+      : "We will confirm whether you need to fast when we arrange your sample.";
+export const COLLECTION_PAYMENT =
+  `You pay the ${DRAW_FEE} blood draw fee to Randox on the day. The clinic's location is confirmed when we arrange your sample, and you may need to travel.`;
 
 /**
  * RESULTS CONSULTATION IS BUNDLED INTO EVERY BLOOD PANEL (decision 2026-09-22).

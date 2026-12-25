@@ -3,18 +3,20 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
+import { TOTAL } from "@/data/panels";
+import { TotalsNote } from "@/components/PanelCost";
 
 export const metadata: Metadata = {
   title: { absolute: "Private Blood Tests UK: Advanced Metabolic & Longevity Testing | Veridian Clinic" },
   description:
-    "GP-ordered private blood tests for high-intent health screening in the UK. ApoB, fasting insulin, Lp(a), biological age, and metabolic fatigue panels. Results interpreted by a GP, with a personalised action plan.",
+    "GP-ordered private blood tests in the UK. ApoB, fasting insulin, Lp(a), hormone, fatigue and longevity panels. Results interpreted by a GP, with a personalised action plan.",
   alternates: {
     canonical: "https://veridianclinic.com/blood-tests",
   },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Private Blood Tests UK | Veridian Clinic",
     description:
-      "Advanced metabolic and longevity blood tests ordered by a UK GP. Includes ApoB, fasting insulin, Lp(a), and biological age estimation.",
+      "Advanced metabolic and longevity blood tests ordered by a UK GP. Includes ApoB, fasting insulin, Lp(a) and a broad longevity panel.",
     url: "https://veridianclinic.com/blood-tests",
     type: "website",
   },
@@ -25,7 +27,6 @@ export const metadata: Metadata = {
     "ApoB test UK",
     "fasting insulin test UK",
     "Lp(a) test UK",
-    "biological age blood test UK",
     "fatigue blood test UK",
     "GP private blood test UK",
     "metabolic screening UK",
@@ -49,7 +50,7 @@ const tests: {
     excerpt:
       "Red cell magnesium, active B12, red cell folate, zinc and copper: the markers mainstream UK vitamin panels either skip or measure in the least informative form. Read against hs-CRP and albumin, because zinc falls with inflammation regardless of intake.",
     tag: "Nutrition & Thyroid",
-    price: "£295",
+    price: TOTAL["micronutrient-panel"],
     includedIn: "Micronutrient Panel (red cell selenium +£40)",
   },
   {
@@ -58,7 +59,7 @@ const tests: {
     excerpt:
       "Apolipoprotein B measures the number of atherogenic lipoprotein particles in your bloodstream, a more direct indicator of cardiovascular risk than LDL cholesterol, especially in insulin resistance and metabolic syndrome.",
     tag: "Cardiovascular Risk",
-    price: "From £199",
+    price: `From ${TOTAL["metabolic-weight"]}`,
     includedIn: "Weight & Metabolism, Cardiovascular, Metabolic Baseline & Longevity Panel",
   },
   {
@@ -67,7 +68,7 @@ const tests: {
     excerpt:
       "Fasting insulin reveals early insulin resistance years before HbA1c or fasting glucose become abnormal. The NHS does not routinely test it, yet it is one of the most clinically actionable markers in preventive metabolic medicine.",
     tag: "Metabolic Health",
-    price: "From £199",
+    price: `From ${TOTAL["metabolic-weight"]}`,
     includedIn: "Weight & Metabolism, Energy & Fatigue and Metabolic Baseline",
   },
   {
@@ -76,16 +77,16 @@ const tests: {
     excerpt:
       "Lp(a) is a genetically determined cardiovascular risk marker that is largely independent of lifestyle. NHS screening does not include it, yet it affects 1 in 5 people and carries significant implications for lifetime heart disease risk.",
     tag: "Cardiovascular Risk",
-    price: "From £199",
+    price: `From ${TOTAL["metabolic-weight"]}`,
     includedIn: "Weight & Metabolism, Cardiovascular, Women's & Men's Health and Longevity Panel",
   },
   {
     slug: "biological-age",
-    title: "Biological Age Blood Test",
+    title: "Longevity Panel",
     excerpt:
-      "A 150+ marker Longevity Panel that estimates your biological age alongside organ function, inflammation, hormones and metabolic health, giving a far richer picture than any single number can provide.",
+      "Our broadest panel, covering organ function, inflammation, hormones, the Omega-3 Index and metabolic health, read together by a GP.",
     tag: "Longevity",
-    price: "£795",
+    price: TOTAL["longevity-panel"],
     includedIn: "Longevity Panel",
   },
   {
@@ -94,7 +95,7 @@ const tests: {
     excerpt:
       "Fatigue, weight gain, poor sleep, low mood, irregular cycles, and a normal blood test result every time. This panel measures what standard tests miss: oestradiol, FSH, LH, progesterone, testosterone, SHBG, prolactin, thyroid, Lp(a) and fasting insulin. Interpreted by a GP.",
     tag: "Women's Health",
-    price: "£375",
+    price: TOTAL["womens-hormones"],
     includedIn: "Is It My Hormones? Panel",
     guideBonus: "Perimenopause Reset Guide included free",
   },
@@ -104,16 +105,16 @@ const tests: {
     excerpt:
       "Total testosterone alone misses the picture in most men, where free testosterone, determined by SHBG, is the clinically relevant value. This panel measures total testosterone with free testosterone calculated from SHBG, plus LH, FSH, prolactin, DHEA-S, morning cortisol, Lp(a) and fasting insulin. GP-reviewed.",
     tag: "Men's Health",
-    price: "£375",
+    price: TOTAL["womens-hormones"],
     includedIn: "Running on Empty Panel",
   },
   {
     slug: "fatigue-energy",
     title: "Fatigue & Energy Deep Screen",
     excerpt:
-      "For people who have already had a standard thyroid and blood count and been told everything is normal. This panel adds TPO antibodies, fasting insulin, uric acid, full iron studies and ferritin at the optimal threshold: the markers that explain the majority of cases where standard tests return nothing.",
+      "For people who have already had a standard thyroid and blood count and been told everything is normal. This panel adds TPO antibodies, fasting insulin, uric acid, full iron studies and ferritin at the optimal threshold: markers that a standard fatigue screen may not cover.",
     tag: "Energy & Fatigue",
-    price: "£249",
+    price: TOTAL["fatigue-energy"],
     includedIn: "Tired of Being Told You're Fine Panel",
     guideBonus: "Metabolic Reset Guide included free",
   },
@@ -121,18 +122,18 @@ const tests: {
     slug: "cardiovascular-risk",
     title: "Cardiovascular Risk Beyond Cholesterol",
     excerpt:
-      "Half of all heart attacks happen in people with normal cholesterol. ApoB, Lp(a), homocysteine, small dense LDL, hs-CRP and fasting insulin are the markers that actually predict cardiovascular events. Almost none are included in a standard cholesterol test.",
+      "A standard cholesterol test is one part of cardiovascular risk. This panel adds ApoB, Lp(a), homocysteine, small dense LDL, hs-CRP and fasting insulin, read alongside your history.",
     tag: "Cardiovascular Risk",
-    price: "£349",
+    price: TOTAL["cardiovascular-risk"],
     includedIn: "What Your Cholesterol Test Missed Panel",
   },
   {
     slug: "metabolic-weight",
     title: "Metabolic Weight Resistance Panel",
     excerpt:
-      "If diet and exercise are not shifting the weight, the answer is almost always in the blood. Fasting insulin, HOMA-IR, adiponectin, uric acid and thyroid markers reveal the specific metabolic block that standard tests never look for.",
+      "If diet and exercise are not shifting the weight, blood tests can sometimes help explain why. This panel covers fasting insulin, HOMA-IR, adiponectin, uric acid and thyroid function.",
     tag: "Metabolic Health",
-    price: "£199",
+    price: TOTAL["metabolic-weight"],
     includedIn: "Why Won't The Weight Budge? Panel",
     guideBonus: "Metabolic Reset Guide included free",
   },
@@ -142,7 +143,7 @@ const tests: {
     excerpt:
       "For people who track their biology seriously and want a documented starting point. IGF-1, ApoB, Lp(a), sdLDL, Adiponectin, morning cortisol, DHEA-S, testosterone, fasting insulin, Cystatin C and full organ safety. Includes a GP-led 30-minute consultation to go through the results. A benchmark to return to every year.",
     tag: "Longevity",
-    price: "£549",
+    price: TOTAL["optimiser-baseline"],
     includedIn: "Optimiser's Baseline Panel",
   },
 ];
@@ -169,8 +170,9 @@ export default function BloodTestsIndexPage() {
               className="a3"
               style={{ fontSize: "clamp(.92rem,2vw,1rem)", color: "var(--sl2)", lineHeight: 1.95, maxWidth: 640, marginBottom: 0 }}
             >
-              GP-ordered testing for the markers that reveal metabolic dysfunction, cardiovascular risk and biological ageing, interpreted by a doctor with a personalised action plan, not just a PDF of numbers.
+              GP-ordered testing for the markers that reveal metabolic dysfunction, cardiovascular risk and hormone changes, interpreted by a doctor with a personalised action plan, not just a PDF of numbers.
             </p>
+            <div style={{ marginTop: 18, maxWidth: 640 }}><TotalsNote /></div>
           </div>
         </section>
 
@@ -251,7 +253,7 @@ export default function BloodTestsIndexPage() {
             <div className="g3" style={{ gap: 24 }}>
               {[
                 { n: "1", heading: "Book online", body: "Select your panel and book. No GP referral needed: we handle the clinical ordering." },
-                { n: "2", heading: "Sample collected", body: "Home phlebotomy kit, walk-in draw, or nurse home visit. Your choice, across the UK." },
+                { n: "2", heading: "Sample collected", body: "A trained professional takes blood from a vein at a Randox clinic. We confirm the location with you, and you may need to travel." },
                 { n: "3", heading: "Results + GP report", body: "Processed by an accredited UK lab. Results with a written GP interpretation and next-step action plan." },
               ].map((step) => (
                 <div key={step.n} style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
@@ -278,13 +280,13 @@ export default function BloodTestsIndexPage() {
             <p className="lbl">Not sure which test you need?</p>
             <div className="rule rule-c" />
             <h2 className="cg" style={{ fontSize: "clamp(1.7rem,4vw,2.6rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.2, marginBottom: 14 }}>
-              Check your metabolic age in 60 seconds.
+              Take our free metabolic questionnaire.
             </h2>
             <p style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.9, marginBottom: 28, maxWidth: 520, margin: "0 auto 28px" }}>
-              A free clinical screening tool that estimates where your metabolism is tracking and recommends the most relevant test panel for your pattern.
+              Ten questions about your health and habits, in about two minutes. It is not a diagnosis, and it does not decide which test you need. A GP does that with you.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/metabolic-quiz" className="btn btn-fo">Check My Metabolic Age Free →</Link>
+              <Link href="/metabolic-quiz" className="btn btn-fo">Take the questionnaire →</Link>
               <Link href="/assessments" className="btn btn-ol">View All Panels</Link>
             </div>
           </div>

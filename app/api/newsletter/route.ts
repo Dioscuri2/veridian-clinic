@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { verifyTurnstileToken } from "@/lib/turnstile";
-import { scheduleQuizSequence } from "@/lib/quizEmailSequence";
 import { saveLead } from "@/lib/leadStore";
 
 type LeadPayload = {
@@ -214,14 +213,6 @@ export async function POST(request: NextRequest) {
     const brevoResult = await submitToBrevo({ ...payload, email, phone, source }, listKey);
     if (brevoResult.ok) {
       destination = "brevo";
-    }
-
-    // For quiz-source leads on the newsletter list, fire the full 5-email quiz nurture sequence
-    if (brevoResult.ok && listKey === "newsletter" && source.includes("quiz")) {
-      const mAge = payload.metabolicAge ?? 0;
-      const band = payload.resultBand ?? "drifting";
-      const delta = typeof payload.quizScore === "number" ? payload.quizScore : 0;
-      scheduleQuizSequence(email, payload.firstName?.trim() || "", mAge, band, delta).catch(() => {});
     }
 
     try {

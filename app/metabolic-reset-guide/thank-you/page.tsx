@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl } from "@/data/panels";
+import { bookUrl, TOTAL } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: "Your Free Guide Is Ready | Veridian Clinic",
@@ -57,41 +57,41 @@ export default function GuideThankyouPage() {
             <div className="sh text-center" style={{ marginBottom: 40 }}>
               <p className="lbl">Your next step</p>
               <div className="rule rule-c" />
-              <h2 className="sh-title">See what's actually driving your metabolic drift.</h2>
-              <p className="sh-body">The guide gives you the framework. Clinical work gives you your specific picture your markers, your drivers, your plan.</p>
+              <h2 className="sh-title">If you want to look further</h2>
+              <p className="sh-body">You can follow the guide on its own. These are optional.</p>
             </div>
 
             <div className="g2">
-              {/* Discovery Call */}
+              {/* Personal Health Review */}
               <div className="card" style={{ background: "var(--fo)" }}>
-                <p style={{ fontSize: ".68rem", color: "var(--go2)", letterSpacing: ".14em", textTransform: "uppercase", fontWeight: 600, marginBottom: 8 }}>Most popular</p>
+                <p style={{ fontSize: ".68rem", color: "var(--go2)", letterSpacing: ".14em", textTransform: "uppercase", fontWeight: 600, marginBottom: 8 }}>A sensible first step</p>
                 <h3 className="cg" style={{ fontSize: "1.3rem", fontWeight: 500, color: "rgba(246,241,232,.95)", lineHeight: 1.3, marginBottom: 10 }}>
-                  Discovery Core
+                  Personal Health Review
                 </h3>
                 <p style={{ fontSize: ".88rem", color: "rgba(246,241,232,.72)", lineHeight: 1.85, marginBottom: 20 }}>
-                  30-minute call with Dr Taiwo. Review your symptoms, history, and goals then get a personalised plan for what to investigate next.
+                  A 30-minute video consultation with a GP, with a written Personal Health Blueprint and 90-day plan.
                 </p>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 20 }}>
                   <span style={{ fontSize: "1.8rem", fontWeight: 400, color: "var(--go)", lineHeight: 1 }}>£127</span>
-                  <span style={{ fontSize: ".8rem", color: "rgba(246,241,232,.45)" }}>30-minute GP-led call</span>
+                  <span style={{ fontSize: ".8rem", color: "rgba(246,241,232,.45)" }}>30-minute video consultation</span>
                 </div>
-                <Link href={bookUrl("discovery")} className="btn btn-go" style={{ display: "block", textAlign: "center" }}>
-                  Book My Discovery Core →
+                <Link href="/discovery-call" className="btn btn-go" style={{ display: "block", textAlign: "center" }}>
+                  Book My Personal Health Review →
                 </Link>
               </div>
 
               {/* Blood tests */}
               <div className="card">
-                <p className="lbl" style={{ marginBottom: 8 }}>Full clinical picture</p>
+                <p className="lbl" style={{ marginBottom: 8 }}>Blood tests</p>
                 <h3 className="cg" style={{ fontSize: "1.3rem", fontWeight: 500, color: "var(--sl)", lineHeight: 1.3, marginBottom: 10 }}>
-                  Metabolic Blood Panel
+                  Metabolic Baseline
                 </h3>
                 <p style={{ fontSize: ".88rem", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 20 }}>
-                  9-marker blood panel with GP clinical interpretation and a written action plan. See exactly what your biology is doing not just whether it's "normal".
+                  A broad blood panel with a written GP interpretation and action plan. Blood is taken from a vein at a Randox clinic.
                 </p>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 20 }}>
-                  <span style={{ fontSize: "1.8rem", fontWeight: 400, color: "var(--fo)", lineHeight: 1 }}>£595</span>
-                  <span style={{ fontSize: ".8rem", color: "var(--sl3)" }}>Metabolic Baseline</span>
+                  <span style={{ fontSize: "1.8rem", fontWeight: 400, color: "var(--fo)", lineHeight: 1 }}>{TOTAL["metabolic-baseline"]}</span>
+                  <span style={{ fontSize: ".8rem", color: "var(--sl3)" }}>total, including the clinic blood draw fee</span>
                 </div>
                 <Link href={bookUrl("baseline")} className="btn btn-fo" style={{ display: "block", textAlign: "center" }}>
                   Book the Baseline →

@@ -6,9 +6,9 @@ import { bookUrl } from "@/data/panels";
  *
  * Sequence timing:
  *   Email 1, immediate   (guide delivery)
- *   Email 2, Day 2       (education: metabolic age or perimenopause + metabolism)
+ *   Email 2, Day 2       (how to use the guide, or perimenopause + metabolism)
  *   Email 3, Day 4       (the 3 markers: Lp(a), fasting insulin, uric acid)
- *   Email 4, Day 7       (discovery call CTA)
+ *   Email 4, Day 7       (Personal Health Review CTA)
  */
 
 const BREVO_BASE = "https://api.brevo.com/v3";
@@ -130,28 +130,18 @@ function metabolicEmail1(name: string): { subject: string; html: string } {
   return { subject, html: wrap("Download your guide + a note from Dr Tosin before you start.", body) };
 }
 
-// ─── Email 2M, Metabolic age education (Day 2) ────────────────────────────────
+// ─── Email 2M, how to use the guide (Day 2) ──────────────────────────────────
 
 function metabolicEmail2(name: string): { subject: string; html: string } {
-  const subject = "The gap between your real age and your metabolic age";
   const body = `
-    ${lbl("From Dr Tosin's desk")}
-    ${h2("One number tells you how old you are. The other tells you how well you're ageing.")}
+    ${h2(`${name ? name + ", start" : "Start"} with one change.`)}
     ${rule()}
-    ${p(`${name ? name + ", I" : "I"} want to tell you something I observe in clinic regularly.`)}
-    ${p(`I see patients in their early 40s whose biology is running 8 to 12 years ahead of schedule. Not because of anything dramatic. Not because they've been reckless or unhealthy. But because of a slow, quiet accumulation of signals that were never picked up, and therefore never addressed.`)}
-    ${p(`And I see patients in their late 50s whose metabolic markers look like someone a decade younger. Not because of luck. Because something in their biology, lifestyle, or clinical care caught the drift early.`)}
-    ${p(`The gap between chronological age and metabolic age isn't fixed. But it widens faster than most people expect, particularly through the 40s, and it tends to widen silently.`)}
-    ${p(`<strong style="color:#2c2a26;">What actually drives metabolic age drift:</strong>`)}
-    ${p(`Fasting insulin creeping upward, years before blood sugar becomes abnormal. Inflammatory markers rising quietly. Sleep architecture changing in ways that impair cellular repair. Visceral fat accumulating even in people at a healthy weight. Hormonal shifts, in both men and women, that cascade into energy regulation, fat storage, and cardiovascular risk.`)}
-    ${p(`None of these show up in a standard NHS health check. Most people have no idea their metabolic age is diverging until the gap becomes large enough to notice as symptoms.`)}
-    ${p(`The guide covers the practical framework. Tomorrow I want to share the specific markers, the ones I consider essential for anyone serious about understanding what their body is actually doing.`)}
-    ${p(`Until then,`)}
+    ${p("The guide covers food, movement, sleep and recovery. You do not need to change everything at once. Pick the one that feels most achievable and give it two weeks.")}
+    ${p("If you have a health condition, take regular medicine, or have ever had an eating disorder, please speak to your GP before you change how you eat or begin fasting.")}
+    ${p(`If you would like help choosing where to start, our <a href="${SITE}/metabolic-quiz" style="color:#2c2a26;">free health questionnaire</a> takes about two minutes and shows you the areas that may be worth talking through with a GP. It is a guide, not a diagnosis.`)}
     ${p(`<strong>Dr Tosin</strong>`)}
-    ${rule()}
-    ${p(`<em style="font-size:13px;color:#8a8278;">P.S. If you haven't taken the metabolic quiz yet, it gives you an indicative picture of where you are right now. The actual numbers come from blood, but the quiz is a useful first step. <a href="${SITE}/metabolic-quiz" style="color:#c8a84b;">Take it here →</a></em>`)}
   `;
-  return { subject, html: wrap("One number tells you how old you are. The other tells you how well you're ageing.", body) };
+  return { subject: "Start with one change", html: wrap("How to get the most from your guide.", body) };
 }
 
 // ─── Email 1P, Perimenopause guide delivery (immediate) ──────────────────────
@@ -202,18 +192,18 @@ function periEmail2(name: string): { subject: string; html: string } {
 
 function markersEmail(name: string, guide: "metabolic" | "peri"): { subject: string; html: string } {
   const subject = guide === "peri"
-    ? "The 3 blood markers I check in every perimenopausal patient"
-    : "Most GPs check cholesterol. Here's what they're missing.";
+    ? "Three blood markers worth knowing about in perimenopause"
+    : "Three blood markers beyond cholesterol";
 
   const intro = guide === "peri"
-    ? `${name ? name + ", beyond" : "Beyond"} FSH and oestradiol, which most GPs focus on, there are three metabolic markers that give a far clearer picture of what's happening in a perimenopausal body. They rarely appear on a standard NHS blood form. Most women have never had them checked.`
-    : `${name ? name + ", a" : "A"} standard NHS cholesterol check measures four things: total cholesterol, LDL, HDL, triglycerides. It's a starting point. But for anyone serious about understanding their cardiovascular and metabolic health, there are three markers that matter just as much, and almost never get tested.`;
+    ? `${name ? name + ", beyond" : "Beyond"} FSH and oestradiol, which most GPs focus on, there are three metabolic markers that can add detail. They are not usually part of a routine check, and not everyone needs them.`
+    : `${name ? name + ", a" : "A"} standard NHS cholesterol check measures four things: total cholesterol, LDL, HDL, triglycerides. It's a starting point. But for anyone serious about understanding their cardiovascular and metabolic health, these three markers can add detail for some people.`;
 
   const body = `
     ${lbl("Clinical education")}
     ${h2(guide === "peri"
-      ? "Three markers. One complete metabolic picture."
-      : "Three markers your standard blood form doesn't include.")}
+      ? "Three markers, and what they can add."
+      : "Three markers that are not on a routine blood form.")}
     ${rule()}
     ${p(intro)}
     ${marker("Lipoprotein(a), Lp(a)", `Lp(a) is a particle of LDL cholesterol with an extra protein attached that makes it significantly more damaging to artery walls. High levels independently increase the risk of heart attack and stroke, regardless of what your standard LDL shows.<br><br>The critical point: Lp(a) is largely genetic. Diet and exercise have almost no effect on it. If your Lp(a) is elevated, you need to know, because it changes how aggressively you should manage every other risk factor. Yet it's absent from the standard NHS cholesterol panel.${guide === "peri" ? " And oestrogen's natural suppressive effect on Lp(a) means levels can rise as oestrogen declines." : ""}`)}
@@ -229,35 +219,32 @@ function markersEmail(name: string, guide: "metabolic" | "peri"): { subject: str
   return { subject, html: wrap("Three markers that don't appear on a standard NHS blood form, and why they should.", body) };
 }
 
-// ─── Email 4, Discovery call CTA (Day 7, both sequences) ─────────────────────
+// ─── Email 4, Personal Health Review CTA (Day 7, both sequences) ─────────────────────
 
 function discoveryCallEmail(name: string, guide: "metabolic" | "peri"): { subject: string; html: string } {
-  const subject = "30 minutes. Your actual numbers. A clear plan.";
+  const subject = "What happens in a Personal Health Review";
 
-  const angle = guide === "peri"
-    ? "understanding what's driving your symptoms right now, and what a targeted clinical approach could do for you specifically"
-    : "understanding what's actually happening in your biology, and what a structured plan to address it would look like for you specifically";
 
   const body = `
     ${lbl("Your next step")}
-    ${h2("What a 30-minute Discovery Core consultation with Dr Tosin actually looks like.")}
+    ${h2("What happens in a Personal Health Review.")}
     ${rule()}
     ${p(`${name ? name + ", I" : "I"} want to be straightforward with you about what this call is, and what it isn't.`)}
-    ${p(`It's not a sales pitch. It's a clinical conversation.`)}
+    ${p(`It is a 30-minute video consultation with a GP. New blood tests are not included, and you may not need any.`)}
     ${p(`In 30 minutes, we cover your current symptoms, your relevant history, your goals, and what you've already tried. I give you a clear view of what I'd want to investigate, what the likely drivers are, and what a sensible clinical plan looks like for you.`)}
-    ${p(`You leave with clarity, on what's worth testing, what's worth addressing first, and why. Whether or not you decide to work with me further, the call itself is useful.`)}
-    ${p(`The call costs <strong style="color:#2c2a26;">£127</strong>.`)}
-    ${btn("Book Your Discovery Core, £127 →", bookUrl("discovery"))}
+    ${p(`Within 24 hours you receive your Personal Health Blueprint, a written plan for the next 90 days. It is yours to use, whether or not you do anything further with us.`)}
+    ${p(`The review costs <strong style="color:#2c2a26;">£127</strong>.`)}
+    ${btn("Book Your Personal Health Review, £127 →", bookUrl("discovery"))}
     ${rule()}
-    ${p(`If you're not ready for a call yet, the Metabolic Blood Panel is also available directly. It's the practical starting point for ${angle}.`)}
-    ${p(`<a href="${SITE}/assessments" style="color:#c8a84b;font-weight:600;">Explore the blood panel options →</a>`)}
+    ${p(`If you already know you want a blood test, you can compare our panels and their total prices.`)}
+    ${p(`<a href="${SITE}/assessments" style="color:#c8a84b;font-weight:600;">Compare blood panels →</a>`)}
     ${p(`Either way, I'm glad you downloaded the guide. The information in it is genuinely useful, whatever you decide to do next.`)}
     ${p(`<strong>Dr Tosin Taiwo</strong><br><span style="font-size:13px;color:#8a8278;">MBBS · MRCGP · MRCS</span>`)}
     ${rule()}
     ${p(`<em style="font-size:12px;color:#8a8278;">Questions before booking? Reply to this email directly, I read every message.</em>`)}
   `;
 
-  return { subject, html: wrap("A clinical conversation, not a sales pitch. Here's what a 30-minute call covers.", body) };
+  return { subject, html: wrap("30 minutes with a GP and a written plan.", body) };
 }
 
 // ─── Brevo send helper ────────────────────────────────────────────────────────

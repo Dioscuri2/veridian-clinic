@@ -14,14 +14,15 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
   "Content-Security-Policy": [
     "default-src 'self'",
-    // GA4 and the Meta Pixel load only after cookie consent (components/Analytics.tsx).
-    // Without their hosts here the browser refused both, so no visit was recorded May-Dec 2026.
-    "script-src 'self' 'unsafe-inline' https://js.stripe.com https://challenges.cloudflare.com https://*.googletagmanager.com https://connect.facebook.net",
+    // GA4 loads only after cookie consent (components/Analytics.tsx).
+    // Without its hosts here the browser refused it, so no visit was recorded May-Dec 2026.
+    // Advertising platforms are left out on purpose: do not add them back.
+    "script-src 'self' 'unsafe-inline' https://js.stripe.com https://challenges.cloudflare.com https://*.googletagmanager.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "img-src 'self' data: blob: https://challenges.cloudflare.com https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com",
+    "img-src 'self' data: blob: https://challenges.cloudflare.com https://*.google-analytics.com https://*.googletagmanager.com",
     "font-src 'self' https://fonts.gstatic.com",
     "frame-src https://js.stripe.com https://hooks.stripe.com https://challenges.cloudflare.com",
-    "connect-src 'self' https://api.stripe.com https://checkout.stripe.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net",
+    "connect-src 'self' https://api.stripe.com https://checkout.stripe.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
     "form-action 'self' https://checkout.stripe.com",
     "object-src 'none'",
     "base-uri 'self'",
@@ -92,6 +93,7 @@ const RATE_LIMIT_RULES: Array<{ prefix: string; limit: number }> = [
   { prefix: "/api/ava-chat",       limit: 12 },  // Groq API cost protection
   { prefix: "/api/newsletter",     limit: 8  },  // Anti-spam
   { prefix: "/api/quiz-lead",      limit: 10 },
+  { prefix: "/api/site-event",     limit: 60 },
   { prefix: "/api/admin",          limit: 15 },
   { prefix: "/api/social",        limit: 20 },
   { prefix: "/api/auth",          limit: 5  },

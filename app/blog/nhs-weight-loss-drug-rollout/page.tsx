@@ -57,9 +57,9 @@ export default function NhsWeightLossRolloutPage() {
         title="250,000 patients, 3.4 million eligible: the real maths of the NHS weight loss drug rollout"
         intro="The NHS weight management rollout began reaching GP surgeries from April 2026, and from February 2026 GPs have been financially incentivised to prescribe obesity medication as part of the 2026/27 contract. The headlines read like access has arrived. The arithmetic underneath tells a more sober story: 250,000 patients over three years, against roughly 3.4 million who could theoretically qualify. NHS England has acknowledged full rollout could take up to 12 years."
         ctas={[
-          { href: "/metabolic-quiz", label: "Check your metabolic age free →" },
+          { href: "/metabolic-quiz", label: "Take the free health questionnaire →" },
           { href: "/blood-tests/metabolic-weight", label: "See the Metabolic Weight Resistance panel →", variant: "secondary" },
-          { href: "/discovery-call", label: "Book a GP discovery call, £127 →", variant: "tertiary" },
+          { href: "/discovery-call", label: "Book a Personal Health Review, £127 →", variant: "tertiary" },
         ]}
       >
         <h2 className="cg" style={sectionHeading}>Do the division</h2>

@@ -52,7 +52,7 @@ const OUTCOMES = [
 const FAQS = [
   {
     q: "Why is the guide free?",
-    a: "Because getting the right information into the right hands matters more than the £9.99. Dr Tosin believes every woman in perimenopause deserves to understand what's happening to her body and to arrive at any clinical appointment informed. The guide is free. If you want deeper support your hormone panel or a clinical review those are available when you're ready.",
+    a: "Because getting the right information into the right hands matters. Dr Tosin believes every woman in perimenopause deserves to understand what's happening to her body and to arrive at any clinical appointment informed. The guide is free. If you want deeper support your hormone panel or a clinical review those are available when you're ready.",
   },
   {
     q: "Is this just another wellness guide?",

@@ -3,14 +3,15 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl } from "@/data/panels";
+import { DRAW_FEE, bookUrl, TOTAL } from "@/data/panels";
+import PanelCost from "@/components/PanelCost";
 
 const PAGE_URL = "https://veridianclinic.com/micronutrient-test";
 
 export const metadata: Metadata = {
   title: { absolute: "Micronutrient & Vitamin Deficiency Test UK | Red Cell Magnesium, Active B12, Zinc | Veridian Clinic" },
   description:
-    "GP-led micronutrient blood panel measuring red cell magnesium, red cell folate, active B12, zinc, copper and full iron studies, all interpreted against inflammation. 17 markers, GP-reviewed report, from £295.",
+    `GP-led micronutrient blood panel measuring red cell magnesium, red cell folate, active B12, zinc, copper and full iron studies, all interpreted against inflammation. 17 markers, GP-reviewed report, from ${TOTAL["micronutrient-panel"]}.`,
   alternates: { canonical: PAGE_URL },
   openGraph: { images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Veridian Clinic" }],
     title: "Micronutrient & Vitamin Deficiency Test | Veridian Clinic",
@@ -61,11 +62,11 @@ const faqs = [
   },
   {
     q: "Where is the blood taken?",
-    a: "At a Randox clinic near you. You will need to attend in person for the draw. There are Randox Health clinics in London, Manchester, Birmingham and other locations nationwide. This is a clinic visit rather than a home or postal kit, because the panel includes red cell markers that need proper handling to give a reliable result.",
+    a: "At a Randox clinic, from a vein. You will need to attend in person. We confirm the clinic when we arrange your sample, and you may need to travel. This is a clinic visit rather than a home or postal kit, because the panel includes red cell markers that need proper handling to give a reliable result.",
   },
   {
-    q: "Is the phlebotomy fee included?",
-    a: "No. A £30 phlebotomy fee is paid directly to Randox on the day of your appointment. That is their charge for taking the sample, not ours, and it applies whichever panel you book.",
+    q: "Is the blood draw fee included?",
+    a: `Yes, the prices on this page are totals. You pay ${DRAW_FEE} of the total directly to Randox on the day, which is their charge for taking the sample, and the rest to us when you book.`,
   },
   {
     q: "Can I add selenium?",
@@ -173,7 +174,7 @@ export default function MicronutrientTestPage() {
               <div className="rule rule-c" />
               <h2 className="sh-title">Micronutrient Panel, 17 markers</h2>
               <p className="sh-body" style={{ fontSize: "1rem", maxWidth: 720 }}>
-                One fasted blood draw at a Randox clinic near you, and a GP-reviewed written report explaining what the
+                One fasted blood draw at a Randox clinic, and a GP-reviewed written report explaining what the
                 numbers mean and what, if anything, to do about them.
               </p>
             </div>
@@ -192,11 +193,11 @@ export default function MicronutrientTestPage() {
             <div className="g2">
               <div className="card" style={{ border: "1px solid var(--go)" }}>
                 <p className="lbl" style={{ marginBottom: 10, color: "var(--go)" }}>Complete panel</p>
-                <p className="cg" style={{ fontSize: "2.1rem", fontWeight: 500, color: "var(--fo)", marginBottom: 10 }}>£295</p>
+                <p className="cg" style={{ fontSize: "2.1rem", fontWeight: 500, color: "var(--fo)", marginBottom: 10 }}>{TOTAL["micronutrient-panel"]}</p>
                 <p style={{ fontSize: ".92rem", color: "var(--sl2)", lineHeight: 1.85, marginBottom: 18 }}>
                   All 17 markers, GP-reviewed written report, and a clear recommendation on what to repeat and when.
-                  Clinic phlebotomy fee of £30 is paid to Randox on the day.
                 </p>
+                <div style={{ marginBottom: 18 }}><PanelCost slug="micronutrient-panel" /></div>
                 <Link href={bookUrl("micronutrient-panel")} className="btn btn-go">Book the Micronutrient Panel →</Link>
               </div>
               <div className="card">
@@ -207,7 +208,7 @@ export default function MicronutrientTestPage() {
                   is a cofactor for the enzymes that activate thyroid hormone. Taken from the same draw, so there is no
                   second appointment.
                 </p>
-                <Link href={bookUrl("micronutrient-panel-selenium")} className="btn btn-ol">Book with selenium, £335 →</Link>
+                <Link href={bookUrl("micronutrient-panel-selenium")} className="btn btn-ol">Book with selenium, total {TOTAL["micronutrient-panel-selenium"]} →</Link>
               </div>
             </div>
           </div>
@@ -300,7 +301,7 @@ export default function MicronutrientTestPage() {
               tests than you thought. Available across Cambridge, North West London and the rest of the UK by secure video.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href="/discovery-call" className="btn btn-go">Book a Discovery Core</Link>
+              <Link href="/discovery-call" className="btn btn-go">Book a Personal Health Review</Link>
               <Link href="/blood-tests" className="btn btn-ol-lt">See all blood tests</Link>
             </div>
           </div>

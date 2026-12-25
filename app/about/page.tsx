@@ -3,7 +3,6 @@ import Link from "next/link";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { FONTS, CSS } from "@/components/globalStyles";
-import { bookUrl } from "@/data/panels";
 
 export const metadata: Metadata = {
   title: { absolute: "About Dr Tosin Taiwo | GP, Veridian Clinic" },
@@ -66,7 +65,7 @@ export default function AboutPage() {
                   className="a3"
                   style={{ fontSize: ".95rem", color: "var(--sl2)", lineHeight: 1.85, maxWidth: 560 }}
                 >
-                  UK-qualified GP with a special interest in preventive medicine, metabolic health, and longevity. Founder of Veridian Clinic, a private practice focused on finding what standard testing misses. Services run through ThanksDoc's CQC-registered framework.
+                  UK-qualified GP with a special interest in preventive medicine, metabolic health, and longevity. Founder of Veridian Clinic, a private practice focused on longer-term health. Services run through ThanksDoc's CQC-registered framework.
                 </p>
               </div>
 
@@ -111,20 +110,20 @@ export default function AboutPage() {
             <div style={section}>
               <h2 className="cg" style={h2}>Why Veridian Clinic</h2>
               <p style={para}>
-                Veridian Clinic was founded on a single observation: the gap between what standard NHS testing measures and what genuine health optimisation requires is large, and for many patients, it is the gap where years of decline quietly happen.
+                Veridian Clinic was founded to give people time with a GP to look at their longer-term health, alongside the care they already have from the NHS.
               </p>
               <p style={para}>
-                A normal fasting glucose does not mean insulin resistance is absent. It can be developing silently for a decade before glucose rises. A normal cholesterol does not tell you your ApoB, your Lp(a), or your homocysteine. Those are three independent atherogenic pathways that standard screening misses entirely. A normal TSH does not tell you your free T3, the active thyroid hormone that matters most for energy and cognitive function.
+                Routine checks answer important questions, and many people need nothing more. For some, further tests such as fasting insulin, ApoB or lipoprotein(a) can add useful detail. Which ones are worth having depends on your history, so we start there.
               </p>
               <p style={para}>
-                Most patients who come to Veridian have had their GP tests come back normal. They have been told everything is fine. They do not feel fine. The Veridian approach is to test what has not been tested, interpret the full pattern, and build a specific plan from what the data shows.
+                We begin with a conversation and the results you already have. If a test could change what you do next, we explain why and what it costs. If it would not, we say so.
               </p>
             </div>
 
             <div style={section}>
               <h2 className="cg" style={h2}>Clinical approach</h2>
               <p style={para}>
-                My practice is evidence-based preventive medicine. That means using the same clinical literature and evidence standards as mainstream medicine, but applying them to the question that mainstream medicine rarely asks: what is happening upstream, before disease?
+                My practice is evidence-based preventive medicine. That means using the same clinical literature and evidence standards as mainstream medicine, but applying them to a question a short appointment does not always leave room for: what could you do now for your health in the years ahead?
               </p>
               <p style={para}>
                 I do not use speculative diagnoses, unvalidated tests, or treatment approaches that lack a coherent evidence base. Everything I recommend has a clear clinical rationale and a testable outcome. If an intervention is working, the markers should move. If they are not moving, the plan changes.
@@ -140,10 +139,10 @@ export default function AboutPage() {
                 {[
                   { area: "Metabolic Health", detail: "Insulin resistance, metabolic syndrome, fasting insulin, HOMA-IR, glucose dysregulation" },
                   { area: "Cardiovascular Risk", detail: "ApoB, Lp(a), homocysteine, omega-3 index, small dense LDL, coronary risk stratification" },
-                  { area: "Longevity Medicine", detail: "Biological age assessment, telomere length, mitochondrial function markers, NAD metabolism" },
+                  { area: "Healthy Ageing", detail: "Fitness, strength, sleep, recovery and the risk factors you can change" },
                   { area: "Thyroid and Hormones", detail: "Full thyroid including free T3, sex hormones, DHEA, cortisol, adrenal function" },
                   { area: "Nutritional Biochemistry", detail: "Vitamin D, B12, folate, iron studies, magnesium, zinc, omega-3 status" },
-                  { area: "Weight and Body Composition", detail: "Metabolic drivers of weight resistance, eligibility assessment for prescription treatment" },
+                  { area: "Weight and Body Composition", detail: "Metabolic contributors to weight, activity, nutrition and realistic goals" },
                 ].map(({ area, detail }) => (
                   <div
                     key={area}
@@ -166,7 +165,7 @@ export default function AboutPage() {
                 Services run through ThanksDoc's CQC-registered framework. Dr Taiwo is registered with the General Medical Council (GMC) and practises in accordance with UK medical regulation and GMC Good Medical Practice standards.
               </p>
               <p style={para}>
-                All clinical interpretations are provided by a qualified GP. Veridian does not operate as a wellness platform or supplement company. We are a regulated medical service.
+                All clinical interpretations are provided by a qualified GP. Veridian does not operate as a wellness platform or supplement company. Regulated activities are delivered through ThanksDoc, a CQC-registered provider.
               </p>
             </div>
 
@@ -179,14 +178,14 @@ export default function AboutPage() {
             <p className="lbl">Work with Dr Tosin</p>
             <div className="rule rule-c" />
             <h2 className="cg" style={{ fontSize: "clamp(1.7rem,4vw,2.6rem)", fontWeight: 500, color: "var(--sl)", lineHeight: 1.2, marginBottom: 14 }}>
-              Start with a 30-minute Discovery Core consultation.
+              Start with a 30-minute Personal Health Review.
             </h2>
             <p style={{ fontSize: ".97rem", color: "var(--sl2)", lineHeight: 1.9, marginBottom: 32, maxWidth: 520, margin: "0 auto 32px" }}>
-              A clinical conversation to understand your situation, answer your questions, and confirm whether the programme is the right fit for you.
+              A video consultation with a GP and a written Personal Health Blueprint with a 90-day plan.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <Link href={bookUrl("discovery")} className="btn btn-fo">Book Discovery Core, £127</Link>
-              <Link href="/metabolic-quiz" className="btn btn-ol">Check Your Metabolic Age Free</Link>
+              <Link href="/discovery-call" className="btn btn-fo">Book a Personal Health Review, £127</Link>
+              <Link href="/metabolic-quiz" className="btn btn-ol">Take the free health questionnaire</Link>
             </div>
           </div>
         </section>
@@ -201,11 +200,11 @@ export default function AboutPage() {
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
               {[
-                { slug: "vigorous-exercise", title: "Four minutes a day: the most powerful longevity intervention", tag: "Longevity" },
+                { slug: "vigorous-exercise", title: "Four minutes a day: what short bursts of vigorous exercise can do", tag: "Longevity" },
                 { slug: "fast-insulin", title: "Fasting insulin: the missing early signal in metabolic disease", tag: "Metabolic Health" },
-                { slug: "homocysteine", title: "Homocysteine: the cardiovascular risk marker most GPs do not check", tag: "Cardiovascular Risk" },
+                { slug: "homocysteine", title: "Homocysteine: what it shows about heart risk", tag: "Cardiovascular Risk" },
                 { slug: "vitamin-d", title: "Vitamin D is not really a vitamin, and that changes everything", tag: "Longevity" },
-                { slug: "omega-3", title: "The blood marker that predicts heart risk better than cholesterol", tag: "Cardiovascular Risk" },
+                { slug: "omega-3", title: "The omega-3 index: what it shows about heart risk", tag: "Cardiovascular Risk" },
                 { slug: "reversing-metabolic-syndrome", title: "Metabolic syndrome remission: what the evidence actually supports", tag: "Metabolic Health" },
               ].map((article) => (
                 <Link key={article.slug} href={`/blog/${article.slug}`} style={{ textDecoration: "none" }}>
