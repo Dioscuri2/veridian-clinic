@@ -5,6 +5,7 @@ import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { bookUrl } from "@/data/panels";
+import { FONTS } from "@/components/globalStyles";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -434,7 +435,7 @@ export default function FastInsulinClient() {
       <Footer />
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap');
+        ${FONTS}
 
         :global(html) {
           scroll-behavior: smooth;

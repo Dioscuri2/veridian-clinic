@@ -7,7 +7,8 @@ const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "";
 // No advertising pixel, on purpose: health information must never reach an advertising
 // platform, and here even the page visited can suggest a health concern.
 // Google Analytics is also kept off pages that collect or show health information.
-const PRIVATE_PATHS = ["/admin", "/intake", "/metabolic-quiz", "/perimenopause-quiz", "/weight-loss", "/blood-tests/questionnaire"];
+// Pages named after a condition or symptom are private too: visiting one suggests a health concern.
+const PRIVATE_PATHS = ["/admin", "/intake", "/metabolic-quiz", "/perimenopause-quiz", "/perimenopause-guide", "/weight-loss", "/blood-tests", "/micronutrient-test", "/tired-all-the-time-blood-tests-normal"];
 const isPrivate = (path: string) => PRIVATE_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 
 function loadGA4() {

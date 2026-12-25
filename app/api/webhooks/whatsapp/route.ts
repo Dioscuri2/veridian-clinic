@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { saveWaMessage } from "@/lib/waStore";
 
 const VERIFY_TOKEN = (process.env.WHATSAPP_VERIFY_TOKEN || "").trim();
 // Stripped, not just trimmed: a newline pasted into the middle of a Railway
@@ -6,8 +7,6 @@ const VERIFY_TOKEN = (process.env.WHATSAPP_VERIFY_TOKEN || "").trim();
 // entire handler and silently lost the patient's message.
 const WA_TOKEN = (process.env.WHATSAPP_ACCESS_TOKEN || "").replace(/\s/g, "");
 const DISCORD_WEBHOOK = (process.env.DISCORD_WEBHOOK_VERIDIAN || "").replace(/^"|"$/g, "").trim();
-const GIST_ID = (process.env.GITHUB_GIST_WA_ID || "").replace(/^"|"$/g, "").trim();
-const GH_TOKEN = (process.env.GITHUB_TOKEN || "").replace(/^"|"$/g, "").trim();
 
 // ── GET, Meta webhook verification handshake ────────────────────────────────
 export async function GET(req: NextRequest) {
@@ -54,13 +53,11 @@ export async function POST(req: NextRequest) {
     // isolated so one failure cannot swallow the message, which is exactly
     // what happened while the access token held a newline.
 
-    // 1. Persist to GitHub Gist for the admin inbox
-    if (GIST_ID && GH_TOKEN) {
-      try {
-        await appendToGist({ id: msgId, from, name: senderName, type, text, timestamp });
-      } catch (err) {
-        console.error("whatsapp: gist write failed", err);
-      }
+    // 1. Persist, encrypted, for the admin inbox
+    try {
+      await saveWaMessage({ id: msgId, from, name: senderName, type, text, timestamp });
+    } catch (err) {
+      console.error("whatsapp: store write failed", err instanceof Error ? err.message : "unknown error");
     }
 
     // 2. Discord alert
@@ -121,33 +118,4 @@ async function notifyDiscord() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ content: "A new WhatsApp message has arrived. Read it at veridianclinic.com/admin." }),
   }).catch(() => null);
-}
-
-async function appendToGist(msg: {
-  id: string; from: string; name: string; type: string; text?: string; timestamp: string;
-}) {
-  try {
-    const res = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
-      headers: { Authorization: `token ${GH_TOKEN}`, "User-Agent": "veridian-clinic" },
-    });
-    if (!res.ok) return;
-    const data = await res.json();
-    const raw = data?.files?.["wa_messages.json"]?.content || '{"messages":[]}';
-    const parsed = JSON.parse(raw);
-    const messages: any[] = parsed.messages || [];
-    messages.push({ ...msg, replied: false });
-    // Keep last 500 messages
-    const trimmed = messages.slice(-500);
-    await fetch(`https://api.github.com/gists/${GIST_ID}`, {
-      method: "PATCH",
-      headers: {
-        Authorization: `token ${GH_TOKEN}`,
-        "Content-Type": "application/json",
-        "User-Agent": "veridian-clinic",
-      },
-      body: JSON.stringify({
-        files: { "wa_messages.json": { content: JSON.stringify({ messages: trimmed }, null, 2) } },
-      }),
-    });
-  } catch { /* non-fatal, messages still logged and alerted */ }
 }

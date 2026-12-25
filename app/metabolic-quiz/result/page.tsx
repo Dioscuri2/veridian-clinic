@@ -137,7 +137,7 @@ function ResultContent() {
                 {/* The follow-up emails promote the public quiz rate, so partner visitors are not offered them */}
                 {!partner && <label style={{ display: "flex", alignItems: "flex-start", gap: 10, fontSize: ".8rem", color: "var(--sl3)", lineHeight: 1.7, cursor: "pointer", textAlign: "left" }}>
                   <input type="checkbox" checked={gMarketing} onChange={(e) => setGMarketing(e.target.checked)} disabled={gLoading} style={{ marginTop: 3, minWidth: 18, minHeight: 18, flexShrink: 0 }} />
-                  <span>Optional: send me four follow-up emails over the next fortnight with metabolic health guidance and offers. Unsubscribe at any time.</span>
+                  <span>Optional: send me four follow-up emails over the next fortnight with metabolic health guidance and offers. These emails refer to my result, so my result is kept with our email provider. Unsubscribe at any time.</span>
                 </label>}
                 {gError && (
                   <p style={{ fontSize: ".85rem", color: "var(--red)", margin: 0 }}>{gError}</p>

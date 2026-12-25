@@ -108,8 +108,7 @@ export async function POST(req: NextRequest) {
           FIRSTNAME: name.split(" ")[0],
           LASTNAME: name.split(" ").slice(1).join(" "),
           SMS: phone,
-          SOURCE: "book-enquiry",
-          TIER: tier,
+          SOURCE: "book-enquiry", // which service they asked about stays out of the email tool
         },
       }),
     }).catch(() => {});

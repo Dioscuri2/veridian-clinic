@@ -381,6 +381,10 @@ export default function AvaChat() {
             <div ref={bottomRef} />
           </div>
 
+          <p style={{ margin: 0, padding: "6px 14px", fontSize: 11, lineHeight: 1.5, color: "#5a534a", background: COLORS.ivory, flexShrink: 0 }}>
+            Please do not share personal health details here. Messages are processed by an AI provider.
+          </p>
+
           {/* Input row */}
           <div
             style={{
