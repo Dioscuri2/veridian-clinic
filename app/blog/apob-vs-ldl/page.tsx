@@ -99,7 +99,7 @@ export default function ApoBVsLDLPage() {
         ctas={[
           { href: "/blood-tests", label: "See our cardiovascular blood tests →" },
           { href: "/metabolic-quiz", label: "Take the free health questionnaire →", variant: "secondary" },
-          { href: "/metabolic-reset-guide", label: "Get the 21-Day Reset Guide £19.99", variant: "tertiary" },
+          { href: "/metabolic-reset-guide", label: "Get the free 21-Day Reset Guide", variant: "tertiary" },
         ]}
       >
 

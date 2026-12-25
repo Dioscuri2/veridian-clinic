@@ -24,7 +24,7 @@ const faqSchema = {
       name: "Is the Metabolic Turnaround available outside London?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. RANDOX blood collection centres are available nationally across the UK. GP sessions are delivered by video. You may need to travel to a Randox clinic for your blood draw.",
+        text: "Yes. GP sessions are delivered by video anywhere in the UK. Blood is taken at a Randox clinic. Randox does not have a clinic in every county, so you may need to travel.",
       },
     },
     {
@@ -303,7 +303,7 @@ export default function MetabolicTurnaroundPage() {
               {[
                 {
                   q: "Is this available outside London?",
-                  a: "Yes. Randox blood collection centres are available nationally. GP sessions are delivered by video. You may need to travel to a Randox clinic for your blood draw.",
+                  a: "Yes. GP sessions are delivered by video anywhere in the UK. Blood is taken at a Randox clinic. Randox does not have a clinic in every county, so you may need to travel.",
                 },
                 {
                   q: "What happens if results flag something serious?",
